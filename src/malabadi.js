@@ -76,10 +76,10 @@ export function gok() {
      if(uYil>.01){for(int k=0;k<2;k++){vec3 q=v*(k==0?95.:190.),id=floor(q),f=fract(q)-.5;float r=h31(id+float(k)*17.);if(r>.968){vec3 o=(vec3(h31(id+1.),h31(id+2.),h31(id+3.))-.5)*.6;c+=mix(vec3(.7,.8,1.),vec3(1.,.85,.65),h31(id+5.))*smoothstep(.16,0.,length(f-o))*(k==0?1.1:.5)*(.7+.3*sin(uTime*2.+r*900.))*smoothstep(0.,.2,y)*uYil;}}}
      float da=acos(clamp(dot(v,uAy),-1.,1.));if(uAyV>.01){c+=vec3(.20,.26,.34)*pow(max(dot(v,uAy),0.),24.)*.42*uAyV;c=mix(c,vec3(1.15,1.12,1.02)*(.8+.3*fbm(v*56.)),smoothstep(.034,.032,da)*uAyV);}
      // bulutlar: gunese bakan alt yuzleri kizarir
-     vec2 p=v.xz/(v.y+.16)*.85;float t=uTime*.006,b=fbm(vec3(p*1.1+t,t*.6)+.7*fbm(vec3(p*2.3-t,3.))),b2=fbm(vec3(p*1.1+t+uGY.xz*.10,t*.6)+.7*fbm(vec3(p*2.3-t,3.)));float o=smoothstep(1.02-uBul*.75,1.22-uBul*.62,b+.28)*smoothstep(.0,.10,v.y);
-     float ay2=clamp(.5+(b-b2)*4.,0.,1.);vec3 bc=mix(uZen*1.3+uUfk*.16,uUfk*(.55+.75*yak)+uPar*pow(g,3.)*.55,ay2*(.45+.55*yak));c=mix(c,bc+vec3(.7,.8,1.)*uSim*(.4+.8*b),o*.92);
+     if(v.y>.0){vec2 p=v.xz/(v.y+.16)*.85;float t=uTime*.006,kr=.7*fbm(vec3(p*2.3-t,3.)),b=fbm(vec3(p*1.1+t,t*.6)+kr),b2=fbm(vec3(p*1.1+t+uGY.xz*.10,t*.6)+kr);float o=smoothstep(1.02-uBul*.75,1.22-uBul*.62,b+.28)*smoothstep(.0,.10,v.y);
+     float ay2=clamp(.5+(b-b2)*4.,0.,1.);vec3 bc=mix(uZen*1.3+uUfk*.16,uUfk*(.55+.75*yak)+uPar*pow(g,3.)*.55,ay2*(.45+.55*yak));c=mix(c,bc+vec3(.7,.8,1.)*uSim*(.4+.8*b),o*.92);}
      gl_FragColor=vec4(c,1.);}` });
-  const g = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 4), m); g.frustumCulled = false; g.renderOrder = -5; return g; }
+  const g = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 4), m); g.frustumCulled = false; g.renderOrder = 3; return g; } // en son cizilir: yalniz bos kalan yerler hesaplanir
 export class Malabadi {
   constructor(sahne, kal, mod) {
     this.g = new THREE.Group(); this.g.visible = false; sahne.add(this.g); this.kal = kal; this.suY = this.suHedef = 0; this.sinir = { x: 0, z: 0, r: 250 }; this.diri = {}; this.yanki = {}; this.saat = 0; this.firtina = 0; this.simT = 99; this.sisG = 1;

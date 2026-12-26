@@ -100,7 +100,7 @@ void ustDoku(sampler2D c,sampler2D n,vec3 p,float ol,float guc,inout vec3 r,inou
  vec2 a=vec2(p.x,-p.z)*ol;r=texture2D(c,a).rgb;vec3 na=texture2D(n,a).rgb;vec2 t=na.xy*2.-1.;pr=na.z;
  #ifdef DETAY
  // ikinci, dondurulmus ornek: doseme izi kaybolur
- vec2 a2=vec2(a.x*.6157-a.y*.788,a.x*.788+a.y*.6157)*.71+.29;float k=smoothstep(.36,.64,gn(vec3(a*1.7,ol*9.)));vec3 r2=texture2D(c,a2).rgb,n2=texture2D(n,a2).rgb;vec2 t2=n2.xy*2.-1.;t2=vec2(t2.x*.6157+t2.y*.788,-t2.x*.788+t2.y*.6157);r=mix(r,r2,k);t=mix(t,t2,k);
+ vec2 a2=vec2(a.x*.6157-a.y*.788,a.x*.788+a.y*.6157)*.71+.29;vec2 g1=dFdx(a2),g2=dFdy(a2);if(length(cameraPosition-p)<110.){float k=smoothstep(.36,.64,gn(vec3(a*1.7,ol*9.)));if(k>.01){vec3 r2=textureGrad(c,a2,g1,g2).rgb,n2=textureGrad(n,a2,g1,g2).rgb;vec2 t2=n2.xy*2.-1.;t2=vec2(t2.x*.6157+t2.y*.788,-t2.x*.788+t2.y*.6157);r=mix(r,r2,k);t=mix(t,t2,k);}}
  float yk=yakD(p);vec2 e=vec2(p.x,-p.z)*1.1+.17,gx=dFdx(e),gy=dFdy(e);if(yk>.01){vec3 d=textureGrad(tTn,e,gx,gy).rgb,q=textureGrad(tTc,e,gx,gy).rgb;t+=(d.xy*2.-1.)*.6*yk;r*=mix(1.,.55+1.35*dot(q,vec3(.4,.4,.2)),yk*.7);}
  #endif
  dn+=guc*vec3(t.x,0.,-t.y);}

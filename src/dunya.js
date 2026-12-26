@@ -155,7 +155,7 @@ export function gokyuzu(sahne) {
      float dd=acos(clamp(m,-1.,1.));float disk=smoothstep(.034*uAyB,.0325*uAyB,dd);if(disk>0.){vec3 p=v*28./uAyB;float l=.80+.30*fbm(p*2.)-.35*smoothstep(.45,.65,gn(p*1.3+4.));c=mix(c,vec3(1.15,1.12,1.02)*l*(1.-.2*(uAyB-1.)),disk);}
      vec3 g=normalize(vec3(.9,.02,-.42));float gm=max(dot(v,g),0.);vec3 s=mix(vec3(.16,.20,.34),vec3(.95,.46,.22),exp(-y*4.5)*(.35+.65*pow(gm,2.)));s+=vec3(1.,.7,.35)*pow(gm,60.)*.9;c=mix(c,s,uSafak);
      c=mix(c,c*vec3(1.15,.98,.85),uAni*.5);gl_FragColor=vec4(c,1.);}` });
-  const g = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 4), m); g.frustumCulled = false; g.renderOrder = -5; sahne.add(g); return g;
+  const g = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 4), m); g.frustumCulled = false; g.renderOrder = 3; sahne.add(g); return g;
 }
 export const AY = new THREE.Vector3(.52, .50, -.69).normalize();
 
