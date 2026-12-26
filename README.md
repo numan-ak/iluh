@@ -8,7 +8,9 @@ Batman'ın simgesi bir yarasa ve Hasankeyf'in suların altındaki hafızası. Ta
 
 > A 3D browser game about a small bat in Batman, Türkiye. Call out in the dark and your echo wakes old Hasankeyf, the town now under a reservoir. Text and narration are in Turkish.
 
-Su yükselir, koloni gider, İluh geride kalır. Ana menü Batman'ın gece kabartmasıdır: İluh Hasankeyf, Batman, Malabadi, Mereto ve Hallan Çemi arasında uçar, her durak kendi ezgisiyle açılır. İlk bölüm Hasankeyf'te geçer ve her anının kendi oyunu vardır.
+Su yükselir, koloni gider, İluh geride kalır. Ana menü Batman'ın gece kabartmasıdır: İluh Hasankeyf, Batman, Malabadi, Mereto ve Hallan Çemi arasında uçar, her durak kendi ezgisiyle açılır. Şu an iki bölüm oynanıyor ve her anının kendi oyunu var.
+
+**Bölüm 1, Hasankeyf (dolunay)**
 
 * **Atlı:** Yüzlerce yıldır aynı geceyi koşan Hasan'ın yanında uçar, surlardan Dicle'ye atlayışını izlersin.
 * **Köprü:** Sular altındaki köprüyü sesinle boyarsın. Dalga nereye değerse orası uyanır.
@@ -17,6 +19,15 @@ Su yükselir, koloni gider, İluh geride kalır. Ana menü Batman'ın gece kabar
 * **Yürüyen taş:** Zeynel Bey Türbesi'ne yeni yerine kadar eşlik edersin.
 * **Eski şehir:** Sular bir geceliğine çekilir.
 * **Nehir yolculuğu:** Bölümün sonunda İluh Dicle'yi ve Batman Çayı'nı izleyerek fırtına altındaki Malabadi'ye uçar.
+
+**Bölüm 2, Malabadi Köprüsü (fırtınadan gün doğumuna)**
+
+* **Sığınak:** Fırtınada kemerin altına sığınır, sesini taşa verirsin.
+* **Taş taş:** 1147 yılında kemeri sesinle örersin. İki yan dengeli büyümezse taşlar çaya düşer.
+* **Kervan:** Siste kalan kervana fenerleri yakarak yol açarsın.
+* **Kubbe:** Evliya Çelebi, kemerin altına Ayasofya'nın kubbesi sığar diye yazmış. Işıktan kubbeyi sesinle iter, denersin.
+* **Güneş:** Güneşin kemerin içinden doğuşunu izlersin.
+* **Serbest uçuş:** Vadide günün saatini ve havayı kendin seçersin.
 
 ## Öne çıkanlar
 
@@ -39,6 +50,7 @@ Su yükselir, koloni gider, İluh geride kalır. Ana menü Batman'ın gece kabar
 | Seslen | Boşluk ya da tık | Seslen | A |
 | Hızlan | Shift | Hızlan | Sağ tetik |
 | Taşa tutun | F | Tutun | X |
+| Zamanı ilerlet, geri al (Malabadi serbest uçuş) | T, R | Mola menüsü | Mola menüsü |
 | Duraklat | Esc | Sağ üstteki düğme | Start |
 
 ## Çalıştırma

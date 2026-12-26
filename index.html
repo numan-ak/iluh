@@ -32,7 +32,7 @@
   <section id="durak" aria-live="polite">
     <p id="dAlt"></p><h2 id="dAd"></h2><p id="dMetin"></p>
     <div id="anilar" role="group" aria-label="Hasankeyf anıları"></div>
-    <div class="eylem"><button id="bBasla" class="ana" disabled>Seslen ve uç</button><button id="bGecis" class="ana" hidden>Nehir yolculuğunu izle</button><p id="dDurum"></p></div>
+    <div class="eylem"><button id="bBasla" class="ana" disabled>Seslen ve uç</button><button id="bSerbest" hidden>Serbest uç</button><button id="bGecis" hidden>Nehir yolculuğunu izle</button><p id="dDurum"></p></div>
   </section>
   <nav id="gez"><button id="onc" aria-label="Önceki durak">‹</button><div id="rota" role="group" aria-label="Batman haritası"></div><button id="sonr" aria-label="Sonraki durak">›</button></nav>
   <p id="durum" aria-live="polite">Yükleniyor</p>
@@ -49,7 +49,7 @@
   <h3>Tuşlar</h3>
   <dl><dt>Fare</dt><dd>Bak ve yön ver</dd><dt>W</dt><dd>İleri uç, bırakınca süzül ve asılı kal</dd><dt>S, A, D</dt><dd>Geri, sola, sağa</dd><dt>E, Q</dt><dd>Yüksel, alçal</dd><dt>Boşluk ya da tık</dt><dd>Seslen</dd><dt>Shift</dt><dd>Hızlan</dd><dt>F</dt><dd>Taşa tutun ya da bırak</dd><dt>Esc</dt><dd>Duraklat</dd></dl>
 </dialog>
-<dialog id="mola"><h2>Mola</h2><button id="mSur" class="ana">Uçmaya devam et</button><button id="mDef">Keşif defteri</button><button id="mAyar">Ayarlar</button><button id="mTam">Tam ekran</button><button id="mCik">Ana menü</button></dialog>
+<dialog id="mola"><h2>Mola</h2><button id="mSur" class="ana">Uçmaya devam et</button><div id="mSaat" hidden><label for="aSaat">Günün saati</label><input id="aSaat" type="range" min="0" max="24" step="0.1"><label><input id="aYag" type="checkbox"> Fırtına</label></div><button id="mDef">Keşif defteri</button><button id="mAyar">Ayarlar</button><button id="mTam">Tam ekran</button><button id="mCik">Ana menü</button></dialog>
 <section id="son" hidden></section>
 <button id="cevir" aria-live="polite"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="38" y="14" width="44" height="80" rx="7"/><path d="M96 74a42 42 0 0 1-30 30M66 104l10-9M66 104l12 6"/></svg><b>Telefonunu yan çevir</b><span>İluh geniş uçmayı sever. Oyun yatay ekranda oynanır.</span></button>
 <p id="hata" hidden></p>

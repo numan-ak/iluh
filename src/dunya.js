@@ -83,8 +83,8 @@ export const araziMat = (ev = true, mini = false) => yama(new THREE.MeshStandard
      vec2 tq=vec2(f.x/.46+step(1.,mod(floor(f.y/.24),2.))*.5,f.y/.24);vec2 tf=fract(tq);float dz2=smoothstep(.0,.10,min(min(tf.x,1.-tf.x),min(tf.y,1.-tf.y)*.6));vec3 orc=kc*(.80+.35*h21(floor(tq)))*mix(.55,1.,dz2)*(1.-.35*smoothstep(-.25,0.,d));
      diffuseColor.rgb=mix(diffuseColor.rgb,mix(orc,icr*ay2*.30,ac),a);ekIsik+=is*a*ac;}}`,
 }, mini));
-const COZ = 'float cz=gn(vW*.5)*.6+gn(vW*1.7)*.4;float kz=uCoz*1.25-.12;if(cz>kz)discard;ekIsik+=vec3(1.,.58,.22)*smoothstep(.042,.0,kz-cz)*step(uCoz,.99)*1.15;';
-const cozlu = (m, u) => { const f = m.onBeforeCompile; m.onBeforeCompile = (s) => { f(s); s.uniforms.uCoz = u; }; return m; };
+export const COZ = 'float cz=gn(vW*.5)*.6+gn(vW*1.7)*.4;float kz=uCoz*1.25-.12;if(cz>kz)discard;ekIsik+=vec3(1.,.58,.22)*smoothstep(.042,.0,kz-cz)*step(uCoz,.99)*1.15;';
+export const cozlu = (m, u) => { const f = m.onBeforeCompile; m.onBeforeCompile = (s) => { f(s); s.uniforms.uCoz = u; }; return m; };
 export const tasMat = (ton = 0xffffff, renkli = false, coz = null, mini = false) => cozlu(yama(new THREE.MeshStandardMaterial({ color: ton, vertexColors: renkli }), yerel({
   ad: 'tas' + renkli + !!coz, doku: 1, fBas: 'uniform float uCoz;',
   renk: (coz ? COZ : '') + `vec3 c1=vec3(0.),c2=vec3(0.),d1=vec3(0.),d2=vec3(0.);float q1,q2,ust=smoothstep(.55,.8,abs(gN.y));
@@ -157,20 +157,20 @@ export function gokyuzu(sahne) {
 }
 export const AY = new THREE.Vector3(.52, .50, -.69).normalize();
 
-function su(yansima) {
+export function su(yansima) {
   const sh = {
-    name: 'su', uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: new THREE.Matrix4() }, uHalka: { value: null }, uYan: { value: yansima ? 1 : 0 }, uAy: { value: AY }, uSis: { value: new THREE.Color() }, uSisY: { value: .002 } },
+    name: 'su', uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: new THREE.Matrix4() }, uHalka: { value: null }, uYan: { value: yansima ? 1 : 0 }, uAy: { value: AY }, uSis: { value: new THREE.Color() }, uSisY: { value: .002 }, uGkU: { value: new THREE.Color(.050, .078, .135) }, uGkZ: { value: new THREE.Color(.010, .016, .04) }, uYnM: { value: .30 }, uDipR: { value: new THREE.Color(.006, .022, .034) }, uSpR: { value: new THREE.Color(.95, .95, .9) } },
     vertexShader: 'uniform mat4 textureMatrix;varying vec4 vU;varying vec3 vW;void main(){vU=textureMatrix*vec4(position,1.);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
-    fragmentShader: GLSL_GURULTU + GLSL_SONAR + GLSL_HALKA + `uniform vec3 color;uniform sampler2D tDiffuse;uniform float uYan,uSisY;uniform vec3 uAy,uSis;varying vec4 vU;varying vec3 vW;
+    fragmentShader: GLSL_GURULTU + GLSL_SONAR + GLSL_HALKA + `uniform vec3 color;uniform sampler2D tDiffuse;uniform float uYan,uSisY,uYnM;uniform vec3 uAy,uSis,uGkU,uGkZ,uDipR,uSpR;varying vec4 vU;varying vec3 vW;
     vec2 dl(vec2 p){float t=uTime;vec2 e=vec2(.35,0.);
      #define YY(q) (gn(vec3((q)*.16+t*vec2(.10,.04),t*.13))*1.5+gn(vec3((q)*.55-t*vec2(.12,.2),t*.3))*.5+gn(vec3((q)*1.7+t*.3,t*.5))*.26)
      float h=YY(p);return vec2(h-YY(p+e.xy),h-YY(p+e.yx))/.35;}
     void main(){vec3 V=cameraPosition-vW;float uz=length(V);V/=uz;vec2 g=dl(vW.xz)*mix(1.,.25,smoothstep(40.,420.,uz));if(uz<110.)g+=halkaEgim(vW.xz)*3.2;
      vec3 N=normalize(vec3(g.x*.24,1.,g.y*.24));float fr=.03+.97*pow(1.-max(dot(N,V),0.),5.);
-     vec3 R=reflect(-V,N);float ry=max(R.y,0.);vec3 gk=mix(vec3(.050,.078,.135),vec3(.010,.016,.04),pow(ry,.5));gk=mix(gk,mix(vec3(.2,.24,.36),vec3(.9,.45,.24),exp(-ry*4.)),uSafak);
-     vec3 yn=gk;if(uYan>.5){vec4 u=vU;u.xy+=g*vec2(.10,.22)*u.w*.35;yn=min(texture2DProj(tDiffuse,u).rgb,vec3(.30));}
-     vec3 dip=mix(vec3(.006,.022,.034),vec3(.03,.045,.04),uAni);vec3 c=mix(dip,yn,clamp(fr*1.25+.05,0.,1.));
-     float sp=pow(max(dot(R,uAy),0.),260.)*.6+pow(max(dot(R,uAy),0.),30.)*.05;c+=vec3(.95,.95,.9)*sp*(1.-uSafak*.8);
+     vec3 R=reflect(-V,N);float ry=max(R.y,0.);vec3 gk=mix(uGkU,uGkZ,pow(ry,.5));gk=mix(gk,mix(vec3(.2,.24,.36),vec3(.9,.45,.24),exp(-ry*4.)),uSafak);
+     vec3 yn=gk;if(uYan>.5){vec4 u=vU;u.xy+=g*vec2(.10,.22)*u.w*.35;yn=min(texture2DProj(tDiffuse,u).rgb,vec3(uYnM));}
+     vec3 dip=mix(uDipR,vec3(.03,.045,.04),uAni);vec3 c=mix(dip,yn,clamp(fr*1.25+.05,0.,1.));
+     float sp=pow(max(dot(R,uAy),0.),260.)*.6+pow(max(dot(R,uAy),0.),30.)*.05;c+=uSpR*sp*(1.-uSafak*.8);
      vec2 s=sonar(vW);float hal=sin(vW.x*.7+g.x*3.)*sin(vW.z*.7+g.y*3.);c+=mix(vec3(.12,.75,.72),vec3(1.,.62,.25),uAni*.8)*(s.x*(.75+.4*hal)+s.y*.035);
      float a=mix(.93,.80,clamp(s.y,0.,1.));a=mix(a*.72,1.,fr);
      c=mix(c,uSis,1.-exp(-uz*uz*uSisY*uSisY));gl_FragColor=vec4(c,a);
@@ -186,6 +186,9 @@ function su(yansima) {
 export async function modeller(yol) { // glb icindeki her agin yerini geometriye isle
   const g = await new GLTFLoader().loadAsync(yol('modeller.glb')), o = {}; g.scene.updateMatrixWorld(true); g.scene.traverse(m => { if (m.isMesh) { const k = m.geometry; k.applyMatrix4(m.matrixWorld); if (k.attributes.color?.itemSize === 4) { const c = k.attributes.color, y = new Float32Array(c.count * 3); for (let i = 0; i < c.count; i++) { y[i * 3] = c.getX(i); y[i * 3 + 1] = c.getY(i); y[i * 3 + 2] = c.getZ(i); } k.setAttribute('color', new THREE.BufferAttribute(y, 3)); } o[m.name || m.parent.name] = k; } }); return o;
 }
+export const bitkiMat = (eski) => yama(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .9, side: THREE.DoubleSide }), { ad: 'bitki' + eski, sonarGuc: '.7', vBas: 'attribute float aS;uniform vec4 uYel;uniform vec3 uYelV;varying vec2 vT;uniform float uTime,uAni;', fBas: 'varying vec2 vT;uniform sampler2D tY;',
+      vKod: `vT=uv;vec3 _k=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;float _t=uTime*1.4+_k.x*.09+_k.z*.07;vec3 _s=vec3(sin(_t)+.4*sin(_t*2.7+position.y),0.,cos(_t*.8)+.3*sin(_t*3.1))*.10*aS;vec3 _u=_k-uYel.xyz;float _e=uYel.w*exp(-dot(_u,_u)*.10);_s+=(normalize(_u+vec3(.001))*vec3(1.,.25,1.)+uYelV*.05)*_e*aS*1.5;transformed+=(transpose(mat3(instanceMatrix))*_s)/max(.05,dot(instanceMatrix[0].xyz,instanceMatrix[0].xyz));${eski ? 'transformed*=smoothstep(.35,.8,uAni);' : ''}`,
+      renk: 'if(vT.x>=0.){vec4 yp=texture2D(tY,vT);if(yp.a<.42)discard;diffuseColor.rgb*=.34+.55*yp.r;}ekIsik+=vec3(.05,.07,.03)*max(0.,dot(-gN,vec3(.52,.5,-.69)))*.5;' });
 export class Dunya {
   constructor(sahne, kalite, mod) {
     this.mod = mod;
@@ -262,10 +265,7 @@ export class Dunya {
   }
   tasitDon(a) { const m = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(a, 0, 0)), b = new THREE.Vector3(1, 1, 1), p = new THREE.Vector3(); this.tasit.yer.forEach((y, i) => this.tasit.teker.setMatrixAt(i, m.compose(p.set(...y), q, b))); this.tasit.teker.instanceMatrix.needsUpdate = true; }
   bitki(yer, kalite, r) { // kavak, dut, cali ve sazlar: ruzgarda ve Iluh'un yelinde sallanir
-    const doku = Y.yaprakDoku(), k = { dusuk: .35, orta: .7, yuksek: 1 }[kalite.ad]; const mat = (eski) => yama(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .9, side: THREE.DoubleSide }), { ad: 'bitki' + eski, sonarGuc: '.7', vBas: 'attribute float aS;uniform vec4 uYel;uniform vec3 uYelV;varying vec2 vT;uniform float uTime,uAni;', fBas: 'varying vec2 vT;uniform sampler2D tY;',
-      vKod: `vT=uv;vec3 _k=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;float _t=uTime*1.4+_k.x*.09+_k.z*.07;vec3 _s=vec3(sin(_t)+.4*sin(_t*2.7+position.y),0.,cos(_t*.8)+.3*sin(_t*3.1))*.10*aS;vec3 _u=_k-uYel.xyz;float _e=uYel.w*exp(-dot(_u,_u)*.10);_s+=(normalize(_u+vec3(.001))*vec3(1.,.25,1.)+uYelV*.05)*_e*aS*1.5;transformed+=(transpose(mat3(instanceMatrix))*_s)/max(.05,dot(instanceMatrix[0].xyz,instanceMatrix[0].xyz));${eski ? 'transformed*=smoothstep(.35,.8,uAni);' : ''}`,
-      renk: 'if(vT.x>=0.){vec4 yp=texture2D(tY,vT);if(yp.a<.42)discard;diffuseColor.rgb*=.34+.55*yp.r;}ekIsik+=vec3(.05,.07,.03)*max(0.,dot(-gN,vec3(.52,.5,-.69)))*.5;' });
-    const kur = (m) => { const f = m.onBeforeCompile; m.onBeforeCompile = (s) => { f(s); s.uniforms.tY = { value: doku }; s.uniforms.uYel = this.yel; s.uniforms.uYelV = this.yelV; }; return m; }; this.yel = { value: new THREE.Vector4(0, -999, 0, 0) }; this.yelV = { value: new THREE.Vector3() }; const m0 = kur(mat(0)), m1 = kur(mat(1)), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), YU = new THREE.Vector3(0, 1, 0);
+    const doku = Y.yaprakDoku(), mat = bitkiMat, k = { dusuk: .35, orta: .7, yuksek: 1 }[kalite.ad]; const kur = (m) => { const f = m.onBeforeCompile; m.onBeforeCompile = (s) => { f(s); s.uniforms.tY = { value: doku }; s.uniforms.uYel = this.yel; s.uniforms.uYelV = this.yelV; }; return m; }; this.yel = { value: new THREE.Vector4(0, -999, 0, 0) }; this.yelV = { value: new THREE.Vector3() }; const m0 = kur(mat(0)), m1 = kur(mat(1)), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), YU = new THREE.Vector3(0, 1, 0);
     const dik = (g, mt, l, golge) => { const m = new THREE.InstancedMesh(g, mt, l.length); l.forEach((e, i) => m.setMatrixAt(i, M.compose(new THREE.Vector3(e[0], e[1], e[2]), Q.setFromAxisAngle(YU, r() * 6.28), new THREE.Vector3(e[3], e[3], e[3])))); m.frustumCulled = false; m.castShadow = golge; m.receiveShadow = true; this.g.add(m); return m; };
     const A = [[], [], [], []], B = [[], []]; const uz = (x, z) => yer.some(e => Math.hypot(e[0] - x, e[2] - z) < 7.5);
     for (let i = 0; i < 9000 && A[3].length < 620 * k; i++) { const x = -330 + r() * 640, z = -250 + r() * 420, h = yukseklik(x, z), n = yuzeyNormal(x, z).y; if (h > -.6 && h < .8 && n > .55 && n2(x * .05, z * .05) > .38) A[3].push([x, h - .1, z, .8 + r() * .7]); }

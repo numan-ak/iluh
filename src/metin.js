@@ -35,6 +35,13 @@ export const ANLATI = {
   s3: 'Büyük mağaranın ağzında bir ışık var. Duyuyor musun? Seni çağırıyorlar.',
   s4: 'Kervan köprüden geçiyor. Nalları duyuyor musun?',
   b0: 'Yolunu mu şaşırdın? Dur, seslen. Yankı sana yolu gösterir.', b1: 'Bir şey olmaz küçüğüm. Kanatlarını topla, yeniden yüksel.', b2: 'Bir oyun taşı! Biri binlerce yıl önce bununla oynamış.',
+  l0: 'Kanatların ağırlaştı. Kemerin altına sığın İluh, orada yağmur yok.',
+  l1: 'Dokuz yüz yıldır yağmur bu taşın üstünden akar. Altında hep bir yolcuya yer var. Sesini taşa ver.', l2: 'Duyuyor musun? Taş sesini geri veriyor, her seferinde biraz daha sıcak.',
+  l3: 'Şimdi köprünün hatırladığı ilk geceye gidelim. Kemer henüz yok. Taşları sesinle yerine çağır.', l4: 'Dur, tek yana yüklenme. Kemer iki kıyıdan birlikte büyür.', l5: 'Bu yan tamam. Şimdi karşı kıyıyı çağır.',
+  l6: 'Son taş yukarıda bekliyor. O inince iki yarım birbirine yaslanır.', l7: 'İskele düştü, kemer kaldı. Birbirine yaslanan taş yıkılmaz.',
+  l8: 'Sisin içinde bir kervan var. Yolu göremiyorlar. Fenerleri sesinle yak, seni izlesinler.', l9: 'İşte böyle. Işık nereye varırsa kervan oraya yürür.', l10: 'Şu odalara bak. Kışın yolcular orada ısınır, pencereden suyu seyrederdi.',
+  l11: 'Bir gezgin, bu kemerin altına Ayasofya’nın kubbesi sığar diye yazmış. Hadi deneyelim. Kubbeyi sesinle it.', l12: 'Sığdı! Gezgin doğru söylemiş.',
+  l13: 'Gece bitiyor küçüğüm. Yarasalar şimdi uyur. Ama sen bir kerecik bak.', l14: 'Güneş her sabah önce bu kemerden geçer.', l15: 'İki kıyı, bir kemer. Kavuşmak isteyen, köprü kurar.',
   e0: 'Hoş geldin İluh.', e1: 'Ev, sesine cevap veren yerdir.',
 };
 export const HEDEF = {
@@ -42,6 +49,8 @@ export const HEDEF = {
   suses: 'Suya yaklaş ve seslen', kale: 'Kalenin tepesine çık ve seslen', atli: 'Atlının yanında uç, kaybedersen seslen', kopru: 'Köprünün yerini bul ve seslen', boya: 'Köprünün etrafında dolaş, onu sesinle boya', minare: 'Minarenin yerini bul ve seslen',
   dinle: 'Leyleği dinle', sen: ['Şimdi sen: Boşluk tuşuyla aynı ritmi tut', 'Şimdi sen: Seslen düğmesiyle aynı ritmi tut'], turbe: 'Karşı kıyıya geç ve seslen', oyala: 'Puhu kubbede. Uzakta seslen, onu oyala', yaklas: 'Puhu gitti. Kubbenin yanında sessizce uç', kac: 'Puhu geliyor, uzaklaş',
   yuru: 'Türbenin yanında kal, seslenerek yolunu aç', muze: 'Müzenin üstünde seslen', gol: 'Gölün ortasına uç ve seslen', eski: 'Eski şehrin üstünde uç', han: 'Büyük mağaranın ağzına gir',
+  siginak: 'Kemerin altına sığın', tasSes: ['Kemerin altında seslen (Boşluk)', 'Kemerin altında seslen'], tas: 'Kemerin iki yanında seslen, taşları dengeli çağır', kilit: 'Son taşa yüksel ve seslen', fener: 'Yol boyunca uç, seslenerek fenerleri yak', kubbe: 'Işık kubbenin arkasına geç, seslenerek kemerin altına it', gunes: 'Suyun üstünde, kemerin karşısında dur',
+  serbestM: ['T ile zamanı ilerlet, R ile geri al. Hava ayarı mola menüsünde.', 'Günün saatini mola menüsünden seçebilirsin.'],
 };
 const h = (q) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 export const KART = {
@@ -54,13 +63,18 @@ export const KART = {
   yuruyen: { ad: 'Yürüyen türbe', zaman: '12 Mayıs 2017', yer: h('Hasankeyf Kültürel Park'), metin: 'Yaklaşık 1100 tonluk türbe, tek parça hâlinde tekerlekli taşıyıcılarla eski yerinden yaklaşık 2 kilometre uzağa götürüldü. Ardından hamam, zaviye, minareler ve camiler de taşındı.' },
   yeni: { ad: 'Yeni Hasankeyf', zaman: 'Bugün', yer: h('Hasankeyf Müzesi'), metin: 'İlçe suyun kenarında yeniden kuruldu. Taşınan eserler kültür parkında, kazılardan çıkanlar Hasankeyf Müzesi’nde. Gölde tekneyle eski şehrin üstünden geçmek mümkün.' },
   oyun: { ad: 'Beş bin yıllık oyun', zaman: 'Batman Müzesi', yer: h('Batman Müzesi'), metin: 'Siirt’teki Başur Höyük’te bir mezarda bulunan oyun taşları Batman Müzesi’nde sergileniyor. Uzmanlar oyunun dört sayısına dayandığını düşünüyor.' },
+  malabadi: { ad: 'Malabadi Köprüsü', zaman: '1147', yer: h('Malabadi Köprüsü'), metin: 'Artuklu beyi Timurtaş döneminde Batman Çayı üzerine kuruldu. Uzunluğu yaklaşık 281, genişliği 7, yüksekliği 24 metre. UNESCO Dünya Mirası Geçici Listesi’nde.' },
+  kemer: { ad: 'Dev kemer', zaman: '12. yüzyıl', metin: 'Sivri kemerinin açıklığı 40,86 metre olarak verilir. Memba tarafındaki sivri ayaklar suyu yarar, yüzeyindeki kabartmalarda insan, aslan ve güneş görülür.' },
+  kervan: { ad: 'Köprüdeki odalar', zaman: 'Kervan yolu', metin: 'Kemerin iki yanında yolcuların ve köprüyü bekleyenlerin kaldığı odalar var. Evliya Çelebi iki baştaki demir kapıları ve pencerelerden balık tutan yolcuları anlatır.' },
+  kubbe: { ad: 'Ayasofya’nın kubbesi', zaman: 'Evliya Çelebi', metin: 'Evliya Çelebi, Malabadi’nin kemeri altına Ayasofya’nın kubbesinin sığacağını yazar. Kubbenin çapı yaklaşık 31 metre, kemerin açıklığı ise 40 metreyi geçer.' },
+  bad: { ad: 'Bad’ın evi', zaman: 'Efsane', metin: 'Kürtçede “mal” ev demek. Adı çoğu zaman “Bad’ın evi” diye açıklanır. Efsanede Bad, sevdiğini çayın suyunda yitirir ve kimse bir daha suya kapılmasın diye buraya bir köprü ister.' },
   dengbej: { ad: 'Dengbêj', zaman: 'Sesle taşınan hafıza', metin: 'Kürtçede “deng” ses, “bêj” söylemek demek. Dengbêjler, hikâyeleri ve kilamları çoğu zaman çalgısız, yalnızca sesleriyle bugüne taşıdı. Bu gelenek Batman’da da yaşıyor. İluh’un ezgileri ondan ilham alınarak bu oyun için yapıldı.' },
   iluh: { ad: 'İluh', zaman: '1940', yer: h('Batman'), metin: 'Batman’ın eski adı İluh. 1940’ta 409 kişilik bir köydü. Aynı yıl Raman Dağı’nda 1048 metre derinde petrol bulundu ve köy, birkaç on yılda şehre dönüştü.' },
 };
 // Gercek koordinatlar (enlem, boylam)
 export const HARITA = [
   { ad: 'Hasankeyf', e: 37.714, b: 41.413, k: 'magara', bolum: 'Bölüm 1' }, { ad: 'Batman', e: 37.887, b: 41.132, k: 'iluh', bolum: '' },
-  { ad: 'Malabadi Köprüsü', e: 38.154, b: 41.204, bolum: 'Sıradaki yolculuk' }, { ad: 'Hallan Çemi', e: 38.224, b: 41.242, bolum: 'Uykuda' }, { ad: 'Sason', e: 38.335, b: 41.42, bolum: 'Uykuda' },
+  { ad: 'Malabadi Köprüsü', e: 38.154, b: 41.204, k: 'malabadi', bolum: 'Bölüm 2' }, { ad: 'Hallan Çemi', e: 38.224, b: 41.242, bolum: 'Uykuda' }, { ad: 'Sason', e: 38.335, b: 41.42, bolum: 'Uykuda' },
 ];
 
 // Ani uyaninca acilan sunum. b: buyuk yazi, m: cumle
@@ -71,13 +85,18 @@ export const SUNUM = {
   turbe: { ad: 'Zeynel Bey Türbesi', zaman: '1473’ten sonra', olgu: [{ b: 'Dışı yuvarlak', m: 'İçi ise sekizgen. Tek kubbenin altında iki ayrı biçim.' }, { b: 'Firuze', m: 'Lacivertle birlikte sırlı tuğlaların rengi. Anadolu’da benzeri yok.' }, { b: 'Babadan oğula', m: 'Uzun Hasan, Otlukbeli Savaşı’nda ölen oğlu Zeynel Bey için yaptırdı.' }] },
   yuruyen: { ad: 'Yürüyen türbe', zaman: '12 Mayıs 2017', olgu: [{ b: '1100 ton', m: 'Türbe parçalanmadan, tek gövde hâlinde tekerleklerin üstünde yola çıktı.' }, { b: '2 kilometre', m: 'Eski yerinden buraya kadar yaklaşık bu kadar yürüdü. O eski yer şimdi suyun altında.' }, { b: 'Yan yana', m: 'Hamam, zaviye, minareler ve camiler de taşındı. Hepsi bugün bu kıyıda.' }] },
   oyun: { ad: 'Beş bin yıllık oyun', zaman: 'Batman Müzesi', olgu: [{ b: 'Oyun taşları', m: 'Siirt’teki Başur Höyük’te bir mezarda bulundular. Beş bin yıl önce biri bunlarla oynadı.' }, { b: 'Dört', m: 'Uzmanlar oyunun bu sayıya dayandığını düşünüyor. Kuralları hâlâ bir bilmece.' }] },
+  malabadi: { ad: 'Malabadi Köprüsü', zaman: 'Batman Çayı', olgu: [{ b: '1147', m: 'Artuklu beyi Timurtaş döneminde kuruldu. O günden beri iki kıyıyı birleştiriyor.' }, { b: '40,86 metre', m: 'Tek kemerin iki ayağı arasındaki açıklık. Ortasında hiçbir destek yok.' }, { b: 'Oda oda', m: 'Kemerin iki yanında, taşın içinde yolcuların kaldığı odalar var.' }] },
+  kemer: { ad: 'Kemer nasıl durur', zaman: 'Taşın dengesi', olgu: [{ b: 'Kilit taşı', m: 'En tepedeki taş yerine oturana kadar kemeri ahşap iskele taşır.' }, { b: 'Yaslanarak', m: 'İki yarım birbirini iter. Yük, taştan taşa geçip kıyıdaki kayaya iner.' }, { b: 'Güneş', m: 'Ayaklarda güneş, insan ve aslan kabartmaları var.' }] },
+  kervan: { ad: 'Kervan geçidi', zaman: 'Evliya Çelebi’nin anlattığı', olgu: [{ b: 'Demir kapılar', m: 'Köprünün iki başında kapılar vardı. Geçen kervandan bac, yani geçiş parası alınırdı.' }, { b: 'Pencerede balık', m: 'Yolcular odalarda sohbet eder, pencereden çaya olta sarkıtırdı.' }, { b: 'Yedi metre', m: 'Yolun genişliği. İki kervan yan yana geçebilirdi.' }] },
+  kubbe: { ad: 'Kubbe sığdı', zaman: 'Evliya Çelebi', olgu: [{ b: '31 metre', m: 'Ayasofya’nın kubbesinin yaklaşık çapı. Işıktan olanı tam bu ölçüde.' }, { b: '40 metre', m: 'Kemerin açıklığı bundan fazla. İki yanda birkaç metre yer kalıyor.' }, { b: 'Bir gezginin sözü', m: '17. yüzyılda buradan geçen Evliya Çelebi bunu hayranlıkla yazmış.' }] },
 };
 // Ana menudeki duraklar. e, b: gercek enlem ve boylam
 export const DURAK = [
   { k: 'hasankeyf', ad: 'Hasankeyf', alt: 'Dicle’nin kıyısı', e: 37.714, b: 41.413, metin: 'Mağaraların, köprünün ve yürüyen türbenin şehri. Yarısı suyun altında, yarısı kıyıda.', acik: 1 },
   { k: 'batman', ad: 'Batman', alt: 'Eski adıyla İluh', e: 37.887, b: 41.132, metin: '1940’ta 409 kişilik bir köydü. Raman Dağı’nda petrol bulundu, köy şehir oldu. Yarasa bugün hem şehrin hem Petrolspor’un simgesi.', durum: 'Bu yolculuk hazırlanıyor' },
-  { k: 'malabadi', ad: 'Malabadi Köprüsü', alt: 'Batman Çayı', e: 38.154, b: 41.204, metin: '1147’den beri ayakta. Evliya Çelebi, altına Ayasofya’nın kubbesi sığar diye yazmış.', durum: 'Sıradaki yolculuk' },
+  { k: 'malabadi', ad: 'Malabadi Köprüsü', alt: 'Batman Çayı', e: 38.154, b: 41.204, metin: '1147’den beri ayakta. Evliya Çelebi, altına Ayasofya’nın kubbesi sığar diye yazmış.', acik: 1 },
   { k: 'sason', ad: 'Mereto Dağı', alt: 'Sason', e: 38.36, b: 41.44, metin: '2973 metre. Şehir sıcaktan kavrulurken zirvesinde kar durur, eteklerinde çilek yetişir.', durum: 'Bu yolculuk hazırlanıyor' },
   { k: 'hallan', ad: 'Hallan Çemi', alt: 'Sason Çayı kıyısı', e: 38.224, b: 41.292, metin: 'Yaklaşık on iki bin yıl önce insanlar burada yuvarlak taş evler kurdu. Bugün baraj gölünün altında.', durum: 'Bu yolculuk hazırlanıyor' },
 ];
 export const KANDIL = ['Mağara', 'Göl', 'Atlı', 'Köprü', 'Minare', 'Kubbe', 'Yürüyen taş', 'Eski şehir'];
+export const KANDILM = ['Sığınak', 'Taş taş', 'Kervan', 'Kubbe', 'Güneş'];
