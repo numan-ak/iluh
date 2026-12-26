@@ -8,7 +8,7 @@ Batman'ın simgesi bir yarasa ve Hasankeyf'in suların altındaki hafızası. Ta
 
 > A 3D browser game about a small bat in Batman, Türkiye. Call out in the dark and your echo wakes old Hasankeyf, the town now under a reservoir. Text and narration are in Turkish.
 
-Su yükselir, koloni gider, İluh geride kalır. Ana menü Batman'ın gece kabartmasıdır: İluh Hasankeyf, Batman, Malabadi, Mereto ve Hallan Çemi arasında uçar, her durak kendi ezgisiyle açılır. Şu an iki bölüm oynanıyor ve her anının kendi oyunu var.
+Su yükselir, koloni gider, İluh geride kalır. Ana menü Batman'ın gece kabartmasıdır: İluh Hasankeyf, Batman, Malabadi, Mereto ve Hallan Çemi arasında uçar, her durak kendi ezgisiyle açılır. Şu an üç bölüm oynanıyor ve her anının kendi oyunu var.
 
 **Bölüm 1, Hasankeyf (dolunay)**
 
@@ -29,7 +29,19 @@ Su yükselir, koloni gider, İluh geride kalır. Ana menü Batman'ın gece kabar
 * **Güneş:** Güneşin kemerin içinden doğuşunu izlersin.
 * **Serbest uçuş:** Vadide günün saatini ve havayı kendin seçersin.
 
+**Bölüm 3, bugünkü Batman (gün batımından şehir ışıklarına)**
+
+* **İluh:** Şehre adını veren mahallede damdan dama yankını izlersin.
+* **Meydan:** Petrol kuyusunun at başı her eğildiğinde seslenir, onu uyandırırsın.
+* **Cadde:** Diyarbakır Caddesi'nin lambalarını sesinle yakarsın. Sonuncusu yanınca bütün şehir ışır.
+* **Üç ışık:** Atatürk Parkı, Batman Park ve Petrol City'yi uyandırır, koloniyi parça parça toplarsın.
+* **Kubbe:** Necat Nasıroğlu Külliyesi'nin kubbesinde koloniye kavuşursun. Gerisini şehrin ışıkları anlatır.
+* **Serbest uçuş:** Şehrin üstünde günün istediğin saatinde uçarsın.
+
 ## Öne çıkanlar
+
+* Bugünkü Batman gerçek ölçüde kuruldu: OpenStreetMap'ten 25 binden fazla bina, bütün sokaklar, parklar ve ağaçlar (`arac/sehir.py`, `src/sehir.js`). Simge yapılar elle modellendi (`src/simge.js`).
+* Gece şehirdeki yaklaşık 14.500 lamba tek bir ışık haritasında toplanır, gerçek ışık sayısı hiç değişmez.
 
 * Ses dalgası bütün yüzeylerde ortak bir gölgelendirici ile yayılır.
 * Bugünkü göl, yeni Hasankeyf ve suların altındaki eski şehir aynı haritadadır.
@@ -50,7 +62,7 @@ Su yükselir, koloni gider, İluh geride kalır. Ana menü Batman'ın gece kabar
 | Seslen | Boşluk ya da tık | Seslen | A |
 | Hızlan | Shift | Hızlan | Sağ tetik |
 | Taşa tutun | F | Tutun | X |
-| Zamanı ilerlet, geri al (Malabadi serbest uçuş) | T, R | Mola menüsü | Mola menüsü |
+| Zamanı ilerlet, geri al (Malabadi ve Batman serbest uçuş) | T, R | Mola menüsü | Mola menüsü |
 | Duraklat | Esc | Sağ üstteki düğme | Start |
 
 ## Çalıştırma
@@ -68,8 +80,10 @@ Bütün yazılar `src/metin.js` içindedir. Ses dosyaları `varlik/ses/` klasör
 
 ## Gerçek ve kurgu
 
-Vadi, mesafeler ve yapılar oyun için sadeleştirildi, birebir ölçekli değildir. Hasan'ın atlayışı bir efsanedir. Bilgi kartlarının dayandığı kaynaklar:
+Hasankeyf ve Malabadi'de mesafeler ve yapılar oyun için sadeleştirildi. Batman'da bina ve sokakların yeri gerçektir, cephe renkleri temsilîdir. Haritada kat sayısı yazmayan binaların yüksekliği çevresine bakılarak tahmin edildi, rafineri bacalarının yeri yaklaşıktır. Hasan'ın atlayışı bir efsanedir. Bilgi kartlarının dayandığı kaynaklar:
 
+* Batman şehir verisi © [OpenStreetMap katkıcıları](https://www.openstreetmap.org/copyright), ODbL. `varlik/sehir.bin` bu veriden türetildi ve aynı lisansla paylaşılır. Yükseklik: Terrain Tiles (AWS)
+* Memurlar.net (AA) ve Gazete Vatan haberleri, Necat Nasıroğlu Külliyesi ve Batman'ın petrol tarihi
 * TDV İslâm Ansiklopedisi, Zeynel Bey Türbesi ve Batman maddeleri
 * Wikipedia, Old Bridge (Hasankeyf) ve Batman Museum
 * BEÜ Fen Bilimleri Dergisi 9 (3), 2020, Güneydoğu Türkiye Yarasaları

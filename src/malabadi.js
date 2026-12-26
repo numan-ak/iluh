@@ -56,7 +56,7 @@ function kalipGeo() { // ahsap iskele: kemer kurulana dek taslari tasir
   for (const z of [-3, -1, 1, 3]) { const P = []; for (let i = 0; i <= 12; i++) P.push(kemer(i / 12, -1, -.35)); for (let i = 11; i >= 0; i--) P.push(kemer(i / 12, 1, -.35)); for (let i = 1; i < P.length; i++) k(P[i - 1], P[i], .34, z); for (let i = 2; i < P.length - 2; i += 2) k(P[i], V(P[i].x, -4, 0), .30, z); for (const y of [2, 7, 12]) { const q = P.filter(p => p.y > y + .5), a = q[0].x, b = q[q.length - 1].x; k(V(a, y, 0), V(b, y, 0), .26, z); } for (let i = 4; i < P.length - 6; i += 4) { k(P[i], V(P[i + 2].x, 1, 0), .22, z); k(P[i + 2], V(P[i].x, 1, 0), .22, z); } }
   for (let i = 0; i <= 22; i++) { const t = i / 11, p = t <= 1 ? kemer(t, -1, -.12) : kemer(2 - t, 1, -.12); const g = new THREE.BoxGeometry(.5, .12, 7); g.translate(p.x, p.y, 0); L.push(Y.boyali(g, [.46, .30, .16])); } return Y.birles(L, ['position', 'normal', 'color']); }
 // Gun akisi: [saat, gunes yuksekligi (rad), zenit, ufuk, gunes cevresi, gun isigi rengi+gucu, gok isigi+gucu, sis rengi, sis yogunlugu, yildiz, pozlama]
-const K = [
+export const K = [
   [0, -.30, [.006, .009, .018], [.030, .040, .060], [.02, .03, .05], [.62, .74, 1, .9], [.16, .22, .36, .50], [.024, .032, .048], .0062, .0, 1.5],   // firtina
   [4, -.24, [.008, .014, .036], [.040, .062, .11], [.04, .05, .08], [.70, .80, 1, 1.5], [.14, .22, .44, .60], [.040, .060, .10], .0030, 1, 1.5],     // gece
   [5.6, -.10, [.030, .055, .14], [.40, .26, .24], [.55, .24, .12], [.75, .78, .95, .7], [.26, .34, .56, .95], [.16, .17, .22], .0040, .5, 1.4],    // tan
@@ -66,8 +66,8 @@ const K = [
   [17, .20, [.10, .20, .44], [.98, .72, .44], [1.6, .9, .4], [1, .74, .44, 4.4], [.62, .62, .72, 1.05], [.62, .50, .38], .0022, 0, .92],           // ikindi
   [18.6, .0, [.07, .10, .25], [1.1, .42, .20], [1.9, .55, .16], [1, .42, .18, 2.0], [.50, .42, .54, .95], [.44, .25, .22], .0034, .1, 1.15],       // gun batimi
   [20, -.20, [.010, .018, .046], [.060, .070, .13], [.10, .06, .08], [.70, .80, 1, 1.4], [.16, .24, .46, .62], [.046, .062, .11], .0030, .9, 1.5], [24, -.24, [.008, .014, .036], [.040, .062, .11], [.04, .05, .08], [.70, .80, 1, 1.5], [.14, .22, .44, .60], [.040, .060, .10], .0030, 1, 1.5]];
-const G = { uGY: { value: V(0, 0, -1) }, uZen: { value: new THREE.Color() }, uUfk: { value: new THREE.Color() }, uPar: { value: new THREE.Color() }, uYil: { value: 1 }, uBul: { value: .4 }, uAyV: { value: 1 }, uGunV: { value: 0 }, uIsi: { value: 0 }, uSim: { value: 0 } };
-function gok() {
+export const G = { uGY: { value: V(0, 0, -1) }, uZen: { value: new THREE.Color() }, uUfk: { value: new THREE.Color() }, uPar: { value: new THREE.Color() }, uYil: { value: 1 }, uBul: { value: .4 }, uAyV: { value: 1 }, uGunV: { value: 0 }, uIsi: { value: 0 }, uSim: { value: 0 } };
+export function gok() {
   const m = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { ...U, ...G, uAy: { value: AY } }, vertexShader: 'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}',
     fragmentShader: GLSL_GURULTU + `varying vec3 d;uniform vec3 uAy,uGY,uZen,uUfk,uPar;uniform float uTime,uYil,uBul,uAyV,uGunV,uSim;
     void main(){vec3 v=normalize(d);float y=max(v.y,0.),g=max(dot(v,normalize(uGY)),0.),yak=.35+.65*pow(max(dot(normalize(vec3(v.x,.0001,v.z)),normalize(vec3(uGY.x,.0001,uGY.z))),0.),1.6);
