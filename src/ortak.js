@@ -37,6 +37,7 @@ vec3 sonarRenk(vec3 w,vec3 n,vec3 v){vec2 s=sonar(w);if(s.y<.004)return vec3(0.)
  float k=pow(1.-abs(dot(n,v)),2.);
  vec3 fir=mix(vec3(.16,.85,.82),vec3(1.,.66,.26),uAni*.8);
  return fir*(s.y*(.018+.32*c+.15*k)+s.x*(.42+.7*c))*(1.-uAni*.62);}`;
+export const AYAR = { detay: 1 }; // dusuk kalitede yakin doku kapali
 // Hazir bir three malzemesine sonar, dunya konumu ve istege bagli renk kodu ekler
 export function yama(m, o = {}) {
   m.onBeforeCompile = (s) => {
@@ -55,7 +56,7 @@ export function yama(m, o = {}) {
        #endif
        vNw=normalize(mat3(modelMatrix)*_n);`);
     s.fragmentShader = s.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vW;varying vec3 vNw;' + GLSL_GURULTU + GLSL_SONAR + (o.doku ? GLSL_DOKU : '') + (o.fBas || ''))
+      .replace('#include <common>', '#include <common>\n' + (AYAR.detay ? '#define DETAY\n' : '') + 'varying vec3 vW;varying vec3 vNw;' + GLSL_GURULTU + GLSL_SONAR + (o.doku ? GLSL_DOKU : '') + (o.fBas || ''))
       .replace('#include <color_fragment>', '#include <color_fragment>\nvec3 gN=normalize(vNw)*(gl_FrontFacing?1.:-1.);vec3 dN=gN;float pur=.93;vec3 gV=normalize(cameraPosition-vW);vec3 ekIsik=vec3(0.);\n' + (o.renk || ''))
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=' + (o.doku ? 'pur' : 'roughness') + ';')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (o.doku ? 'normal=normalize((viewMatrix*vec4(dN,0.)).xyz);' : ''))
@@ -82,13 +83,30 @@ export async function dokular(yol, aniso) {
 const GLSL_DOKU = `
 uniform sampler2D tKc,tKn,tDc,tDn,tTc,tTn;
 vec3 agirlik(vec3 n){vec3 w=pow(abs(n),vec3(5.));return w/(w.x+w.y+w.z);}
-// yan yuzler (iki izdusum) ve istege bagli ust yuz
+float yakD(vec3 p){return smoothstep(26.,5.,length(cameraPosition-p));}
+// yan yuzler (iki izdusum) ve istege bagli ust yuz. Yakinda ince tas dokusu, genis alanda leke ve akinti eklenir
 void yanDoku(sampler2D c,sampler2D n,vec3 p,vec3 N,float ol,float guc,inout vec3 r,inout vec3 dn,inout float pr){
  vec2 w=pow(abs(N.xz),vec2(4.))+1e-4;w/=w.x+w.y;vec2 a=p.zy*ol,b=p.xy*ol;
  vec3 ca=texture2D(c,a).rgb,cb=texture2D(c,b).rgb,na=texture2D(n,a).rgb,nb=texture2D(n,b).rgb;
- r=ca*w.x+cb*w.y;vec2 ta=na.xy*2.-1.,tb=nb.xy*2.-1.;dn+=guc*(vec3(0.,ta.y,ta.x)*w.x+vec3(tb.x,tb.y,0.)*w.y);pr=na.z*w.x+nb.z*w.y;}
+ r=ca*w.x+cb*w.y;vec2 ta=na.xy*2.-1.,tb=nb.xy*2.-1.;dn+=guc*(vec3(0.,ta.y,ta.x)*w.x+vec3(tb.x,tb.y,0.)*w.y);pr=na.z*w.x+nb.z*w.y;
+ float m1=gn(p*vec3(.11,.17,.11)+3.),m2=gn(vec3(p.x*.9,p.y*.10,p.z*.9)+9.);r*=.80+.42*m1;r=mix(r,r*vec3(.58,.55,.52),smoothstep(.60,.86,m2)*.45);
+ #ifdef DETAY
+ float yk=yakD(p);vec2 e=p.zy*1.35+.37,g=p.xy*1.35+.61;vec4 gx=vec4(dFdx(e),dFdx(g)),gy=vec4(dFdy(e),dFdy(g));
+ if(yk>.01){vec3 da=textureGrad(tKn,e,gx.xy,gy.xy).rgb,db=textureGrad(tKn,g,gx.zw,gy.zw).rgb,dc=textureGrad(tKc,e,gx.xy,gy.xy).rgb*w.x+textureGrad(tKc,g,gx.zw,gy.zw).rgb*w.y;vec2 ea=da.xy*2.-1.,eb=db.xy*2.-1.;dn+=yk*.75*(vec3(0.,ea.y,ea.x)*w.x+vec3(eb.x,eb.y,0.)*w.y);r*=mix(1.,.62+1.05*dot(dc,vec3(.4,.4,.2)),yk*.8);
+  float lk=smoothstep(.66,.78,gn(p*2.1+5.)*.7+gn(p*9.)*.3)*yk;r=mix(r,vec3(.50,.47,.30)*(.6+.6*gn(p*24.)),lk*.38);}
+ #endif
+}
 void ustDoku(sampler2D c,sampler2D n,vec3 p,float ol,float guc,inout vec3 r,inout vec3 dn,inout float pr){
- vec2 a=vec2(p.x,-p.z)*ol;r=texture2D(c,a).rgb;vec3 na=texture2D(n,a).rgb;vec2 t=na.xy*2.-1.;dn+=guc*vec3(t.x,0.,-t.y);pr=na.z;}`;
+ vec2 a=vec2(p.x,-p.z)*ol;r=texture2D(c,a).rgb;vec3 na=texture2D(n,a).rgb;vec2 t=na.xy*2.-1.;pr=na.z;
+ #ifdef DETAY
+ // ikinci, dondurulmus ornek: doseme izi kaybolur
+ vec2 a2=vec2(a.x*.6157-a.y*.788,a.x*.788+a.y*.6157)*.71+.29;float k=smoothstep(.36,.64,gn(vec3(a*1.7,ol*9.)));vec3 r2=texture2D(c,a2).rgb,n2=texture2D(n,a2).rgb;vec2 t2=n2.xy*2.-1.;t2=vec2(t2.x*.6157+t2.y*.788,-t2.x*.788+t2.y*.6157);r=mix(r,r2,k);t=mix(t,t2,k);
+ float yk=yakD(p);vec2 e=vec2(p.x,-p.z)*1.1+.17,gx=dFdx(e),gy=dFdy(e);if(yk>.01){vec3 d=textureGrad(tTn,e,gx,gy).rgb,q=textureGrad(tTc,e,gx,gy).rgb;t+=(d.xy*2.-1.)*.6*yk;r*=mix(1.,.55+1.35*dot(q,vec3(.4,.4,.2)),yk*.7);}
+ #endif
+ dn+=guc*vec3(t.x,0.,-t.y);}
+// cimen: ruzgarla yatmis ince yapraklar. x: aydinlik, yz: egim
+vec3 cimen(vec2 p,float uz){float y1=smoothstep(60.,8.,uz),y2=smoothstep(22.,4.,uz);vec2 q=vec2(p.x*.82-p.y*.57,p.x*.57+p.y*.82),z=vec2(p.x*.5+p.y*.866,p.y*.5-p.x*.866);float a=gn(vec3(q*vec2(21.,4.5),1.)),b=gn(vec3(z*vec2(33.,7.),4.)),c=gn(vec3(q.yx*vec2(58.,13.),7.)),o=gn(vec3(p*1.6,2.));
+ float v=.5+(a-.5)*.45*y1+(b-.5)*.50*y1+(c-.5)*.75*y2+(o-.5)*.5;return vec3(clamp(v,.05,1.2),(vec2(a,b)-.5)*y1*.6);}`;
 // ---------- Isik havuzu ----------
 // Sahnedeki nokta isik sayisi degisirse butun malzemeler yeniden derlenir ve oyun donar. Kaynaklar yalniz tanimdir, HAVUZ kadar gercek isik onlari paylasir.
 export const HAVUZ = 5; const KAYNAK = []; let havuz; const _w = new THREE.Vector3();

@@ -8,7 +8,7 @@ Batman'ın simgesi bir yarasa ve Hasankeyf'in suların altındaki hafızası. Ta
 
 > A 3D browser game about a small bat in Batman, Türkiye. Call out in the dark and your echo wakes old Hasankeyf, the town now under a reservoir. Text and narration are in Turkish.
 
-Su yükselir, koloni gider, İluh geride kalır. Ana menü Batman'ın gece kabartmasıdır: İluh Hasankeyf, Batman, Malabadi, Mereto ve Hallan Çemi arasında uçar, her durak kendi ezgisiyle açılır. Şu an dört bölüm oynanıyor ve her anının kendi oyunu var.
+Su yükselir, koloni gider, İluh geride kalır. Ana menü Batman'ın gece kabartmasıdır: İluh Hasankeyf, Batman, Malabadi, Mereto ve Hallan Çemi arasında uçar, her durak kendi ezgisiyle açılır. Beş bölümün hepsi oynanıyor ve her anının kendi oyunu var.
 
 **Bölüm 1, Hasankeyf (dolunay)**
 
@@ -34,7 +34,7 @@ Su yükselir, koloni gider, İluh geride kalır. Ana menü Batman'ın gece kabar
 * **İluh:** Şehre adını veren mahallede damdan dama yankını izlersin.
 * **Meydan:** Petrol kuyusunun at başı her eğildiğinde seslenir, onu uyandırırsın.
 * **Cadde:** Diyarbakır Caddesi'nin lambalarını sesinle yakarsın. Sonuncusu yanınca bütün şehir ışır.
-* **Üç ışık:** Atatürk Parkı, Batman Park ve Petrol City'yi uyandırır, koloniyi parça parça toplarsın.
+* **Üç ışık:** Atatürk Parkı'nda halay kurar, Batman Park'ın ışığında güve avlar, Petrol City'nin üstünde ipi kopan uçurtmanın peşinden gidersin.
 * **Kubbe:** Necat Nasıroğlu Külliyesi'nin kubbesinde koloniye kavuşursun. Gerisini şehrin ışıkları anlatır.
 * **Serbest uçuş:** Şehrin üstünde günün istediğin saatinde uçarsın.
 
@@ -47,6 +47,17 @@ Su yükselir, koloni gider, İluh geride kalır. Ana menü Batman'ın gece kabar
 * **Zirve:** Bu kez sen susarsın, yavru seslenir. Gerisi ufukta.
 * **Serbest uçuş:** Dağda günün saatini seçer, istediğin yere baharı çağırırsın.
 
+**Bölüm 5, Hallan Çemi (12 bin yıl önce)**
+
+* **Göl:** Her seslenişte zaman geriye akar, baraj gölü çekilir ve köy ortaya çıkar.
+* **Köz:** Son kalan közü kanadının yeliyle canlandırırsın.
+* **Ocaklar:** Kıvılcımı rüzgârdan saklayarak evlerin arasından karanlık ocaklara taşırsın.
+* **Gölge:** Ateşin önünden geçer, gölgeni kayadaki çizgiye oturtursun.
+* **İlk ses:** Bir çocuk sana ad verir. Sonra dört bölümün insanlarını ateşin başına çağırırsın.
+* **Serbest uçuş:** Köyün üstünde günün saatini kendin seçersin.
+
+Köy, meydan, taş kaplar, ocaklar ve duvardaki yaban öküzü kazı bulgularına dayanır. Kayadaki yarasa ve çocuk oyunun masalıdır.
+
 ## Her bölümün duygusu
 
 Oyunda artık insanlar da var: sesin uyandırdığı, kordan ışığa dönüşen yankılar.
@@ -56,9 +67,11 @@ Oyunda artık insanlar da var: sesin uyandırdığı, kordan ışığa dönüşe
 * **Batman, umut.** Cadde ışıdıkça köylüler, işçiler, bavuluyla gelenler ve burada doğan çocuklar yürür. Parkta davulun vuruşuna uyup halayı büyütürsün.
 * **Mereto, şefkat.** Sesini kesersen yavru çığda geride kalır. Zirvede eteklerden mumlarla onu görmeye gelirler.
 
+* **Hallan Çemi, aidiyet.** Oyun boyunca tanıştığın herkes aynı ateşin çevresinde buluşur.
+
 ## Öne çıkanlar
 
-* İnsan figürleri `arac/yanki.py` ile üretilir, yürüyüş, halay ve kucaklaşma dahil bütün hareketler `src/insanlar.js` içinde kodla canlandırılır.
+* İnsan figürleri `arac/insanlar.py` ile üretilir: beden oranları [MakeHuman](https://github.com/makehumancommunity/makehuman) taban modelinden (CC0) gelir, yöresel kıyafetler ve deri giysiler kodla dikilir. Yakında ayrıntılı, uzakta hafif model çizilir, yürüyüş, halay ve kucaklaşma dahil bütün hareketler `src/insanlar.js` içinde kodla canlandırılır.
 * Şarkı, anlatıcı, efekt ve ortam ayrı ses kanallarındadır. Söz ve şarkı gelince rüzgâr ve su geri çekilir.
 
 * Bugünkü Batman gerçek ölçüde kuruldu: OpenStreetMap'ten 25 binden fazla bina, bütün sokaklar, parklar ve ağaçlar (`arac/sehir.py`, `src/sehir.js`). Simge yapılar elle modellendi (`src/simge.js`).
