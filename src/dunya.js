@@ -7,7 +7,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import * as Y from './yapi.js';
 import { UH, GLSL_HALKA } from './etki.js';
 import { Atli, insanGeo } from './atli.js';
-import { U, yama, GLSL_GURULTU, GLSL_SONAR, smooth, lerp, rng, f2, n2, clamp } from './ortak.js';
+import { U, yama, GLSL_GURULTU, GLSL_SONAR, smooth, lerp, rng, f2, n2, clamp, kaynak } from './ortak.js';
 
 export const YER = {
   kopru: new THREE.Vector3(75, -46, 12), minare: new THREE.Vector3(15, -31, 88),
@@ -229,7 +229,7 @@ export class Dunya {
     { const yy = []; for (let j = 0; j < 3; j++) for (let i = 0; i < 12; i++) { const x = 104 + i * 17.5 + (j % 2) * 7, z = -256 - j * 17; yy.push([x + r() * 2, yukseklik(x, z) - .1, z + r() * 2, (r() - .5) * .12]); } diz(yy, em2, this.yeni);
       const lp = []; for (let i = 0; i < 26; i++) { const x = 100 + i * 8.4, z = -211 - 3 * Math.sin(i * .5); lp.push(x, yukseklik(x, z) + 4.2, z); if (i % 2) lp.push(x, yukseklik(x, -243) + 5, -243); }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3)); const m = new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexShader: 'void main(){vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;gl_PointSize=clamp(900./-m.z,3.,46.);}', fragmentShader: 'uniform float uSafak;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(vec3(1.,.70,.38)*(exp(-d*4.5)*.8+smoothstep(.16,.1,d)*2.)*step(d,1.)*(1.-uSafak*.8),1.);}' }); this.yeni.add(new THREE.Points(g, m));
-      for (const [x, z, s] of [[122, -208, 260], [172, -208, 320], [232, -212, 300]]) { const l = new THREE.PointLight(0xffb066, s, 46, 1.7); l.position.set(x, yukseklik(x, z) + 5, z); this.yeni.add(l); } }
+      for (const [x, z, s] of [[122, -208, 260], [172, -208, 320], [232, -212, 300]]) { const l = kaynak(0xffb066, s, 46, 1.7); l.position.set(x, yukseklik(x, z) + 5, z); this.yeni.add(l); } }
     this.canli(yer, kalite, r); this.bitki(yer, kalite, r); this.sisler();
     // Su altindaki sehrin yanki izi
     this.iz = yankiNokta(birlestir(evler), kalite.nokta * 2, 1.5); this.g.add(this.iz);
@@ -237,7 +237,7 @@ export class Dunya {
     for (const k in this.yanki) { this.yanki[k].position.copy(YER[k]); this.g.add(this.yanki[k]); }
     // Yolgecen Hani agzi
     const ag = new THREE.Mesh(new THREE.CircleGeometry(9, 28, 0, Math.PI), new THREE.ShaderMaterial({ uniforms: U, side: THREE.DoubleSide, vertexShader: 'varying vec2 u;void main(){u=position.xy/9.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform float uAni,uTime;varying vec2 u;void main(){float d=length(u-vec2(0.,.12));vec3 c=vec3(.006,.006,.009)+uAni*vec3(1.,.42,.10)*exp(-d*3.2)*(1.05+.12*sin(uTime*6.));gl_FragColor=vec4(c,1.);}' })); this.han = ag; ag.scale.y = 1.35; ag.position.set(YER.han.x, -31, YER.han.z); this.g.add(ag);
-    const sicak = new THREE.PointLight(0xff9a3c, 0, 60, 1.6); sicak.position.set(YER.han.x, -24, YER.han.z - 6); this.g.add(sicak); this.hanIsik = sicak;
+    const sicak = kaynak(0xff9a3c, 0, 60, 1.6); sicak.position.set(YER.han.x, -24, YER.han.z - 6); this.g.add(sicak); this.hanIsik = sicak;
     for (let z = 50; z < 95; z += .5) if (yukseklik(YER.han.x, z) > -26) { YER.han.z = z - .6; break; } ag.position.z = YER.han.z - .2; ag.rotation.y = Math.PI; sicak.position.z = YER.han.z - 7;
     this.su = su(kalite.yansima); this.g.add(this.su);
   }
@@ -247,7 +247,7 @@ export class Dunya {
     const hm = yama(new THREE.MeshStandardMaterial({ color: 0x5a3b22, roughness: .85, side: THREE.DoubleSide }), { ad: 'duz' }), dg = birlestir([sil(.045, .05, 2.4, -.3, 8), kutu(1.0, .1, 1.7, -1.3, -.12, 0), kutu(.5, .1, 1.8, 1.1, -.12, 0)]);
     const fn = new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexShader: 'void main(){vec4 m=modelViewMatrix*vec4(0.,2.0,0.,1.);gl_Position=projectionMatrix*m;gl_PointSize=clamp(900./-m.z,4.,120.);}', fragmentShader: 'uniform float uTime;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(vec3(1.,.62,.26)*(exp(-d*4.)*.7+smoothstep(.16,.08,d)*2.)*step(d,1.)*(.9+.1*sin(uTime*9.)),1.);}' }), fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0], 3));
     const tm = yama(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .45, side: THREE.DoubleSide }), { ad: 'duz' }), tg2 = Y.tekne(), ti = new THREE.BufferGeometry(); ti.setAttribute('position', new THREE.Float32BufferAttribute(Y.tekneIsik(), 3)); const tim = fn.clone(); tim.uniforms = U; tim.vertexShader = 'void main(){vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;gl_PointSize=clamp(300./-m.z,2.,15.);}'; this.kayik = [[20, -70, 40, 26, .021, 0], [120, -40, 55, 34, -.016, 2], [-60, -120, 38, 24, .018, 4]].map((k, i) => { const g = new THREE.Group(), t = i !== 2, a = new THREE.Mesh(t ? tg2 : gv, t ? tm : hm), c = new THREE.Points(t ? ti : fg, t ? tim : fn); a.castShadow = true; c.frustumCulled = false; g.add(a, c); if (!t) g.add(new THREE.Mesh(dg, hm)); g.t = t; g.k = k; this.g.add(g); return g; });
-    { const l = new THREE.PointLight(0xffb060, 90, 26, 1.7); l.position.y = 4; this.kayik[0].add(l); }
+    { const l = kaynak(0xffb060, 90, 26, 1.7); l.position.y = 4; this.kayik[0].add(l); }
     // Eski sehrin sakinleri: evden eve kandil tasirlar
     const n = kalite.ad === 'dusuk' ? 60 : 150, fig = insanGeo('kadin'), ig = new THREE.InstancedBufferGeometry(); ig.index = fig.index; ig.attributes.position = fig.attributes.position; ig.attributes.normal = fig.attributes.normal; ig.attributes.aM = fig.attributes.aM;
     const A = new Float32Array(n * 3), B = new Float32Array(n * 3), F = new Float32Array(n), lp = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const a = yer[Math.floor(r() * yer.length)]; let b = null, m = 1e9; for (const e of yer) { const d = Math.hypot(e[0] - a[0], e[2] - a[2]); if (d > 9 && d < m && r() < .55) { m = d; b = e; } } b = b || a; const o = () => 5.6 + r() * 1.4, y = (x, z) => yukseklik(x, z); const ax = a[0] + o(), az = a[2] + r() * 3, bx = b[0] + o(), bz = b[2] - r() * 3; A.set([ax, y(ax, az), az], i * 3); B.set([bx, y(bx, bz), bz], i * 3); F[i] = r(); }

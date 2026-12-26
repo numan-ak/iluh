@@ -89,3 +89,10 @@ void yanDoku(sampler2D c,sampler2D n,vec3 p,vec3 N,float ol,float guc,inout vec3
  r=ca*w.x+cb*w.y;vec2 ta=na.xy*2.-1.,tb=nb.xy*2.-1.;dn+=guc*(vec3(0.,ta.y,ta.x)*w.x+vec3(tb.x,tb.y,0.)*w.y);pr=na.z*w.x+nb.z*w.y;}
 void ustDoku(sampler2D c,sampler2D n,vec3 p,float ol,float guc,inout vec3 r,inout vec3 dn,inout float pr){
  vec2 a=vec2(p.x,-p.z)*ol;r=texture2D(c,a).rgb;vec3 na=texture2D(n,a).rgb;vec2 t=na.xy*2.-1.;dn+=guc*vec3(t.x,0.,-t.y);pr=na.z;}`;
+// ---------- Isik havuzu ----------
+// Sahnedeki nokta isik sayisi degisirse butun malzemeler yeniden derlenir ve oyun donar. Kaynaklar yalniz tanimdir, HAVUZ kadar gercek isik onlari paylasir.
+export const HAVUZ = 5; const KAYNAK = []; let havuz; const _w = new THREE.Vector3();
+export function kaynak(renk, guc, uzak, sonum) { const o = Object.assign(new THREE.Object3D(), { color: new THREE.Color(renk), intensity: guc, distance: uzak, decay: sonum }); KAYNAK.push(o); return o; }
+export function havuzKur(sahne) { havuz = Array.from({ length: HAVUZ }, () => { const l = new THREE.PointLight(0xffffff, 0, 10, 1.7); sahne.add(l); return l; }); }
+export function havuzGun(kam) { const a = []; for (const k of KAYNAK) { if (k.intensity < .01) continue; let p = k, g = 1; while (p) { if (!p.visible) { g = 0; break; } if (!p.parent && !p.isScene) { g = 0; break; } p = p.parent; } if (!g) continue; k.getWorldPosition(_w); a.push([_w.distanceTo(kam) - k.distance, k, _w.x, _w.y, _w.z]); }
+  a.sort((x, y) => x[0] - y[0]); for (let i = 0; i < HAVUZ; i++) { const l = havuz[i], q = a[i]; if (!q) { l.intensity = 0; continue; } const k = q[1]; l.position.set(q[2], q[3], q[4]); l.color.copy(k.color); l.intensity = k.intensity; l.distance = k.distance; l.decay = k.decay; } }

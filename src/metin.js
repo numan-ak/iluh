@@ -13,36 +13,36 @@ export const ANLATI = {
   h1: 'Son dileği atına binmekti. Sonra surlara döndü ve durmadı.',
   h2: 'Atla İluh! Onunla atla!',
   h3: 'Yukarıdan seslenmişler: Hasan, keyfin nasıl? Kimi böyle anlatır. İlk ses senin.',
-  x0: 'Dinle. Bir ses hâlâ eksik. Rüzgârla geliyor, kuzeyden.', x1: 'Nehri tersine izle İluh. Önce Dicle, sonra Batman Çayı.', x2: 'Bak, aşağıdaki ışıklar senin adını taşıyan şehir.', x3: 'Fırtına toplanıyor. O köprü seni bekliyor.',
-  h4: 'Tut nefesini.', h5: 'Su onu tuttu. Taş ise adını.',
+  x0: 'Yankı bize yönü gösterdi. Gerçek koloni kuzeye uçtu.', x1: 'Nehri tersine izle İluh. Önce Dicle, sonra Batman Çayı.', x2: 'Bak, aşağıdaki ışıklar senin adını taşıyan şehir.', x3: 'Fırtına toplanıyor. Onlar da böyle bir gecede o köprüye sığınmıştı.',
+  h4: 'Tut nefesini.', h5: 'Su onu tuttu. O gece koloni de surların üstünden geçti, köprüye doğru.',
   p0: 'Hasankeyf. Yarısı suyun altında uyuyan, yarısı kıyıda yeniden uyanan şehir.', p1: 'Batman. Eski adı İluh, yani senin adın. Yarasa bu şehrin simgesi.', p2: 'Malabadi. Bir taş kemer, dokuz yüz yıldır suyun üstünden atlıyor.', p3: 'Mereto. Haziranda bile karı erimeyen dağ. Eteğinde çilek kokusu.', p4: 'Hallan Çemi. Burada bir ateş yandı, etrafında bir köy kuruldu. İlklerden biri.',
-  k0: 'Suyun altında bir köprü yatıyor. Onu uyandır.',
+  k0: 'Suyun altında bir köprü yatıyor. Üstünden kim geçtiyse hatırlar. Onu uyandır, koloniyi soralım.',
   k1: 'Sesin nereye değerse, köprü orada uyanır. Etrafında dolaş, onu sesinle boya.',
-  k2: 'Köprü geçeni unutmaz. İkinci ses de senin.',
-  n0: 'Şu ince sesi duyuyor musun? Bir minare, leylekleri çağırıyor.',
+  k2: 'Köprü onları görmüş. Kanatları suya değe değe geçmişler.',
+  n0: 'Şu ince sesi duyuyor musun? Leylek her göçü yukarıdan izler. Koloninin yolunu o bilir.',
   n1: 'Leylek gagasıyla konuşur. Kulağını ver, sonra aynısını sen söyle.', n3: 'Çok güzel. Bir daha.', n4: 'Olmadı, ama leylek sabırlıdır. Yeniden dinle.',
-  n2: 'Leylek her bahar döner, yuvası taşınmış olsa bile. Üçüncü ses.',
-  t0: 'Karşı kıyıda firuze bir kubbe uyuyor. Bir babanın oğluna yaptırdığı kubbe.',
+  n2: 'Leylek diyor ki, karşı kıyıya geçmişler. Firuze kubbeye.',
+  t0: 'Karşı kıyıda bir babanın oğluna yaptırdığı kubbe uyuyor. Koloni son gecesini orada geçirdi.',
   t1: 'Bu kubbenin bir bekçisi var. Puhu sese uçar. Uzakta seslen, onu oyala. Sonra sessizce kubbeye yaklaş.',
   t2: 'Geliyor. Sus ve uzaklaş. O seni değil, sesini arıyor.',
-  t3: 'Bütün renkler yerinde. Şimdi ona iyi bak, çünkü yola çıkacak.',
+  t3: 'Bütün renkler yerinde. Ama kubbe boş. Şimdi o da yola çıkacak.',
   y0: 'Taş yürür mü deme. Bu türbe yürüdü. Yanından ayrılma, sesinle yolunu aç.',
   y1: 'Ağır ağır, hiç incitmeden. Bütün şehir yol kenarında onu izledi.',
-  y2: 'İşte yeni Hasankeyf. Türbe burada, minare burada. Ev, bazen seninle gelen şeydir.',
-  s0: 'Bütün sesler tamam. Şimdi gölün ortasına uç ve hepsini birden söyle.',
+  y2: 'İşte yeni Hasankeyf. Türbe taşındı, minare taşındı, koloni de taşındı. Ev, bazen seninle gelen şeydir.',
+  s0: 'Hepsi aynı şeyi söylüyor, gittiler. Nereye gittiklerini yalnız eski şehir bilir. Gölün ortasına uç, hepsini birden çağır.',
   s1: 'Su geri çekiliyor. Sadece bir gece için, sadece sana.',
   s2: 'Bu, büyükannenin gördüğü Hasankeyf. Lambalara bak, sokaklara bak.',
   s3: 'Büyük mağaranın ağzında bir ışık var. Duyuyor musun? Seni çağırıyorlar.',
   s4: 'Kervan köprüden geçiyor. Nalları duyuyor musun?',
   b0: 'Yolunu mu şaşırdın? Dur, seslen. Yankı sana yolu gösterir.', b1: 'Bir şey olmaz küçüğüm. Kanatlarını topla, yeniden yüksel.', b2: 'Bir oyun taşı! Biri binlerce yıl önce bununla oynamış.',
   l0: 'Kanatların ağırlaştı. Kemerin altına sığın İluh, orada yağmur yok.',
-  l1: 'Dokuz yüz yıldır yağmur bu taşın üstünden akar. Altında hep bir yolcuya yer var. Sesini taşa ver.', l2: 'Duyuyor musun? Taş sesini geri veriyor, her seferinde biraz daha sıcak.',
+  l1: 'Dokuz yüz yıldır yağmur bu taşın üstünden akar. Koloni de altında bekledi. Sesini taşa ver, belki cevap verir.', l2: 'Duyuyor musun? Taş sesini geri veriyor, her seferinde biraz daha sıcak.',
   l3: 'Şimdi köprünün hatırladığı ilk geceye gidelim. Kemer henüz yok. Taşları sesinle yerine çağır.', l4: 'Dur, tek yana yüklenme. Kemer iki kıyıdan birlikte büyür.', l5: 'Bu yan tamam. Şimdi karşı kıyıyı çağır.',
   l6: 'Son taş yukarıda bekliyor. O inince iki yarım birbirine yaslanır.', l7: 'İskele düştü, kemer kaldı. Birbirine yaslanan taş yıkılmaz.',
   l8: 'Sisin içinde bir kervan var. Yolu göremiyorlar. Fenerleri sesinle yak, seni izlesinler.', l9: 'İşte böyle. Işık nereye varırsa kervan oraya yürür.', l10: 'Şu odalara bak. Kışın yolcular orada ısınır, pencereden suyu seyrederdi.',
   l11: 'Bir gezgin, bu kemerin altına Ayasofya’nın kubbesi sığar diye yazmış. Hadi deneyelim. Kubbeyi sesinle it.', l12: 'Sığdı! Gezgin doğru söylemiş.',
-  l13: 'Gece bitiyor küçüğüm. Yarasalar şimdi uyur. Ama sen bir kerecik bak.', l14: 'Güneş her sabah önce bu kemerden geçer.', l15: 'İki kıyı, bir kemer. Kavuşmak isteyen, köprü kurar.',
-  e0: 'Hoş geldin İluh.', e1: 'Ev, sesine cevap veren yerdir.',
+  l13: 'Gece bitiyor küçüğüm. Koloni burada da yok. Ama köprü bana bir şey fısıldadı.', l14: 'Uzağa gitmemişler. Üstünden geçtiğimiz ışıklı şehirdeler. Senin adını taşıyan şehirde.', l15: 'İki kıyı, bir kemer. Kavuşmak isteyen, köprü kurar.',
+  e0: 'Hoş geldin İluh.', e1: 'Koloni. Ama dokunma küçüğüm, bu da bir yankı. Su dönünce onlar da silinecek.',
 };
 export const HEDEF = {
   bak: ['Fareyle bak, W ile uç. Bırakırsan İluh havada asılı kalır.', 'Solda parmağınla uç, sağda kaydırarak bak. Bırakırsan asılı kalır.'], ses: ['Boşluk tuşuyla seslen', 'Seslen düğmesine dokun'], guve: 'Güveleri izle', cik: 'Ay ışığına uç',
@@ -100,3 +100,12 @@ export const DURAK = [
 ];
 export const KANDIL = ['Mağara', 'Göl', 'Atlı', 'Köprü', 'Minare', 'Kubbe', 'Yürüyen taş', 'Eski şehir'];
 export const KANDILM = ['Sığınak', 'Taş taş', 'Kervan', 'Kubbe', 'Güneş'];
+// Keşif defteri: koloninin izi, hikayenin sirasiyla
+export const IZLER = [
+  { ad: 'Hasankeyf', l: ['magara', 'yarasa', 'hasan', 'kopru', 'minare', 'turbe', 'yuruyen', 'yeni', 'oyun', 'dengbej', 'iluh'] },
+  { ad: 'Malabadi', l: ['malabadi', 'kemer', 'kervan', 'kubbe', 'bad'] },
+];
+export const IZ = {
+  magara: 'Su yükselince koloni buradan uçtu. İluh uyuyakaldı.', hasan: 'Surların üstünden köprüye doğru geçtiler.', kopru: 'Kanatları suya değe değe altından uçtular.', minare: 'Leylek yukarıdan gördü: karşı kıyıya, firuze kubbeye.', turbe: 'Son geceleri bu kubbede geçti.',
+  yuruyen: 'Taş bile taşındı. Koloni de yeni bir yer aradı.', dengbej: 'Eski şehir yankısıyla yönü gösterdi: kuzey.', malabadi: 'Fırtınada bu kemerin altında beklediler.', kervan: 'Fenerlerin izinden ışığa doğru uçtular.', bad: 'Uzağa gitmemişler. Senin adını taşıyan şehirdeler.',
+};

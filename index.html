@@ -24,30 +24,31 @@
 </div>
 <p id="altyazi" aria-live="polite"></p>
 <aside id="kunye"></aside>
-<svg id="bag" aria-hidden="true"><path pathLength="1"/><circle r="5"/></svg><section id="sunum" aria-live="polite"></section><p id="gec"><span class="pc">Geçmek için seslen</span><span class="mb">Geçmek için dokun</span></p>
+<svg id="bag" aria-hidden="true"><path pathLength="1"/><circle r="5"/></svg><section id="sunum" aria-live="polite"></section><div id="gec"><span class="pc"><kbd>Boşluk</kbd> Sonraki</span><span class="mb">Sonraki için dokun</span><button id="gecT"><span class="pc"><kbd>Enter</kbd> </span>Hepsini geç</button></div>
 <div id="dokun" hidden><div id="cubuk"><i></i></div><button id="bTut">Tutun</button><button id="bHiz">Hızlan</button><button id="bSes">Seslen</button></div>
 <main id="menu">
   <h1 aria-label="İluh"><svg viewBox="0 0 424 188" role="img" aria-hidden="true"><g fill="currentColor"><path d="M22 6.500a10.500 10.500 0 1 1 0 21a10.500 10.500 0 1 1 0 -21Z"/><path d="M10.5 40H33.5C29.8 49 29 62 29 76V112C29 126 29.8 139 33.5 148H10.5C14.2 139 15 126 15 112V76C15 62 14.2 49 10.5 40Z"/><path d="M62.5 40H85.5C81.8 49 81 62 81 76V112C81 126 81.8 139 85.5 148H62.5C66.2 139 67 126 67 112V76C67 62 66.2 49 62.5 40Z"/><path d="M74 148V135H104C116 135 123 130 126 120L122.500 148Z"/><path d="M322.5 40H345.5C341.8 49 341 62 341 76V112C341 126 341.8 139 345.5 148H322.5C326.2 139 327 126 327 112V76C327 62 326.2 49 322.5 40Z"/><path d="M388.5 40H411.5C407.8 49 407 62 407 76V112C407 126 407.8 139 411.5 148H388.5C392.2 139 393 126 393 112V76C393 62 392.2 49 388.5 40Z"/><path d="M334 87.5V100.5C352 99 382 99 400 100.5V87.5C382 89 352 89 334 87.5Z"/></g><path class="yar" fill="currentColor" fill-rule="evenodd" d="M214 109L209.5 110C208 100 204 91 197 84C194 95 194 106 198 116C199 121 197 125 193 125C177 123 169 106 168 82C168 70 168 60 166 51C169 47 173 44 179 43C174 37 165 36 160 41C157 30 152 19 143 8C147 30 143 50 129 66C142 72 147 88 141 112C157 112 168 124 171 146C183 137 197 141 203 153C206 160 209 168 214 180C219 168 222 160 225 153C231 141 245 137 257 146C260 124 271 112 287 112C281 88 286 72 299 66C285 50 281 30 285 8C276 19 271 30 268 41C263 36 254 37 249 43C255 44 259 47 262 51C260 60 260 70 260 82C259 106 251 123 235 125C231 125 229 121 230 116C234 106 234 95 231 84C224 91 220 100 218.5 110L214 109ZM205.5 118a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0ZM217.9 118a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0Z"/></svg></h1>
-  <div id="yan"><button id="bDefter">Keşif defteri</button><button id="bAyar">Ayarlar</button></div>
+  <div id="yan"><button id="bDefter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 4.800 7 4.300 3.500 4.500v13.500c3.500-.2 6.500.3 8.500 2 2-1.700 5-2.200 8.500-2V4.500C17 4.300 14 4.800 12 6.500zM12 6.500V20"/></svg><span>Keşif defteri</span><small></small></button><button id="bAyar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg><span>Ayarlar</span></button></div>
   <section id="durak" aria-live="polite">
     <p id="dAlt"></p><h2 id="dAd"></h2><p id="dMetin"></p>
     <div id="anilar" role="group" aria-label="Hasankeyf anıları"></div>
-    <div class="eylem"><button id="bBasla" class="ana" disabled>Seslen ve uç</button><button id="bSerbest" hidden>Serbest uç</button><button id="bGecis" hidden>Nehir yolculuğunu izle</button><p id="dDurum"></p></div>
+    <div class="eylem"><button id="bBasla" class="ana" disabled>Seslen ve uç</button><button id="bSerbest" hidden>Serbest uç</button><button id="bGecis" hidden>Nehir yolculuğu</button><p id="dDurum"></p></div>
   </section>
-  <nav id="gez"><button id="onc" aria-label="Önceki durak">‹</button><div id="rota" role="group" aria-label="Batman haritası"></div><button id="sonr" aria-label="Sonraki durak">›</button></nav>
+  <nav id="gez"><button id="onc" aria-label="Önceki durak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div id="rota" role="group" aria-label="Batman haritası"></div><button id="sonr" aria-label="Sonraki durak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></nav>
   <p id="durum" aria-live="polite">Yükleniyor</p>
 </main>
-<dialog id="defter"><header><h2>Keşif defteri</h2><button class="kapat" aria-label="Kapat">Kapat</button></header><div id="defterIc"></div></dialog>
-<dialog id="ayar"><header><h2>Ayarlar</h2><button class="kapat" aria-label="Kapat">Kapat</button></header>
+<dialog id="defter" aria-labelledby="dBas"><header><h2 id="dBas">Keşif defteri</h2><p id="dSay"></p><button class="kapat" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="izler"></div><article id="yaprak"></article><nav id="cevirt"><button id="sOnce" aria-label="Önceki sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="sSonra" aria-label="Sonraki sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></nav></dialog>
+<dialog id="ayar"><header><h2>Ayarlar</h2><button class="kapat" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div class="iki"><section>
   <label>Ses <input type="range" id="aSes" min="0" max="1" step=".05"></label>
-  <label>Müzik <input type="range" id="aMuz" min="0" max="1" step=".05"></label>
+  <label>Şarkılar <input type="range" id="aMuz" min="0" max="1" step=".05"></label>
   <label>Yön hassasiyeti <input type="range" id="aHas" min=".5" max="1.8" step=".1"></label>
   <label>Anlatıcı sesi <input type="checkbox" id="aAnl"></label>
   <label>Dikey yönü ters çevir <input type="checkbox" id="aTer"></label>
   <label>Görüntü kalitesi <select id="aKal"><option value="oto">Otomatik</option><option value="yuksek">Yüksek</option><option value="orta">Orta</option><option value="dusuk">Düşük</option></select></label>
-  <p class="kucuk">Kalite değişikliği sayfa yenilenince uygulanır.</p>
-  <h3>Tuşlar</h3>
-  <dl><dt>Fare</dt><dd>Bak ve yön ver</dd><dt>W</dt><dd>İleri uç, bırakınca süzül ve asılı kal</dd><dt>S, A, D</dt><dd>Geri, sola, sağa</dd><dt>E, Q</dt><dd>Yüksel, alçal</dd><dt>Boşluk ya da tık</dt><dd>Seslen</dd><dt>Shift</dt><dd>Hızlan</dd><dt>F</dt><dd>Taşa tutun ya da bırak</dd><dt>Esc</dt><dd>Duraklat</dd></dl>
+  <p class="kucuk">Kalite değişikliği sayfa yenilenince uygulanır.</p></section><section>
+  <h3>Nasıl uçulur</h3>
+  <dl class="mb"><dt>Sol taraf</dt><dd>Parmağını sürükle, o yöne uç</dd><dt>Sağ taraf</dt><dd>Kaydır, çevrene bak</dd><dt>Seslen</dt><dd>Yankın yolu ve anıları gösterir</dd><dt>Hızlan</dt><dd>Basılı tut</dd><dt>Tutun</dt><dd>Taşa asıl, dinlen</dd></dl>
+  <dl class="pc"><dt>Fare</dt><dd>Bak ve yön ver</dd><dt>W</dt><dd>İleri uç, bırakınca süzül ve asılı kal</dd><dt>S, A, D</dt><dd>Geri, sola, sağa</dd><dt>E, Q</dt><dd>Yüksel, alçal</dd><dt>Boşluk ya da tık</dt><dd>Seslen</dd><dt>Shift</dt><dd>Hızlan</dd><dt>F</dt><dd>Taşa tutun ya da bırak</dd><dt>Esc</dt><dd>Duraklat</dd></dl></section></div>
 </dialog>
 <dialog id="mola"><h2>Mola</h2><button id="mSur" class="ana">Uçmaya devam et</button><div id="mSaat" hidden><label for="aSaat">Günün saati</label><input id="aSaat" type="range" min="0" max="24" step="0.1"><label><input id="aYag" type="checkbox"> Fırtına</label></div><button id="mDef">Keşif defteri</button><button id="mAyar">Ayarlar</button><button id="mTam">Tam ekran</button><button id="mCik">Ana menü</button></dialog>
 <section id="son" hidden></section>

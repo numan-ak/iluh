@@ -1,6 +1,6 @@
 // Acilis magarasi: egri boyunca gurultuyle oyulmus tunel
 import * as THREE from 'three';
-import { yama, n2, lerp, rng } from './ortak.js';
+import { yama, n2, lerp, rng, kaynak } from './ortak.js';
 const O = new THREE.Vector3(3000, 300, 0);
 const P = [[0, 0, 0], [0, 1, -26], [6, 2, -55], [26, -3, -82], [58, -2, -92], [90, 5, -84], [116, 12, -98], [128, 14, -130], [118, 9, -162], [96, 10, -186], [90, 13, -216], [92, 15, -246]].map(p => new THREE.Vector3(...p).add(O));
 const YR = [[0, 11], [.10, 9], [.22, 5.5], [.34, 8], [.46, 7], [.58, 15], [.68, 13], [.78, 6.5], [.9, 7], [1, 9]];
@@ -14,7 +14,7 @@ export class Magara {
     const r = rng(4), m2 = mat(), D = new THREE.Object3D(); for (let k = 0; k < 3; k++) { const n = 70, I = new THREE.InstancedMesh(mod['sarkit' + k], m2, n); for (let q = 0; q < n; q++) { const i = 10 + Math.floor(r() * (M - 26)), t = i / M, R = yaricap(t), T = cer.tangents[i]; sag.crossVectors(T, Y).normalize(); const alt = r() < .28, o = (r() - .5) * 1.5, s = R * (.09 + r() * .11) * [1, .75, 1.3][k]; D.position.copy(this.nok[i]).addScaledVector(sag, o * R * .62); D.position.y += alt ? -R * .60 : R * (1.02 * Math.sqrt(Math.max(.1, 1 - o * o * .5))) - s * [3, 4.8, 1.9][k]; D.rotation.set(alt ? Math.PI : 0, r() * 6, 0); if (alt) D.position.y += s * [2.6, 4.4, 1.5][k]; D.scale.setScalar(s); D.updateMatrix(); I.setMatrixAt(q, D.matrix); } I.frustumCulled = false; this.g.add(I); }
     // Cikistaki ay isigi
     const e = this.nok[M], a = new THREE.Mesh(new THREE.CircleGeometry(16, 40), new THREE.ShaderMaterial({ fog: false, vertexShader: 'varying vec2 u;void main(){u=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 u;void main(){float d=length(u)*2.;gl_FragColor=vec4(mix(vec3(.62,.78,1.),vec3(.10,.17,.32),smoothstep(0.,.8,d))*1.5,1.);}' })); a.position.copy(e).addScaledVector(cer.tangents[M], 3); a.lookAt(this.nok[M - 5]); this.g.add(a);
-    const l = new THREE.PointLight(0x9fc4ff, 1500, 75, 1.7); l.position.copy(this.nok[M - 10]); this.g.add(l); const l2 = new THREE.PointLight(0x7fb0ff, 260, 40, 1.8); l2.position.copy(this.nok[Math.round(M * .63)]); l2.position.y += 9; this.g.add(l2);
+    const l = kaynak(0x9fc4ff, 1500, 75, 1.7); l.position.copy(this.nok[M - 10]); this.g.add(l); const l2 = kaynak(0x7fb0ff, 260, 40, 1.8); l2.position.copy(this.nok[Math.round(M * .63)]); l2.position.y += 9; this.g.add(l2);
     this.bas = this.nok[9].clone(); this.yon = Math.atan2(-(this.nok[14].x - this.bas.x), -(this.nok[14].z - this.bas.z));
   }
   t(p) { let b = 1e9, k = this.i; for (let i = Math.max(0, this.i - 12); i <= Math.min(this.N, this.i + 12); i++) { const d = this.nok[i].distanceToSquared(p); if (d < b) { b = d; k = i; } } this.i = k; return k / this.N; }
