@@ -47,7 +47,19 @@ Su yükselir, koloni gider, İluh geride kalır. Ana menü Batman'ın gece kabar
 * **Zirve:** Bu kez sen susarsın, yavru seslenir. Gerisi ufukta.
 * **Serbest uçuş:** Dağda günün saatini seçer, istediğin yere baharı çağırırsın.
 
+## Her bölümün duygusu
+
+Oyunda artık insanlar da var: sesin uyandırdığı, kordan ışığa dönüşen yankılar.
+
+* **Hasankeyf, veda.** Sular çekilince dört evin son günü canlanır. Yaklaşıp susarsan sesini sana verir.
+* **Malabadi, hasret.** Köprüden önce iki kıyı arasında iki kişinin sesini sen taşırsın. Kemer tamamlanınca ortada buluşurlar.
+* **Batman, umut.** Cadde ışıdıkça köylüler, işçiler, bavuluyla gelenler ve burada doğan çocuklar yürür. Parkta davulun vuruşuna uyup halayı büyütürsün.
+* **Mereto, şefkat.** Sesini kesersen yavru çığda geride kalır. Zirvede eteklerden mumlarla onu görmeye gelirler.
+
 ## Öne çıkanlar
+
+* İnsan figürleri `arac/yanki.py` ile üretilir, yürüyüş, halay ve kucaklaşma dahil bütün hareketler `src/insanlar.js` içinde kodla canlandırılır.
+* Şarkı, anlatıcı, efekt ve ortam ayrı ses kanallarındadır. Söz ve şarkı gelince rüzgâr ve su geri çekilir.
 
 * Bugünkü Batman gerçek ölçüde kuruldu: OpenStreetMap'ten 25 binden fazla bina, bütün sokaklar, parklar ve ağaçlar (`arac/sehir.py`, `src/sehir.js`). Simge yapılar elle modellendi (`src/simge.js`).
 * Mereto'nun yükseltisi gerçek veridir (`varlik/mereto.bin`, `src/mereto.js`). Bulut denizi 2.548 metrede durur, altında kar yağar, üstünde güneş vardır.
@@ -90,8 +102,9 @@ Bütün yazılar `src/metin.js` içindedir. Ses dosyaları `varlik/ses/` klasör
 
 ## Gerçek ve kurgu
 
-Hasankeyf ve Malabadi'de mesafeler ve yapılar oyun için sadeleştirildi. Batman'da bina ve sokakların yeri gerçektir, cephe renkleri temsilîdir. Haritada kat sayısı yazmayan binaların yüksekliği çevresine bakılarak tahmin edildi, rafineri bacalarının yeri yaklaşıktır. Mereto'da dağın biçimi gerçektir; kar tünelinin yeri, çığ ve bahar oyun içindir, zirvedeki kilise fotoğraflara bakılarak sadeleştirildi. Hasan'ın atlayışı bir efsanedir. Bilgi kartlarının dayandığı kaynaklar:
+Hasankeyf ve Malabadi'de mesafeler ve yapılar oyun için sadeleştirildi. Batman'da bina ve sokakların yeri gerçektir, cephe renkleri temsilîdir. Haritada kat sayısı yazmayan binaların yüksekliği çevresine bakılarak tahmin edildi, rafineri bacalarının yeri yaklaşıktır. Mereto'da dağın biçimi gerçektir; kar tünelinin yeri, çığ ve bahar oyun içindir, zirvedeki kilise fotoğraflara bakılarak sadeleştirildi. Hasan'ın atlayışı ve Malabadi'nin iki kıyısındaki iki genç birer efsanedir. Bilgi kartlarının dayandığı kaynaklar:
 
+* Medyascope ve bianet, Hasankeyf'in son günleri ve taşınan mezarlar. Sahnelerdeki kişiler ve sözleri kurgudur
 * Batman şehir verisi © [OpenStreetMap katkıcıları](https://www.openstreetmap.org/copyright), ODbL. `varlik/sehir.bin` bu veriden türetildi ve aynı lisansla paylaşılır. Yükseklik: Terrain Tiles (AWS)
 * Memurlar.net (AA) ve Gazete Vatan haberleri, Necat Nasıroğlu Külliyesi ve Batman'ın petrol tarihi
 * TDV İslâm Ansiklopedisi, Zeynel Bey Türbesi ve Batman maddeleri

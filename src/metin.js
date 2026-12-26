@@ -42,6 +42,10 @@ export const ANLATI = {
   l8: 'Sisin içinde bir kervan var. Yolu göremiyorlar. Fenerleri sesinle yak, seni izlesinler.', l9: 'İşte böyle. Işık nereye varırsa kervan oraya yürür.', l10: 'Şu odalara bak. Kışın yolcular orada ısınır, pencereden suyu seyrederdi.',
   l11: 'Bir gezgin, bu kemerin altına Ayasofya’nın kubbesi sığar diye yazmış. Hadi deneyelim. Kubbeyi sesinle it.', l12: 'Sığdı! Gezgin doğru söylemiş.',
   l13: 'Gece bitiyor küçüğüm. Koloni burada da yok. Ama köprü bana bir şey fısıldadı.', l14: 'Uzağa gitmemişler. Üstünden geçtiğimiz ışıklı şehirdeler. Senin adını taşıyan şehirde.', l15: 'İki kıyı, bir kemer. Kavuşmak isteyen, köprü kurar.',
+  v0: 'Dört evden dört ses geliyor. Son günün sesleri. Yaklaş, sus ve dinle.', v1: '“Narları topla kızım. Ağacı götüremeyiz.”', v2: 'Kapıyı kilitledi, anahtarı cebine koydu. Suyun açacağını bile bile.', v3: '“Seni de götürüyoruz baba. Burada yalnız bırakmayız.”', v4: '“Mağaraya seslenirdik, hep aynı şeyi söylerdi. Yine gel.”', v5: 'Ürktüler. Biraz bekle, sessizce yaklaş.', v6: 'Dört evin sesi artık sende. Su onları alamaz.',
+  a0: 'Köprüden önce. İki kıyı, iki kişi. Su, seslerini yutuyor.', a1: '“Buradayım!” Sesi rüzgârda dağılıyor. Yaklaş, onu al.', a2: 'Sesi sende. Sönmeden karşı kıyıya götür.', a3: '“Duydum! Su geçit vermiyor.” Cevabını geri götür.', a4: '“Öyleyse taş taşırım, bir ömür sürse de.” Son bir kez karşıya.', a5: '“Bir taş da ben koyarım.”', a6: 'Ses suya düştü. Geri dön, yeniden al.', a7: 'Su aynı su. Ama artık aralarında değil.',
+  d0: '1940. Bu tepede dört yüz dokuz kişi yaşıyordu.', d1: 'Sonra petrol çıktı. Uzak köylerden, uzak şehirlerden geldiler.', d2: 'Ellerinde bir bavul, akıllarında bıraktıkları ev.', d3: 'Her yanan pencere, burada kalmaya karar veren biri.', d4: 'Davul çalıyor. Vuruşa denk getirip seslen, halaya biri daha katılsın.', d5: 'Omuz omuza verince kimse yabancı kalmıyor.', d6: 'Otobüsten indi, kimseyi tanımıyordu. Biri adını seslendi.', d7: 'Çocuklar bu şehirde doğdu. Onlar için gurbet diye bir yer yok.',
+  r23: 'Yavru sesini duymuyor! Seslen!', r24: 'Onu karda bırakamazsın. Geri dön.', r25: 'Dağın eteğinden ışıklar çıkıyor. Onu görmeye geliyorlar.',
   r0: 'Mereto Dağı. Kar her sesi yutuyor.', r1: 'Bir yavru, bu karın içinde bir yerde uyuyor.', r2: 'Dur ve dinle. Kalbi çok yavaş atıyor.', r3: 'Kalp sesi güçlendi. Yaklaştın.', r4: 'Kar tüneli. Yavru tavanda, kanatlarına sarınmış.',
   r5: 'Aceleyle uyanırsa gücü tükenir. Kalbi attıkça seslen, yavaş yavaş hızlansın.', r6: 'Biri seni böyle uyandırmıştı. Şimdi sıra sende.', r7: 'Uyan küçüğüm.', r8: 'Uyandı. Peşinden geliyor!', r9: 'Kar yerinden oynadı. Aşağı uç, sesini kesme, yavru seni duysun!', r10: 'Çığın önündeki rüzgâr sizi havaya kaldırdı.',
   r11: 'Bulutların üstü. Yavru güneşi ilk kez görüyor.', r12: 'Karnı aç ama burada hâlâ kış. Baharı çağır.', r13: 'Sesin nereye değerse kar orada çözülüyor.', r14: 'Çiçekler açtı, kelebekler geldi. Yavru avlanmayı öğreniyor.', r15: 'Zirve seni bekliyor. Yanında o da gelsin.',
@@ -60,6 +64,7 @@ export const HEDEF = {
   yuru: 'Türbenin yanında kal, seslenerek yolunu aç', muze: 'Müzenin üstünde seslen', gol: 'Gölün ortasına uç ve seslen', eski: 'Eski şehrin üstünde uç', han: 'Büyük mağaranın ağzına gir',
   siginak: 'Kemerin altına sığın', tasSes: ['Kemerin altında seslen (Boşluk)', 'Kemerin altında seslen'], tas: 'Kemerin iki yanında seslen, taşları dengeli çağır', kilit: 'Son taşa yüksel ve seslen', fener: 'Yol boyunca uç, seslenerek fenerleri yak', kubbe: 'Işık kubbenin arkasına geç, seslenerek kemerin altına it', gunes: 'Suyun üstünde, kemerin karşısında dur',
   iluhSes: ['Damların üstünde seslen (Boşluk)', 'Damların üstünde seslen'], yankiGel: 'Yankının geldiği yere uç, kaybedersen yeniden seslen', meydan: 'Meydana uç, petrol kuyusunu bul', atbasi: 'At başı yere eğildiği anda seslen', caddeye: 'Diyarbakır Caddesi’nin başına uç', lamba: 'Cadde boyunca uç, seslenerek lambaları yak', ucyer: 'Işığı bekleyen üç yere uç ve seslen', kulliye: 'Külliyenin kubbesine çık ve seslen',
+  dinle4: 'Işığa yaklaş, seslenmeden bekle', han4: 'Sesleri mağaraya götür', sesAl: 'Işığın yanına uç ve seslen', sesVer: 'Sesi sönmeden karşı kıyıya götür', halay: 'Davulun vuruşunda seslen',
   kalp: 'Kalp sesini izle, seslenince kar susar', tunele: 'Tünele gir, yavruyu bul', uyandir: 'Kalp attığı anda seslen, yavaşça hızlandır', kacis: 'Dereden aşağı uç, seslenerek yavruyu yanında tut', cayir: 'Bulutların üstündeki düzlüğe uç', bahar: 'Karın üstünde seslen, baharı çağır', zirve: 'Zirvedeki kiliseye uç', sus: 'Seslenme, bekle',
   serbestK: ['T ile zamanı ilerlet, R ile geri al. Seslen, kar altından bahar çıksın.', 'Günün saatini mola menüsünden seç. Seslen, kar altından bahar çıksın.'],
   serbestB: ['T ile zamanı ilerlet, R ile geri al. Yükseldikçe daha hızlı uçarsın.', 'Günün saatini mola menüsünden seçebilirsin.'],
@@ -143,4 +148,12 @@ export const IZ = {
   uyku: 'Koloni bir kişi eksik döndü şehre.', kartunel: 'Yavru sıcaktan değil, sessizlikten uyuyakalmış.', terslale: 'İlk avını burada, çiçeklerin arasında yakaladı.', mereto: 'Üç bölümün sesi bu zirvede tek sese döndü.',
   iluh: 'Damlar hâlâ senin adını söylüyor.', petrol: 'Yerin altından gelen sese doğru uçtular.', cadde: 'Lambalara güveler, güvelere koloni geldi.', ataturkpark: 'Bir kısmı gündüzü çamların arasında geçirdi.', batmanpark: 'Beyaz dalganın gölgesinde beklediler.', petrolcity: 'En uzaktakiler kırık köşedeydi.', kulliye: 'Hepsi bu kubbenin üstünde buluştu.', simge: 'Hiç gitmemişler. Şehir onların biçimindeymiş.',
   yuruyen: 'Taş bile taşındı. Koloni de yeni bir yer aradı.', dengbej: 'Eski şehir yankısıyla yönü gösterdi: kuzey.', malabadi: 'Fırtınada bu kemerin altında beklediler.', kervan: 'Fenerlerin izinden ışığa doğru uçtular.', bad: 'Uzağa gitmemişler. Senin adını taşıyan şehirdeler.',
+};
+
+// Bolum acilislari: her yolculugun duygusu
+export const ACILIS = {
+  hasankeyf: ['Hasankeyf', 'Veda', 'Bir evi bırakmak, onu unutmak değildir.'],
+  malabadi: ['Malabadi', 'Hasret', 'İki kıyı birbirini görür, ama duyamaz.'],
+  batman: ['Batman', 'Umut', 'Herkes bir yerden geldi. Işığı birlikte yaktılar.'],
+  sason: ['Mereto', 'Şefkat', 'Uyandırıldığın gibi uyandır.'],
 };
