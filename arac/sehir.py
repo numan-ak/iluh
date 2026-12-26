@@ -11,7 +11,7 @@ for f in sorted(glob.glob(HAM+'/b*.osm')):
         if e.tag=='node': N[e.get('id')]=((float(e.get('lon'))-41.125)*87870,(37.887-float(e.get('lat')))*111000,t)
         elif e.tag=='way': W[e.get('id')]=([c.get('ref') for c in e if c.tag=='nd'],t)
 P=lambda w:[N[i][:2] for i in w if i in N]
-X0,X1,Z0,Z1,HC=-2900,2400,-4800,2300,50
+X0,X1,Z0,Z1,HC=-3450,2400,-4800,2300,50
 def ic(p): return X0<p[0]<X1 and Z0<p[1]<Z1
 def dp(p,e):
     if len(p)<3: return p
@@ -34,6 +34,20 @@ for j in range(nz):
         l=[gv(37.887-(Z0+j*HC+b)/111000,41.125+(X0+i*HC+a)/87870) for a in(-25,0,25) for b in(-25,0,25)];l=[v for v in l if v is not None];H[j,i]=np.mean(l) if l else np.nan
 print('yukseklik',np.nanmin(H),np.nanmax(H),'bos',np.isnan(H).sum());H=np.where(np.isnan(H),np.nanmean(H),H)
 for _ in range(3): q=np.pad(H,1,mode='edge');H=(q[1:-1,1:-1]*4+q[:-2,1:-1]*2+q[2:,1:-1]*2+q[1:-1,:-2]*2+q[1:-1,2:]*2+q[:-2,:-2]+q[2:,2:]+q[:-2,2:]+q[2:,:-2])/16
+# --- Batman Cayi: eksen boyunca yatak, iki yanda kiyi
+RI=[]
+for w,t in W.values():
+    if t.get('name')=='Batman Çayı':
+        p=[q for q in P(w) if X0-600<q[0]<X1 and Z0-900<q[1]<Z1+900]
+        for a,b in zip(p,p[1:]):
+            n=max(1,int(math.dist(a,b)/12));RI+=[(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n) for i in range(n)]
+RA=np.array(RI);H0=H.copy()
+def cayU(x,z): return float(np.sqrt(((RA-[x,z])**2).sum(1).min()))
+for j in range(nz):
+    for i in range(nx):
+        u=cayU(X0+i*HC,Z0+j*HC)
+        if u<150: k=min(1,max(0,(150-u)/80));yer=np.sort(H0[max(0,j-3):j+4,max(0,i-3):i+4].ravel())[4];H[j,i]=H[j,i]*(1-k)+(yer-2.2)*k
+print('cay',len(RI),RI[0],RI[-1])
 taban=float(H.min())
 # --- yollar
 GEN={'trunk':(11,1),'primary':(9.5,1),'secondary':(8.5,2),'tertiary':(7.5,3),'unclassified':(6,4),'residential':(6,4),'service':(3.6,5),'trunk_link':(6,1),'primary_link':(6,1),'secondary_link':(6,2),'tertiary_link':(6,3),'pedestrian':(6,6),'footway':(2.2,6),'cycleway':(2.2,6),'living_street':(5,4),'construction':(7,4)}
@@ -44,12 +58,14 @@ for k,(w,t) in W.items():
     p=P(w)
     if len(p)<2: continue
     g,s=GEN[h];cad='zal Bul' in t.get('name','')
+    if t.get('name')=='Gülistan Caddesi': g,s=15,7
+    elif h=='cycleway': s=8
     if h in('secondary','tertiary') and t.get('oneway')!='yes': g+=3
     Y.append(dict(p=p,g=g,s=0 if cad else s,ow=t.get('oneway')=='yes',a=w[0],b=w[-1],ad=t.get('name','')))
 # buyuk yola yakinlik
 G=collections.defaultdict(list)
 for y in Y:
-    if y['s']<=3 or y['s']==6 and y['g']>5:
+    if y['s']<=3 or y['s']==7 or y['s']==6 and y['g']>5:
         for a,b in zip(y['p'],y['p'][1:]):
             n=max(1,int(math.dist(a,b)/5))
             for i in range(n+1): q=(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n);G[int(q[0]//20),int(q[1]//20)].append(q)
@@ -111,12 +127,17 @@ def serp(p,ad,tur):
         if icinde(p,x,z): AG.append((x,z,tur));ad-=1
 KN={'grass':1,'garden':1,'park':1,'forest':2,'wood':2,'orchard':2,'meadow':1,'grassland':1,'water':3,'pitch':4,'cemetery':1,'farmland':5}
 for k,(w,t) in W.items():
+    if t.get('highway')=='pedestrian' and t.get('area')=='yes' and w[0]==w[-1]:
+        p=dp(P(w),.8)[:-1]
+        if len(p)>2 and all(map(ic,p)): gn.append(min(250,len(p)));gc.append(6);gp+=p[:250]
+        continue
     s=next((KN[t[a]] for a in('natural','leisure','landuse') if t.get(a) in KN),0)
     if not s or w[0]!=w[-1]: continue
     p=dp(P(w),1.2)[:-1]
     if len(p)<3 or not all(map(ic,p)): continue
     A=abs(sa(p));gn.append(min(250,len(p)));gc.append(s);gp+=p[:250]
     if t.get('name')=='Atatürk Parkı': serp(p,620,1)
+    elif s==1 and p[0][0]<-2480 and p[0][1]<-2800 or s==1 and 300<p[0][0]<490 and -3090<p[0][1]<-2910: serp(p,int(min(26,A/95)),4)
     elif s==2: serp(p,int(min(260,A/95)),1 if random.random()<.6 else 0)
     elif s==1: serp(p,int(min(90,A/210)),0 if random.random()<.7 else 1)
 for k,(w,t) in W.items():
@@ -140,7 +161,7 @@ for i,(x,z,_) in enumerate(eks):
     if i%3==1: LB.append((x,z,0))
     elif 1: AG.append((x,z,3))
 for y in Y:
-    if y['s'] in(0,6): continue
+    if y['s'] in(0,6,7,8): continue
     ar={1:38,2:34,3:36,4:48,5:80}[y['s']];u=ar*random.random();k=0;p=y['p']
     for a,b in zip(p,p[1:]):
         L=math.dist(a,b)
@@ -173,10 +194,19 @@ for y in Y:
     p=dp(y['p'],.5)
     if not all(ic(q) for q in p): continue
     for i in range(0,len(p)-1,249): q=p[i:i+250];yn.append(len(q));ys.append(y['s']);yg.append(round(y['g']*10));yp+=q
+GU=max((y['p'] for y in Y if y['s']==7),key=len);GU=GU if GU[0][1]>GU[-1][1] else GU[::-1]
+RC=[q for q in RI[::4] if X0-200<q[0]<X1 and Z0-200<q[1]<Z1+200]
+for i in range(1,14):
+    L=[0]
+    for a,b in zip(GU,GU[1:]): L.append(L[-1]+math.dist(a,b))
+    u=L[-1]*i/14
+    for a,b,l in zip(GU,GU[1:],L):
+        if l<=u<l+math.dist(a,b): t=(u-l)/math.dist(a,b);AG.append((a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,3))
+print('gulistan',GU,'cay',len(RC),RC[:2],RC[-2:])
 # --- yaz
 def dl(p): a=np.round(np.array(p)*4).astype(np.int32);d=np.diff(a,axis=0,prepend=np.zeros((1,2),np.int32));return d.T.astype(np.int16)
 AG=[a for a in AG if ic(a)];AG.sort();LB.sort(key=lambda l:(l[2],l[0]))
-D={'H':np.round((H-taban)*20).astype(np.uint16),'bn':np.uint8(bn),'bh':np.uint16(bh),'bk':np.uint8(bk),'bp':dl(bp),'yn':np.uint8(yn),'ys':np.uint8(ys),'yg':np.uint8(yg),'yp':dl(yp),'gn':np.uint8(gn),'gc':np.uint8(gc),'gp':dl(gp),'ap':dl([a[:2] for a in AG]),'at':np.uint8([a[2] for a in AG]),'lp':dl([a[:2] for a in LB]),'lt':np.uint8([a[2] for a in LB]),'cn':np.uint8([len(y[0]) for y in YOL]),'ci':np.uint8([y[1] for y in YOL]),'cp':dl([q for y in YOL for q in y[0]]),'ex':dl([e[:2] for e in eks])}
+D={'H':np.round((H-taban)*20).astype(np.uint16),'bn':np.uint8(bn),'bh':np.uint16(bh),'bk':np.uint8(bk),'bp':dl(bp),'yn':np.uint8(yn),'ys':np.uint8(ys),'yg':np.uint8(yg),'yp':dl(yp),'gn':np.uint8(gn),'gc':np.uint8(gc),'gp':dl(gp),'ap':dl([a[:2] for a in AG]),'at':np.uint8([a[2] for a in AG]),'lp':dl([a[:2] for a in LB]),'lt':np.uint8([a[2] for a in LB]),'cn':np.uint8([len(y[0]) for y in YOL]),'ci':np.uint8([y[1] for y in YOL]),'cp':dl([q for y in YOL for q in y[0]]),'ex':dl([e[:2] for e in eks]),'gu':dl(GU),'ri':dl(RC)}
 kafa={};g=b''
 for k,a in D.items():
     if a.dtype==np.uint16 or a.dtype==np.int16: g+=b'\0'*(len(g)%2)

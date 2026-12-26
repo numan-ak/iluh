@@ -58,8 +58,8 @@ export function yama(m, o = {}) {
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', '#include <common>\n' + (AYAR.detay ? '#define DETAY\n' : '') + 'varying vec3 vW;varying vec3 vNw;' + GLSL_GURULTU + GLSL_SONAR + (o.doku ? GLSL_DOKU : '') + (o.fBas || ''))
       .replace('#include <color_fragment>', '#include <color_fragment>\nvec3 gN=normalize(vNw)*(gl_FrontFacing?1.:-1.);vec3 dN=gN;float pur=.93;vec3 gV=normalize(cameraPosition-vW);vec3 ekIsik=vec3(0.);\n' + (o.renk || ''))
-      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=' + (o.doku ? 'pur' : 'roughness') + ';')
-      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (o.doku ? 'normal=normalize((viewMatrix*vec4(dN,0.)).xyz);' : ''))
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=' + (o.doku || o.sd ? 'pur' : 'roughness') + ';')
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (o.doku || o.nor ? 'normal=normalize((viewMatrix*vec4(dN,0.)).xyz);' : ''))
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=ekIsik+sonarRenk(vW,gN,gV)*' + (o.sonarGuc || '1.') + ';');
   };
   m.customProgramCacheKey = () => o.ad || 'yama';

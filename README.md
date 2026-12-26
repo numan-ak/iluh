@@ -8,7 +8,7 @@ Batman'ın simgesi bir yarasa ve Hasankeyf'in suların altındaki hafızası. Ta
 
 > A 3D browser game about a small bat in Batman, Türkiye. Call out in the dark and your echo wakes old Hasankeyf, the town now under a reservoir. Text and narration are in Turkish.
 
-Su yükselir, koloni gider, İluh geride kalır. Ana menü Batman'ın gece kabartmasıdır: İluh Hasankeyf, Batman, Malabadi, Mereto ve Hallan Çemi arasında uçar, her durak kendi ezgisiyle açılır. Beş bölümün hepsi oynanıyor ve her anının kendi oyunu var.
+Su yükselir, koloni gider, İluh geride kalır. Ana menü Batman'ın gece kabartmasıdır: İluh Hasankeyf, Batman, Malabadi, Mereto ve Hallan Çemi arasında uçar, her durak kendi ezgisiyle açılır. Beş bölüm sırayla açılır ve her anının kendi oyunu var.
 
 **Bölüm 1, Hasankeyf (dolunay)**
 
@@ -29,16 +29,7 @@ Su yükselir, koloni gider, İluh geride kalır. Ana menü Batman'ın gece kabar
 * **Güneş:** Güneşin kemerin içinden doğuşunu izlersin.
 * **Serbest uçuş:** Vadide günün saatini ve havayı kendin seçersin.
 
-**Bölüm 3, bugünkü Batman (gün batımından şehir ışıklarına)**
-
-* **İluh:** Şehre adını veren mahallede damdan dama yankını izlersin.
-* **Meydan:** Petrol kuyusunun at başı her eğildiğinde seslenir, onu uyandırırsın.
-* **Cadde:** Diyarbakır Caddesi'nin lambalarını sesinle yakarsın. Sonuncusu yanınca bütün şehir ışır.
-* **Üç ışık:** Atatürk Parkı'nda halay kurar, Batman Park'ın ışığında güve avlar, Petrol City'nin üstünde ipi kopan uçurtmanın peşinden gidersin.
-* **Kubbe:** Necat Nasıroğlu Külliyesi'nin kubbesinde koloniye kavuşursun. Gerisini şehrin ışıkları anlatır.
-* **Serbest uçuş:** Şehrin üstünde günün istediğin saatinde uçarsın.
-
-**Bölüm 4, Mereto Dağı (kar altından bulutların üstüne)**
+**Bölüm 3, Mereto Dağı (kar altından bulutların üstüne)**
 
 * **Kalp:** Kar her sesi yutar. Kış uykusundaki yavruyu, çok yavaş atan kalbinden bulursun.
 * **Kar tüneli:** Suyun oyduğu mavi tünelde kalbin ritmine uyup yavruyu yavaşça uyandırırsın.
@@ -47,16 +38,33 @@ Su yükselir, koloni gider, İluh geride kalır. Ana menü Batman'ın gece kabar
 * **Zirve:** Bu kez sen susarsın, yavru seslenir. Gerisi ufukta.
 * **Serbest uçuş:** Dağda günün saatini seçer, istediğin yere baharı çağırırsın.
 
-**Bölüm 5, Hallan Çemi (12 bin yıl önce)**
+**Bölüm 4, Hallan Çemi (12 bin yıl önce)**
 
 * **Göl:** Her seslenişte zaman geriye akar, baraj gölü çekilir ve köy ortaya çıkar.
 * **Köz:** Son kalan közü kanadının yeliyle canlandırırsın.
 * **Ocaklar:** Kıvılcımı rüzgârdan saklayarak evlerin arasından karanlık ocaklara taşırsın.
 * **Gölge:** Ateşin önünden geçer, gölgeni kayadaki çizgiye oturtursun.
-* **İlk ses:** Bir çocuk sana ad verir. Sonra dört bölümün insanlarını ateşin başına çağırırsın.
+* **İlk ses:** Bir çocuk sana ad verir. Sonra dört yerin insanlarını ateşin başına çağırırsın.
 * **Serbest uçuş:** Köyün üstünde günün saatini kendin seçersin.
 
 Köy, meydan, taş kaplar, ocaklar ve duvardaki yaban öküzü kazı bulgularına dayanır. Kayadaki yarasa ve çocuk oyunun masalıdır.
+
+**Bölüm 5, bugünkü Batman (güneşli bir günden şehir ışıklarına)**
+
+Koloni gündüzleri şehrin gölgelerinde uyur. On bir durakta onları uyandırır, akşam çayın üstünde buluşursun.
+
+* **İluh:** Şehre adını veren mahallede damdan dama yankını izlersin.
+* **At başı:** Petrol pompası her eğildiğinde seslenir, onu uyandırırsın.
+* **Gülistan Caddesi:** Alçaktan uçar, esnafa selam verirsin.
+* **Diyarbakır Caddesi:** Sesin bu yoldan gelip geçen kuşakları uyandırır.
+* **Atatürk Parkı:** Davul zurnanın vuruşuna denk gelip seslenir, halaya insan katarsın.
+* **World Mar:** Gölgede uyuyan yavrularla saklambaç oynarsın.
+* **Batman Park:** Bavuluyla gelen gence sesinle yol gösterirsin.
+* **Nasıroğlu Külliyesi:** Güvercinlerle kubbenin çevresinde bir tur atarsın.
+* **Karabağ Parkı:** Kemerlerin altından geçip göletten uçarken su içersin.
+* **Petrol City:** İpi kopan uçurtmanın kuyruğunda kalırsın.
+* **İstiklal Kent Parkı:** Telden kayan çocukla yarışır, gün batarken koloniyi çağırırsın. Gerisini şehrin ışıkları anlatır.
+* **Serbest uçuş:** Şehrin üstünde günün istediğin saatinde uçarsın.
 
 ## Her bölümün duygusu
 
