@@ -26,7 +26,10 @@ const oku = (k, d) => { try { return JSON.parse(localStorage.getItem('iluh.' + k
 const DK = matchMedia('(pointer:coarse)').matches; if (DK) document.body.classList.add('dk');
 const secim = { ses: .8, muzik: .9, has: 1, anl: true, ters: false, kal: 'oto', ...oku('ayar', {}) }; if (!oku('ayar2', 0)) { secim.muzik = Math.max(secim.muzik, .9); yaz('ayar2', 1); }
 const KAL = { yuksek: { ad: 'yuksek', arazi: 420, nokta: 26000, yansima: 768, kurk: 14, parla: 1, golge: 2048, pr: 1.75, ms: 4 }, orta: { ad: 'orta', arazi: 320, nokta: 16000, yansima: 512, kurk: 10, parla: 1, golge: 1024, pr: 1.3, ms: 2 }, dusuk: { ad: 'dusuk', arazi: 230, nokta: 7000, yansima: 0, kurk: 6, parla: 0, golge: 0, pr: 1, ms: 0 } };
-const Q = KAL[secim.kal] || KAL[DK ? 'orta' : 'yuksek'];
+// Otomatik kalite: ekran kartinin adina bakar, onceki oyunda takildiysa bir basamak iner
+function otoKal() { let g = ''; try { const c = document.createElement('canvas').getContext('webgl2'), e = c.getExtension('WEBGL_debug_renderer_info'); g = c.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : c.RENDERER) || ''; c.getExtension('WEBGL_lose_context')?.loseContext(); } catch { }
+  let k = DK ? 1 : 2; if (/SwiftShader|llvmpipe|Basic Render/i.test(g) || /Intel/i.test(g) && !/Arc|Iris|Xe/i.test(g) || DK && /Mali-[GT]?[1-6]\d\b|Adreno[^\d]*[2-5]\d\d|PowerVR/i.test(g)) k = 0; else if (/Iris|Xe\b|Radeon\(TM\) (Graphics|Vega|R\d)|Vega \d/i.test(g)) k = Math.min(k, 1); return ['dusuk', 'orta', 'yuksek'][Math.max(0, k - oku('otoIn', 0))]; }
+const Q = KAL[secim.kal] || KAL[otoKal()];
 const yol = (a) => (window.ILUH_VARLIK ?? 'varlik/') + a; S.yolAyar((a) => yol('ses/' + a));
 
 let hasan, etki; let R, sahne, kam, bes, parla, dunya, mag, yar, puhu, gun, gokI, isikY, at, mod, guveler, leylek, taslar, cizgi, koloni, gok, menu;
@@ -391,7 +394,7 @@ function hataGoster(m) { const h = $('hata'); h.hidden = false; h.textContent = 
 let hataN = 0; const dongu = (t) => { requestAnimationFrame(dongu); try { cevrim(t); hataN = Math.max(0, hataN - .02); } catch (e) { if (hataN < 1) console.error(e); if (++hataN > 40) hataGoster('Beklenmedik bir sorun çıktı. Sayfayı yenile, kaldığın yerden devam edersin.'); } };
 let onceki = 0, kare = 0, topla = 0; function cevrim(t) { if (O.durum === 'yukle' || window.ILUH_TEST) return; const g = (t - onceki) / 1000; onceki = t; const dt = Math.min(.05, Math.max(.001, g)); oyunKolu(); if (O.durum === 'mola') return;
   if (O.durum === 'menu') { U.uTime.value += dt; menuGun(dt); } else if (O.durum === 'gecis') { U.uTime.value += dt; menu.gecisGun(dt, kam, gecisOlay); S.ortam(9, 0, false); } else { if (O.durum === 'son') { U.uTime.value += dt; if (O.mf) (O.mf.f || malKam)(dt); yar.guncelle(dt, { hiz: 0, asi: 1 }); S.ortam(4, .6, false); } else { adimAt(dt); kamera(dt); } isaret(); notGun(dt); } ortakGun(dt); bes.render(); if (O.foto && O.durum === 'oyun' && O.t > O.foto.t) fotoCek();
-  if (g < .5) { topla += g; if (++kare === 90) { const o = topla / 90; kare = topla = 0; const e = boyut.o || 1; boyut.o = o > .024 ? Math.max(.5, e * .85) : o < .0145 ? Math.min(1, e * 1.08) : e; if (boyut.o !== e) boyut(); } } }
+  if (g < .5 && document.hasFocus()) { topla += g; if (++kare === 90) { const o = topla / 90; kare = topla = 0; const e = boyut.o || 1; boyut.o = o > .024 ? Math.max(.5, e * .85) : o < .0145 ? Math.min(1, e * 1.08) : e; if (boyut.o !== e) boyut(); if (secim.kal === 'oto' && Q.ad !== 'dusuk' && boyut.o <= .5 && o > .030 && (boyut.n = (boyut.n || 0) + 1) === 3) yaz('otoIn', oku('otoIn', 0) + 1); } } }
 
 // ---------- Girdi ve menuler ----------
 // Telefonda oyun yalniz yatay oynanir
