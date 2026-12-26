@@ -1,0 +1,83 @@
+// Oyundaki butun yazilar. Baska dile cevirmek icin sadece bu dosya yeterli.
+export const ANLATI = {
+  m0: 'Uyan İluh. Su geldi, koloni gitti. Sen uyuyakaldın küçüğüm.',
+  m1: 'Karanlıktan korkma. Biz gözümüzle değil, sesimizle görürüz. Seslen.',
+  m2: 'İşte bu yankı. Taş seni duydu, sana kendini gösterdi.',
+  m3: 'Acıkmışsındır. Güveleri izle, seni dışarı çıkarırlar.',
+  m4: 'Ay ışığını görüyor musun? Orası Dicle. Hadi, uç.',
+  g0: 'Bak, burası Hasankeyf. Bizim evimiz.',
+  g1: 'Su yükseldi, aşağı şehir uykuya daldı. Ama taş unutmaz. Sesini suya ver, dinle.',
+  g2: 'Gördün mü? Evler hâlâ orada.',
+  g3: 'Koloninin yolunu ancak eski sesler bilir. Kalenin tepesine çık, biri seni bekliyor.',
+  h0: 'Bir atlı. Yüzlerce yıldır aynı geceyi koşuyor. Peşinden git.',
+  h1: 'Son dileği atına binmekti. Sonra surlara döndü ve durmadı.',
+  h2: 'Atla İluh! Onunla atla!',
+  h3: 'Yukarıdan seslenmişler: Hasan, keyfin nasıl? Kimi böyle anlatır. İlk ses senin.',
+  x0: 'Dinle. Bir ses hâlâ eksik. Rüzgârla geliyor, kuzeyden.', x1: 'Nehri tersine izle İluh. Önce Dicle, sonra Batman Çayı.', x2: 'Bak, aşağıdaki ışıklar senin adını taşıyan şehir.', x3: 'Fırtına toplanıyor. O köprü seni bekliyor.',
+  h4: 'Tut nefesini.', h5: 'Su onu tuttu. Taş ise adını.',
+  p0: 'Hasankeyf. Yarısı suyun altında uyuyan, yarısı kıyıda yeniden uyanan şehir.', p1: 'Batman. Eski adı İluh, yani senin adın. Yarasa bu şehrin simgesi.', p2: 'Malabadi. Bir taş kemer, dokuz yüz yıldır suyun üstünden atlıyor.', p3: 'Mereto. Haziranda bile karı erimeyen dağ. Eteğinde çilek kokusu.', p4: 'Hallan Çemi. Burada bir ateş yandı, etrafında bir köy kuruldu. İlklerden biri.',
+  k0: 'Suyun altında bir köprü yatıyor. Onu uyandır.',
+  k1: 'Sesin nereye değerse, köprü orada uyanır. Etrafında dolaş, onu sesinle boya.',
+  k2: 'Köprü geçeni unutmaz. İkinci ses de senin.',
+  n0: 'Şu ince sesi duyuyor musun? Bir minare, leylekleri çağırıyor.',
+  n1: 'Leylek gagasıyla konuşur. Kulağını ver, sonra aynısını sen söyle.', n3: 'Çok güzel. Bir daha.', n4: 'Olmadı, ama leylek sabırlıdır. Yeniden dinle.',
+  n2: 'Leylek her bahar döner, yuvası taşınmış olsa bile. Üçüncü ses.',
+  t0: 'Karşı kıyıda firuze bir kubbe uyuyor. Bir babanın oğluna yaptırdığı kubbe.',
+  t1: 'Bu kubbenin bir bekçisi var. Puhu sese uçar. Uzakta seslen, onu oyala. Sonra sessizce kubbeye yaklaş.',
+  t2: 'Geliyor. Sus ve uzaklaş. O seni değil, sesini arıyor.',
+  t3: 'Bütün renkler yerinde. Şimdi ona iyi bak, çünkü yola çıkacak.',
+  y0: 'Taş yürür mü deme. Bu türbe yürüdü. Yanından ayrılma, sesinle yolunu aç.',
+  y1: 'Ağır ağır, hiç incitmeden. Bütün şehir yol kenarında onu izledi.',
+  y2: 'İşte yeni Hasankeyf. Türbe burada, minare burada. Ev, bazen seninle gelen şeydir.',
+  s0: 'Bütün sesler tamam. Şimdi gölün ortasına uç ve hepsini birden söyle.',
+  s1: 'Su geri çekiliyor. Sadece bir gece için, sadece sana.',
+  s2: 'Bu, büyükannenin gördüğü Hasankeyf. Lambalara bak, sokaklara bak.',
+  s3: 'Büyük mağaranın ağzında bir ışık var. Duyuyor musun? Seni çağırıyorlar.',
+  s4: 'Kervan köprüden geçiyor. Nalları duyuyor musun?',
+  b0: 'Yolunu mu şaşırdın? Dur, seslen. Yankı sana yolu gösterir.', b1: 'Bir şey olmaz küçüğüm. Kanatlarını topla, yeniden yüksel.', b2: 'Bir oyun taşı! Biri binlerce yıl önce bununla oynamış.',
+  e0: 'Hoş geldin İluh.', e1: 'Ev, sesine cevap veren yerdir.',
+};
+export const HEDEF = {
+  bak: ['Fareyle bak, W ile uç. Bırakırsan İluh havada asılı kalır.', 'Solda parmağınla uç, sağda kaydırarak bak. Bırakırsan asılı kalır.'], ses: ['Boşluk tuşuyla seslen', 'Seslen düğmesine dokun'], guve: 'Güveleri izle', cik: 'Ay ışığına uç',
+  suses: 'Suya yaklaş ve seslen', kale: 'Kalenin tepesine çık ve seslen', atli: 'Atlının yanında uç, kaybedersen seslen', kopru: 'Köprünün yerini bul ve seslen', boya: 'Köprünün etrafında dolaş, onu sesinle boya', minare: 'Minarenin yerini bul ve seslen',
+  dinle: 'Leyleği dinle', sen: ['Şimdi sen: Boşluk tuşuyla aynı ritmi tut', 'Şimdi sen: Seslen düğmesiyle aynı ritmi tut'], turbe: 'Karşı kıyıya geç ve seslen', oyala: 'Puhu kubbede. Uzakta seslen, onu oyala', yaklas: 'Puhu gitti. Kubbenin yanında sessizce uç', kac: 'Puhu geliyor, uzaklaş',
+  yuru: 'Türbenin yanında kal, seslenerek yolunu aç', muze: 'Müzenin üstünde seslen', gol: 'Gölün ortasına uç ve seslen', eski: 'Eski şehrin üstünde uç', han: 'Büyük mağaranın ağzına gir',
+};
+const h = (q) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+export const KART = {
+  magara: { ad: 'Mağaralar şehri', zaman: 'Hasankeyf', yer: h('Hasankeyf Kalesi'), metin: 'Hasankeyf çevresindeki mağaraların sayısı için tahminler 4 bin ile 6 bin arasında. Kaledeki mağara evlerde oturanlar için 1967’de aşağı şehirde konutlar yapıldı.' },
+  yarasa: { ad: 'İluh’un türü', zaman: 'Myotis blythii', metin: 'İluh, fare kulaklı bir yarasa. Bu tür Hasankeyf’te 2005 yılında bilim insanlarınca kaydedildi. Yarasalar çıkardıkları sesin yankısını dinleyerek karanlıkta yön bulur.' },
+  hasan: { ad: 'Hasan’ın atlayışı', zaman: 'Efsane', yer: h('Hasankeyf Kalesi'), metin: 'Efsaneye göre idamı bekleyen Hasan son dilek olarak atına biner, surlardan Dicle’ye atlar ve kurtulur. Tarihçiler ise adın “Hısn Kayfa”dan, yani kaya kalesinden geldiğini söyler.' },
+  kopru: { ad: 'Artuklu Köprüsü', zaman: '12. yüzyıl', metin: 'Yaklaşık 40 metrelik ana kemeriyle çağının dev köprülerinden biriydi. Ayaklarında insan kabartmaları vardı, dördü 2018’de Batman Müzesi’nin bahçesine taşındı. Kalıntılar 2020’den beri su altında.' },
+  minare: { ad: 'Er Rızk Camii minaresi', zaman: '1409', yer: h('Er Rızk Camii Hasankeyf'), metin: 'Eyyubi hükümdarı Süleyman döneminde yapıldı. İçinde birbirine karışmayan iki ayrı merdiven var. Taş taş sökülüp yeni Hasankeyf’te yeniden kuruldu.' },
+  turbe: { ad: 'Zeynel Bey Türbesi', zaman: '1473 sonrası', yer: h('Zeynel Bey Türbesi Hasankeyf'), metin: 'Akkoyunlu hükümdarı Uzun Hasan’ın Otlukbeli Savaşı’nda ölen oğlu için yapıldı. Dışı yuvarlak, içi sekizgen. Firuze ve lacivert sırlı tuğlalarıyla Anadolu’da benzeri yok.' },
+  yuruyen: { ad: 'Yürüyen türbe', zaman: '12 Mayıs 2017', yer: h('Hasankeyf Kültürel Park'), metin: 'Yaklaşık 1100 tonluk türbe, tek parça hâlinde tekerlekli taşıyıcılarla eski yerinden yaklaşık 2 kilometre uzağa götürüldü. Ardından hamam, zaviye, minareler ve camiler de taşındı.' },
+  yeni: { ad: 'Yeni Hasankeyf', zaman: 'Bugün', yer: h('Hasankeyf Müzesi'), metin: 'İlçe suyun kenarında yeniden kuruldu. Taşınan eserler kültür parkında, kazılardan çıkanlar Hasankeyf Müzesi’nde. Gölde tekneyle eski şehrin üstünden geçmek mümkün.' },
+  oyun: { ad: 'Beş bin yıllık oyun', zaman: 'Batman Müzesi', yer: h('Batman Müzesi'), metin: 'Siirt’teki Başur Höyük’te bir mezarda bulunan oyun taşları Batman Müzesi’nde sergileniyor. Uzmanlar oyunun dört sayısına dayandığını düşünüyor.' },
+  dengbej: { ad: 'Dengbêj', zaman: 'Sesle taşınan hafıza', metin: 'Kürtçede “deng” ses, “bêj” söylemek demek. Dengbêjler, hikâyeleri ve kilamları çoğu zaman çalgısız, yalnızca sesleriyle bugüne taşıdı. Bu gelenek Batman’da da yaşıyor. İluh’un ezgileri ondan ilham alınarak bu oyun için yapıldı.' },
+  iluh: { ad: 'İluh', zaman: '1940', yer: h('Batman'), metin: 'Batman’ın eski adı İluh. 1940’ta 409 kişilik bir köydü. Aynı yıl Raman Dağı’nda 1048 metre derinde petrol bulundu ve köy, birkaç on yılda şehre dönüştü.' },
+};
+// Gercek koordinatlar (enlem, boylam)
+export const HARITA = [
+  { ad: 'Hasankeyf', e: 37.714, b: 41.413, k: 'magara', bolum: 'Bölüm 1' }, { ad: 'Batman', e: 37.887, b: 41.132, k: 'iluh', bolum: '' },
+  { ad: 'Malabadi Köprüsü', e: 38.154, b: 41.204, bolum: 'Sıradaki yolculuk' }, { ad: 'Hallan Çemi', e: 38.224, b: 41.242, bolum: 'Uykuda' }, { ad: 'Sason', e: 38.335, b: 41.42, bolum: 'Uykuda' },
+];
+
+// Ani uyaninca acilan sunum. b: buyuk yazi, m: cumle
+export const SUNUM = {
+  hasan: { ad: 'Hasan’ın atlayışı', zaman: 'Bir Hasankeyf efsanesi', olgu: [{ b: 'Son dilek', m: 'İdamı bekleyen Hasan son bir şey istedi: atına bir kez daha binmek.' }, { b: 'Surdan Dicle’ye', m: 'Kalenin kenarında durmadı. Atıyla boşluğa atladı ve efsaneye göre kurtuldu.' }, { b: 'Hısn Kayfa', m: 'Tarihçiler ise şehrin adını “kaya kalesi” anlamına gelen bu sözden getirir.' }] },
+  kopru: { ad: 'Artuklu Köprüsü', zaman: '12. yüzyıl', olgu: [{ b: '40 metre', m: 'Ana kemeri yaklaşık bu kadar açıktı. Çağının dev köprülerinden biriydi.' }, { b: 'Taştan insanlar', m: 'Ayaklarında insan kabartmaları vardı. Dördü 2018’de Batman Müzesi’nin bahçesine taşındı.' }, { b: '2020', m: 'O yıldan beri kalıntıları suyun altında. Bu gece senin sesinle ayakta.' }] },
+  minare: { ad: 'Er Rızk Minaresi', zaman: 'Eyyubi dönemi', olgu: [{ b: '1409', m: 'Eyyubi hükümdarı Süleyman döneminde yükseldi.' }, { b: 'İki merdiven', m: 'İçinde birbirine sarılan iki ayrı merdiven var. Biri çıkarken öteki iner, hiç karşılaşmazlar.' }, { b: 'Taş taş', m: 'Söküldü, taşındı ve yeni Hasankeyf’te yeniden kuruldu. Leylekler de peşinden geldi.' }] },
+  turbe: { ad: 'Zeynel Bey Türbesi', zaman: '1473’ten sonra', olgu: [{ b: 'Dışı yuvarlak', m: 'İçi ise sekizgen. Tek kubbenin altında iki ayrı biçim.' }, { b: 'Firuze', m: 'Lacivertle birlikte sırlı tuğlaların rengi. Anadolu’da benzeri yok.' }, { b: 'Babadan oğula', m: 'Uzun Hasan, Otlukbeli Savaşı’nda ölen oğlu Zeynel Bey için yaptırdı.' }] },
+  yuruyen: { ad: 'Yürüyen türbe', zaman: '12 Mayıs 2017', olgu: [{ b: '1100 ton', m: 'Türbe parçalanmadan, tek gövde hâlinde tekerleklerin üstünde yola çıktı.' }, { b: '2 kilometre', m: 'Eski yerinden buraya kadar yaklaşık bu kadar yürüdü. O eski yer şimdi suyun altında.' }, { b: 'Yan yana', m: 'Hamam, zaviye, minareler ve camiler de taşındı. Hepsi bugün bu kıyıda.' }] },
+  oyun: { ad: 'Beş bin yıllık oyun', zaman: 'Batman Müzesi', olgu: [{ b: 'Oyun taşları', m: 'Siirt’teki Başur Höyük’te bir mezarda bulundular. Beş bin yıl önce biri bunlarla oynadı.' }, { b: 'Dört', m: 'Uzmanlar oyunun bu sayıya dayandığını düşünüyor. Kuralları hâlâ bir bilmece.' }] },
+};
+// Ana menudeki duraklar. e, b: gercek enlem ve boylam
+export const DURAK = [
+  { k: 'hasankeyf', ad: 'Hasankeyf', alt: 'Dicle’nin kıyısı', e: 37.714, b: 41.413, metin: 'Mağaraların, köprünün ve yürüyen türbenin şehri. Yarısı suyun altında, yarısı kıyıda.', acik: 1 },
+  { k: 'batman', ad: 'Batman', alt: 'Eski adıyla İluh', e: 37.887, b: 41.132, metin: '1940’ta 409 kişilik bir köydü. Raman Dağı’nda petrol bulundu, köy şehir oldu. Yarasa bugün hem şehrin hem Petrolspor’un simgesi.', durum: 'Bu yolculuk hazırlanıyor' },
+  { k: 'malabadi', ad: 'Malabadi Köprüsü', alt: 'Batman Çayı', e: 38.154, b: 41.204, metin: '1147’den beri ayakta. Evliya Çelebi, altına Ayasofya’nın kubbesi sığar diye yazmış.', durum: 'Sıradaki yolculuk' },
+  { k: 'sason', ad: 'Mereto Dağı', alt: 'Sason', e: 38.36, b: 41.44, metin: '2973 metre. Şehir sıcaktan kavrulurken zirvesinde kar durur, eteklerinde çilek yetişir.', durum: 'Bu yolculuk hazırlanıyor' },
+  { k: 'hallan', ad: 'Hallan Çemi', alt: 'Sason Çayı kıyısı', e: 38.224, b: 41.292, metin: 'Yaklaşık on iki bin yıl önce insanlar burada yuvarlak taş evler kurdu. Bugün baraj gölünün altında.', durum: 'Bu yolculuk hazırlanıyor' },
+];
+export const KANDIL = ['Mağara', 'Göl', 'Atlı', 'Köprü', 'Minare', 'Kubbe', 'Yürüyen taş', 'Eski şehir'];

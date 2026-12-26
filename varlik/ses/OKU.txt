@@ -1,0 +1,3 @@
+Bu klasordeki dosyalar:
+anlatici.mp3, anlatici2.mp3, efekt.mp3, efekt2.mp3
+muzik_menu, ana, hasan, kopru, minare, turbe, gerilim, son, gecis, batman, malabadi, sason, hallan (.mp3)

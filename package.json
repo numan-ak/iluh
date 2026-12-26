@@ -1,0 +1,12 @@
+{
+  "name": "iluh",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hasankeyf'te geçen üç boyutlu yarasa oyunu",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=esm --outfile=js/oyun.js",
+    "start": "esbuild src/main.js --bundle --format=esm --outfile=js/oyun.js --servedir=."
+  },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}
