@@ -156,3 +156,9 @@ dialog header{display:flex;align-items:baseline;gap:18px;margin-bottom:20px}dial
  #cevirt{right:0;padding:4px 22px 4px 14px;background:#0c1324;bottom:12px;gap:6px}#cevirt button{width:44px;height:44px}.iki{gap:30px}#ayar label{min-height:44px;font-size:16px}#ayar dl{font-size:15px;gap:6px 14px}
  #mola{width:min(560px,92vw)}#mola[open]{grid-template-columns:1fr 1fr}#mola h2{margin:0;align-self:center}#mola button{height:46px}#mSaat{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin:0}#mSaat input[type=range]{margin:0}
  body.sine #altyazi{display:none}#sunum{width:52vw;padding-bottom:14px}.olgu p{font-size:17px;line-height:1.35}#gec{bottom:12px;gap:12px;font-size:15px}#gecT{height:44px}}
+
+/* Mereto: yavrunun kalbi */
+#nabiz{position:fixed;left:50%;bottom:22vh;width:70px;height:70px;margin-left:-35px;pointer-events:none}#nabiz[hidden]{display:none}
+#nabiz i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,196,130,.9);opacity:0}#nabiz.at i{animation:nabiz 1.5s ease-out}
+@keyframes nabiz{0%{transform:scale(.22);opacity:0}9%{transform:scale(.55);opacity:.95}18%{transform:scale(.42);opacity:.7}27%{transform:scale(.7);opacity:.85}100%{transform:scale(1.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){#nabiz.at i{animation-duration:.8s}}

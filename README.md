@@ -8,7 +8,7 @@ Batman'ın simgesi bir yarasa ve Hasankeyf'in suların altındaki hafızası. Ta
 
 > A 3D browser game about a small bat in Batman, Türkiye. Call out in the dark and your echo wakes old Hasankeyf, the town now under a reservoir. Text and narration are in Turkish.
 
-Su yükselir, koloni gider, İluh geride kalır. Ana menü Batman'ın gece kabartmasıdır: İluh Hasankeyf, Batman, Malabadi, Mereto ve Hallan Çemi arasında uçar, her durak kendi ezgisiyle açılır. Şu an üç bölüm oynanıyor ve her anının kendi oyunu var.
+Su yükselir, koloni gider, İluh geride kalır. Ana menü Batman'ın gece kabartmasıdır: İluh Hasankeyf, Batman, Malabadi, Mereto ve Hallan Çemi arasında uçar, her durak kendi ezgisiyle açılır. Şu an dört bölüm oynanıyor ve her anının kendi oyunu var.
 
 **Bölüm 1, Hasankeyf (dolunay)**
 
@@ -38,9 +38,19 @@ Su yükselir, koloni gider, İluh geride kalır. Ana menü Batman'ın gece kabar
 * **Kubbe:** Necat Nasıroğlu Külliyesi'nin kubbesinde koloniye kavuşursun. Gerisini şehrin ışıkları anlatır.
 * **Serbest uçuş:** Şehrin üstünde günün istediğin saatinde uçarsın.
 
+**Bölüm 4, Mereto Dağı (kar altından bulutların üstüne)**
+
+* **Kalp:** Kar her sesi yutar. Kış uykusundaki yavruyu, çok yavaş atan kalbinden bulursun.
+* **Kar tüneli:** Suyun oyduğu mavi tünelde kalbin ritmine uyup yavruyu yavaşça uyandırırsın.
+* **Çığ:** Dereden aşağı kaçarken seslenir, yavruyu yanında tutarsın.
+* **Bahar:** Bulutların üstünde sesin değdiği yerde kar çözülür, ters laleler açar.
+* **Zirve:** Bu kez sen susarsın, yavru seslenir. Gerisi ufukta.
+* **Serbest uçuş:** Dağda günün saatini seçer, istediğin yere baharı çağırırsın.
+
 ## Öne çıkanlar
 
 * Bugünkü Batman gerçek ölçüde kuruldu: OpenStreetMap'ten 25 binden fazla bina, bütün sokaklar, parklar ve ağaçlar (`arac/sehir.py`, `src/sehir.js`). Simge yapılar elle modellendi (`src/simge.js`).
+* Mereto'nun yükseltisi gerçek veridir (`varlik/mereto.bin`, `src/mereto.js`). Bulut denizi 2.548 metrede durur, altında kar yağar, üstünde güneş vardır.
 * Gece şehirdeki yaklaşık 14.500 lamba tek bir ışık haritasında toplanır, gerçek ışık sayısı hiç değişmez.
 
 * Ses dalgası bütün yüzeylerde ortak bir gölgelendirici ile yayılır.
@@ -62,7 +72,7 @@ Su yükselir, koloni gider, İluh geride kalır. Ana menü Batman'ın gece kabar
 | Seslen | Boşluk ya da tık | Seslen | A |
 | Hızlan | Shift | Hızlan | Sağ tetik |
 | Taşa tutun | F | Tutun | X |
-| Zamanı ilerlet, geri al (Malabadi ve Batman serbest uçuş) | T, R | Mola menüsü | Mola menüsü |
+| Zamanı ilerlet, geri al (Malabadi, Batman ve Mereto serbest uçuş) | T, R | Mola menüsü | Mola menüsü |
 | Duraklat | Esc | Sağ üstteki düğme | Start |
 
 ## Çalıştırma
@@ -80,7 +90,7 @@ Bütün yazılar `src/metin.js` içindedir. Ses dosyaları `varlik/ses/` klasör
 
 ## Gerçek ve kurgu
 
-Hasankeyf ve Malabadi'de mesafeler ve yapılar oyun için sadeleştirildi. Batman'da bina ve sokakların yeri gerçektir, cephe renkleri temsilîdir. Haritada kat sayısı yazmayan binaların yüksekliği çevresine bakılarak tahmin edildi, rafineri bacalarının yeri yaklaşıktır. Hasan'ın atlayışı bir efsanedir. Bilgi kartlarının dayandığı kaynaklar:
+Hasankeyf ve Malabadi'de mesafeler ve yapılar oyun için sadeleştirildi. Batman'da bina ve sokakların yeri gerçektir, cephe renkleri temsilîdir. Haritada kat sayısı yazmayan binaların yüksekliği çevresine bakılarak tahmin edildi, rafineri bacalarının yeri yaklaşıktır. Mereto'da dağın biçimi gerçektir; kar tünelinin yeri, çığ ve bahar oyun içindir, zirvedeki kilise fotoğraflara bakılarak sadeleştirildi. Hasan'ın atlayışı bir efsanedir. Bilgi kartlarının dayandığı kaynaklar:
 
 * Batman şehir verisi © [OpenStreetMap katkıcıları](https://www.openstreetmap.org/copyright), ODbL. `varlik/sehir.bin` bu veriden türetildi ve aynı lisansla paylaşılır. Yükseklik: Terrain Tiles (AWS)
 * Memurlar.net (AA) ve Gazete Vatan haberleri, Necat Nasıroğlu Külliyesi ve Batman'ın petrol tarihi
@@ -90,6 +100,7 @@ Hasankeyf ve Malabadi'de mesafeler ve yapılar oyun için sadeleştirildi. Batma
 * Mardin Artuklu Üniversitesi, Dengbêjlik Geleneği ve Toplumsal Hafıza: Batman Örneği (2022)
 * Milliyet ve Columbia Üniversitesi Mapping Mesopotamian Monuments, Malabadi Köprüsü
 * TRT Haber, Mereto Dağı kar mağaraları
+* Hürriyet Daily News ve Gazete Vatan, Mereto Dağı ve Meryem Ana Kilisesi
 * Penn Museum ve Kültür Envanteri, Hallan Çemi
 * bianet, NTV ve Hürriyet haberleri (mağaralar ve eserlerin taşınması)
 

@@ -42,6 +42,10 @@ export const ANLATI = {
   l8: 'Sisin içinde bir kervan var. Yolu göremiyorlar. Fenerleri sesinle yak, seni izlesinler.', l9: 'İşte böyle. Işık nereye varırsa kervan oraya yürür.', l10: 'Şu odalara bak. Kışın yolcular orada ısınır, pencereden suyu seyrederdi.',
   l11: 'Bir gezgin, bu kemerin altına Ayasofya’nın kubbesi sığar diye yazmış. Hadi deneyelim. Kubbeyi sesinle it.', l12: 'Sığdı! Gezgin doğru söylemiş.',
   l13: 'Gece bitiyor küçüğüm. Koloni burada da yok. Ama köprü bana bir şey fısıldadı.', l14: 'Uzağa gitmemişler. Üstünden geçtiğimiz ışıklı şehirdeler. Senin adını taşıyan şehirde.', l15: 'İki kıyı, bir kemer. Kavuşmak isteyen, köprü kurar.',
+  r0: 'Mereto Dağı. Kar her sesi yutuyor.', r1: 'Bir yavru, bu karın içinde bir yerde uyuyor.', r2: 'Dur ve dinle. Kalbi çok yavaş atıyor.', r3: 'Kalp sesi güçlendi. Yaklaştın.', r4: 'Kar tüneli. Yavru tavanda, kanatlarına sarınmış.',
+  r5: 'Aceleyle uyanırsa gücü tükenir. Kalbi attıkça seslen, yavaş yavaş hızlansın.', r6: 'Biri seni böyle uyandırmıştı. Şimdi sıra sende.', r7: 'Uyan küçüğüm.', r8: 'Uyandı. Peşinden geliyor!', r9: 'Kar yerinden oynadı. Aşağı uç, sesini kesme, yavru seni duysun!', r10: 'Çığın önündeki rüzgâr sizi havaya kaldırdı.',
+  r11: 'Bulutların üstü. Yavru güneşi ilk kez görüyor.', r12: 'Karnı aç ama burada hâlâ kış. Baharı çağır.', r13: 'Sesin nereye değerse kar orada çözülüyor.', r14: 'Çiçekler açtı, kelebekler geldi. Yavru avlanmayı öğreniyor.', r15: 'Zirve seni bekliyor. Yanında o da gelsin.',
+  r16: 'Bu kez sen sus. O seslensin.', r17: 'Bekle. Sesini arıyor.', r18: 'Malabadi duydu.', r19: 'Batman duydu.', r20: 'Hasankeyf duydu.', r21: 'Uyan İluh.', r22: 'Yankı hep oradaydı. Şimdi üç sesli.',
   c0: 'Geldik küçüğüm. Burası İluh Mahallesi. Şehir bu damların arasında doğdu, senin adınla.', c1: 'Seslen. Bakalım şehir adını hatırlıyor mu.', c2: 'Duydun mu? Damdan dama adını taşıyorlar. Yankının geldiği yere uç.',
   c3: 'Meydanda demirden bir at başı uyuyor. Başı yere eğilince seslen, onu uyandır.', c4: 'İşte yerin altındaki ses. Köyü şehir yapan ses bu.',
   c5: 'Diyarbakır Caddesi. Sesin nereye varırsa, lambalar orada yansın.', c6: 'Arkana bak İluh. Bütün şehir uyandı!', c7: 'Işığa güveler gelir, güvelerin peşinden de bizimkiler. Koloni buraya ışığın izinden gelmiş.',
@@ -56,6 +60,8 @@ export const HEDEF = {
   yuru: 'Türbenin yanında kal, seslenerek yolunu aç', muze: 'Müzenin üstünde seslen', gol: 'Gölün ortasına uç ve seslen', eski: 'Eski şehrin üstünde uç', han: 'Büyük mağaranın ağzına gir',
   siginak: 'Kemerin altına sığın', tasSes: ['Kemerin altında seslen (Boşluk)', 'Kemerin altında seslen'], tas: 'Kemerin iki yanında seslen, taşları dengeli çağır', kilit: 'Son taşa yüksel ve seslen', fener: 'Yol boyunca uç, seslenerek fenerleri yak', kubbe: 'Işık kubbenin arkasına geç, seslenerek kemerin altına it', gunes: 'Suyun üstünde, kemerin karşısında dur',
   iluhSes: ['Damların üstünde seslen (Boşluk)', 'Damların üstünde seslen'], yankiGel: 'Yankının geldiği yere uç, kaybedersen yeniden seslen', meydan: 'Meydana uç, petrol kuyusunu bul', atbasi: 'At başı yere eğildiği anda seslen', caddeye: 'Diyarbakır Caddesi’nin başına uç', lamba: 'Cadde boyunca uç, seslenerek lambaları yak', ucyer: 'Işığı bekleyen üç yere uç ve seslen', kulliye: 'Külliyenin kubbesine çık ve seslen',
+  kalp: 'Kalp sesini izle, seslenince kar susar', tunele: 'Tünele gir, yavruyu bul', uyandir: 'Kalp attığı anda seslen, yavaşça hızlandır', kacis: 'Dereden aşağı uç, seslenerek yavruyu yanında tut', cayir: 'Bulutların üstündeki düzlüğe uç', bahar: 'Karın üstünde seslen, baharı çağır', zirve: 'Zirvedeki kiliseye uç', sus: 'Seslenme, bekle',
+  serbestK: ['T ile zamanı ilerlet, R ile geri al. Seslen, kar altından bahar çıksın.', 'Günün saatini mola menüsünden seç. Seslen, kar altından bahar çıksın.'],
   serbestB: ['T ile zamanı ilerlet, R ile geri al. Yükseldikçe daha hızlı uçarsın.', 'Günün saatini mola menüsünden seçebilirsin.'],
   serbestM: ['T ile zamanı ilerlet, R ile geri al. Hava ayarı mola menüsünde.', 'Günün saatini mola menüsünden seçebilirsin.'],
 };
@@ -76,6 +82,10 @@ export const KART = {
   kubbe: { ad: 'Ayasofya’nın kubbesi', zaman: 'Evliya Çelebi', metin: 'Evliya Çelebi, Malabadi’nin kemeri altına Ayasofya’nın kubbesinin sığacağını yazar. Kubbenin çapı yaklaşık 31 metre, kemerin açıklığı ise 40 metreyi geçer.' },
   bad: { ad: 'Bad’ın evi', zaman: 'Efsane', metin: 'Kürtçede “mal” ev demek. Adı çoğu zaman “Bad’ın evi” diye açıklanır. Efsanede Bad, sevdiğini çayın suyunda yitirir ve kimse bir daha suya kapılmasın diye buraya bir köprü ister.' },
   dengbej: { ad: 'Dengbêj', zaman: 'Sesle taşınan hafıza', metin: 'Kürtçede “deng” ses, “bêj” söylemek demek. Dengbêjler, hikâyeleri ve kilamları çoğu zaman çalgısız, yalnızca sesleriyle bugüne taşıdı. Bu gelenek Batman’da da yaşıyor. İluh’un ezgileri ondan ilham alınarak bu oyun için yapıldı.' },
+  uyku: { ad: 'Kış uykusu', zaman: 'Kasımdan marta', yer: 'https://www.google.com/maps/search/?api=1&query=38.3818,41.5431', metin: 'Yarasalar kışın böcek bulamaz, serin ve durgun bir yerde uykuya yatar. Vücutları soğur, kalpleri dakikada birkaç atışa kadar yavaşlar. Erken uyandırılan yarasa yağını harcar, bu yüzden kışın mağaralarda onları rahatsız etmemek gerekir.' },
+  kartunel: { ad: 'Kar tünelleri', zaman: 'Yazın bile', yer: h('Mereto Dağı Sason'), metin: 'Mereto’nun eteklerinde biriken kalın karın altından eriyen su akar ve tabanı oyar. Şehir kırk dereceyi görürken Batmanlılar bu tünellere serinlemeye çıkar.' },
+  terslale: { ad: 'Ters lale', zaman: 'İlkbahar', yer: h('Sason ters lale'), metin: 'Sason yaylalarında kar çekilince açan, başını yere eğen çiçek. Doğada kendiliğinden yetişir ve koparması yasaktır.' },
+  mereto: { ad: 'Mereto Dağı', zaman: '2973 metre', yer: 'https://www.google.com/maps/search/?api=1&query=38.3818,41.5431', metin: 'Güneydoğu’nun çatısı. Zirvesindeki Meryem Ana Kilisesi’nin onarımı 2026’da tamamlandı. Sasonlular ve dünyanın dört yanından gelen Ermeniler için kutsal bir dağ.' },
   petrol: { ad: 'At başı', zaman: '1940', yer: 'https://www.google.com/maps/search/?api=1&query=37.8776,41.1233', metin: 'Raman Dağı’nda 1940’ta petrol bulundu. Kuyudan petrolü çeken bu pompalara, eğilip kalkan başları yüzünden at başı deniyor. Gar yakınındaki meydanda bir maketi duruyor.' },
   cadde: { ad: 'Diyarbakır Caddesi', zaman: 'Şehrin omurgası', yer: h('Turgut Özal Bulvarı Batman'), metin: 'Haritalarda Turgut Özal Bulvarı yazar, şehirde Diyarbakır Caddesi diye bilinir. Ağaçlı refüjü ve çift kollu lambalarıyla World Mar’ın, Atatürk Parkı’nın ve Batman Park’ın önünden geçer.' },
   ataturkpark: { ad: 'Atatürk Parkı', zaman: 'Çamların altı', yer: h('Atatürk Parkı Batman'), metin: 'Caddenin kıyısında sık çamların gölgelediği park. İçinde petrol işçileri heykeli, hemen yanında Hayat Ağacı ve Müzik Anıtı, köşesinde Kardeşlik Külliyesi’nin camisi var.' },
@@ -88,7 +98,7 @@ export const KART = {
 // Gercek koordinatlar (enlem, boylam)
 export const HARITA = [
   { ad: 'Hasankeyf', e: 37.714, b: 41.413, k: 'magara', bolum: 'Bölüm 1' }, { ad: 'Batman', e: 37.887, b: 41.132, k: 'iluh', bolum: 'Bölüm 3' },
-  { ad: 'Malabadi Köprüsü', e: 38.154, b: 41.204, k: 'malabadi', bolum: 'Bölüm 2' }, { ad: 'Hallan Çemi', e: 38.224, b: 41.242, bolum: 'Uykuda' }, { ad: 'Sason', e: 38.335, b: 41.42, bolum: 'Uykuda' },
+  { ad: 'Malabadi Köprüsü', e: 38.154, b: 41.204, k: 'malabadi', bolum: 'Bölüm 2' }, { ad: 'Hallan Çemi', e: 38.224, b: 41.242, bolum: 'Uykuda' }, { ad: 'Mereto Dağı', e: 38.382, b: 41.543, bolum: 'Bölüm 4' },
 ];
 
 // Ani uyaninca acilan sunum. b: buyuk yazi, m: cumle
@@ -103,6 +113,8 @@ export const SUNUM = {
   kemer: { ad: 'Kemer nasıl durur', zaman: 'Taşın dengesi', olgu: [{ b: 'Kilit taşı', m: 'En tepedeki taş yerine oturana kadar kemeri ahşap iskele taşır.' }, { b: 'Yaslanarak', m: 'İki yarım birbirini iter. Yük, taştan taşa geçip kıyıdaki kayaya iner.' }, { b: 'Güneş', m: 'Ayaklarda güneş, insan ve aslan kabartmaları var.' }] },
   kervan: { ad: 'Kervan geçidi', zaman: 'Evliya Çelebi’nin anlattığı', olgu: [{ b: 'Demir kapılar', m: 'Köprünün iki başında kapılar vardı. Geçen kervandan bac, yani geçiş parası alınırdı.' }, { b: 'Pencerede balık', m: 'Yolcular odalarda sohbet eder, pencereden çaya olta sarkıtırdı.' }, { b: 'Yedi metre', m: 'Yolun genişliği. İki kervan yan yana geçebilirdi.' }] },
   kubbe: { ad: 'Kubbe sığdı', zaman: 'Evliya Çelebi', olgu: [{ b: '31 metre', m: 'Ayasofya’nın kubbesinin yaklaşık çapı. Işıktan olanı tam bu ölçüde.' }, { b: '40 metre', m: 'Kemerin açıklığı bundan fazla. İki yanda birkaç metre yer kalıyor.' }, { b: 'Bir gezginin sözü', m: '17. yüzyılda buradan geçen Evliya Çelebi bunu hayranlıkla yazmış.' }] },
+  kartunel: { ad: 'Kar tüneli', zaman: 'Suyun oyduğu yol', olgu: [{ b: '10 metre', m: 'Kışın Mereto’da kar yer yer bu kalınlığa ulaşır.' }, { b: 'Alttan erir', m: 'Dere karın altından akar, tabanını yavaş yavaş oyar.' }, { b: 'Yaz ortası', m: 'Şehir kavrulurken insanlar serinlemek için bu tünellere çıkar.' }] },
+  terslale: { ad: 'Ters lale', zaman: 'Karın ardından', olgu: [{ b: 'Eğik baş', m: 'Çanları yere bakar. Halk ona ağlayan gelin de der.' }, { b: 'Yabani', m: 'Sason yaylalarında kendiliğinden yetişir, ilkbaharda açar.' }, { b: 'Koparma', m: 'Koruma altındadır. Koparmanın cezası çok ağırdır.' }] },
   iluh: { ad: 'İluh', zaman: 'Şehrin ilk adı', olgu: [{ b: '409 kişi', m: '1940’ta İluh köyünde bu kadar insan yaşıyordu.' }, { b: 'Bir höyük', m: 'Köy, düz ovanın ortasındaki bu eski tepenin üstünde ve yamacında kuruldu.' }, { b: 'Batman', m: 'Yeni adını yakınından geçen çaydan aldı. 1957’de ilçe, 1990’da il oldu.' }] },
   petrol: { ad: 'At başı', zaman: 'Petrolün şehri', olgu: [{ b: '1048 metre', m: '1940’ta Raman Dağı’nda petrol bu derinlikte bulundu.' }, { b: 'Eğil, kalk', m: 'Pompa başını her eğişinde kuyudan bir yudum petrol çeker.' }, { b: '1955', m: 'Türkiye’nin ilk petrol rafinerisi Batman’da kuruldu. Ufuktaki alev onun.' }] },
   cadde: { ad: 'Diyarbakır Caddesi', zaman: 'Şehrin omurgası', olgu: [{ b: 'İki ad', m: 'Haritada Turgut Özal Bulvarı yazar. Batmanlılar Diyarbakır Caddesi der.' }, { b: 'Bir şehir dolusu ışık', m: 'Bu sokaklar ve binalar gerçek haritadan kuruldu, yirmi beş binden fazla bina.' }, { b: 'World Mar', m: 'Tuğla kırmızısı cephesi ve yuvarlak cam kulesiyle caddenin ortasında.' }] },
@@ -112,10 +124,11 @@ export const DURAK = [
   { k: 'hasankeyf', ad: 'Hasankeyf', alt: 'Dicle’nin kıyısı', e: 37.714, b: 41.413, metin: 'Mağaraların, köprünün ve yürüyen türbenin şehri. Yarısı suyun altında, yarısı kıyıda.', acik: 1 },
   { k: 'batman', ad: 'Batman', alt: 'Eski adıyla İluh', e: 37.887, b: 41.132, metin: '1940’ta 409 kişilik bir köydü. Raman Dağı’nda petrol bulundu, köy şehir oldu. Yarasa bugün hem şehrin hem Petrolspor’un simgesi.', acik: 1 },
   { k: 'malabadi', ad: 'Malabadi Köprüsü', alt: 'Batman Çayı', e: 38.154, b: 41.204, metin: '1147’den beri ayakta. Evliya Çelebi, altına Ayasofya’nın kubbesi sığar diye yazmış.', acik: 1 },
-  { k: 'sason', ad: 'Mereto Dağı', alt: 'Sason', e: 38.36, b: 41.44, metin: '2973 metre. Şehir sıcaktan kavrulurken zirvesinde kar durur, eteklerinde çilek yetişir.', durum: 'Bu yolculuk hazırlanıyor' },
+  { k: 'sason', ad: 'Mereto Dağı', alt: 'Sason', e: 38.382, b: 41.543, metin: '2973 metre. Şehir sıcaktan kavrulurken zirvesinde kar durur. Kolonide biri orada uyuyakaldı.', acik: 1 },
   { k: 'hallan', ad: 'Hallan Çemi', alt: 'Sason Çayı kıyısı', e: 38.224, b: 41.292, metin: 'Yaklaşık on iki bin yıl önce insanlar burada yuvarlak taş evler kurdu. Bugün baraj gölünün altında.', durum: 'Bu yolculuk hazırlanıyor' },
 ];
 export const KANDIL = ['Mağara', 'Göl', 'Atlı', 'Köprü', 'Minare', 'Kubbe', 'Yürüyen taş', 'Eski şehir'];
+export const KANDILK = ['Kalp', 'Kar tüneli', 'Çığ', 'Bahar', 'Zirve'];
 export const KANDILB = ['İluh', 'Meydan', 'Cadde', 'Üç ışık', 'Kubbe'];
 export const KANDILM = ['Sığınak', 'Taş taş', 'Kervan', 'Kubbe', 'Güneş'];
 // Keşif defteri: koloninin izi, hikayenin sirasiyla
@@ -123,9 +136,11 @@ export const IZLER = [
   { ad: 'Hasankeyf', l: ['magara', 'yarasa', 'hasan', 'kopru', 'minare', 'turbe', 'yuruyen', 'yeni', 'oyun', 'dengbej'] },
   { ad: 'Malabadi', l: ['malabadi', 'kemer', 'kervan', 'kubbe', 'bad'] },
   { ad: 'Batman', l: ['iluh', 'petrol', 'cadde', 'ataturkpark', 'batmanpark', 'petrolcity', 'kulliye', 'simge'] },
+  { ad: 'Mereto', l: ['uyku', 'kartunel', 'terslale', 'mereto'] },
 ];
 export const IZ = {
   magara: 'Su yükselince koloni buradan uçtu. İluh uyuyakaldı.', hasan: 'Surların üstünden köprüye doğru geçtiler.', kopru: 'Kanatları suya değe değe altından uçtular.', minare: 'Leylek yukarıdan gördü: karşı kıyıya, firuze kubbeye.', turbe: 'Son geceleri bu kubbede geçti.',
+  uyku: 'Koloni bir kişi eksik döndü şehre.', kartunel: 'Yavru sıcaktan değil, sessizlikten uyuyakalmış.', terslale: 'İlk avını burada, çiçeklerin arasında yakaladı.', mereto: 'Üç bölümün sesi bu zirvede tek sese döndü.',
   iluh: 'Damlar hâlâ senin adını söylüyor.', petrol: 'Yerin altından gelen sese doğru uçtular.', cadde: 'Lambalara güveler, güvelere koloni geldi.', ataturkpark: 'Bir kısmı gündüzü çamların arasında geçirdi.', batmanpark: 'Beyaz dalganın gölgesinde beklediler.', petrolcity: 'En uzaktakiler kırık köşedeydi.', kulliye: 'Hepsi bu kubbenin üstünde buluştu.', simge: 'Hiç gitmemişler. Şehir onların biçimindeymiş.',
   yuruyen: 'Taş bile taşındı. Koloni de yeni bir yer aradı.', dengbej: 'Eski şehir yankısıyla yönü gösterdi: kuzey.', malabadi: 'Fırtınada bu kemerin altında beklediler.', kervan: 'Fenerlerin izinden ışığa doğru uçtular.', bad: 'Uzağa gitmemişler. Senin adını taşıyan şehirdeler.',
 };
