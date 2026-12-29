@@ -141,3 +141,11 @@ Hasankeyf ve Malabadi'de mesafeler ve yapılar oyun için sadeleştirildi. Batma
 ## Teknoloji
 
 Three.js, WebGL, Web Audio, ElevenLabs, Blender (Python), esbuild. Yazı tipleri: Alegreya ve Alegreya Sans (SIL Open Font License).
+
+## Yazar
+
+**Numan AK** · [numanak.com](https://numanak.com) · [GitHub](https://github.com/numan-ak) · [LinkedIn](https://www.linkedin.com/in/numan-ak) · [hello@numanak.com](mailto:hello@numanak.com)
+
+## Lisans
+
+Kod [MIT](LICENSE). Yazı tipleri SIL Open Font License ile dağıtılır. `varlik/ses` klasöründeki anlatım, efekt ve müzik kayıtları ElevenLabs ile üretildi ve MIT lisansına dâhil değildir.
