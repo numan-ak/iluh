@@ -2,9 +2,9 @@
 
 Batman'ın simgesi bir yarasa ve Hasankeyf'in suların altındaki hafızası. Tarayıcıda oynanan üç boyutlu bir oyun.
 
-**[▶ Tarayıcıda oyna](https://numan-ak.github.io/iluh/)** · [Tanıtım videosu](https://numan-ak.github.io/assets/iluh-tanitim.mp4)
+**[▶ Tarayıcıda oyna](https://numanak.com/iluh/)** · [Tanıtım videosu](https://numanak.com/assets/iluh-tanitim.mp4)
 
-[![İluh, Batman'ın ışıkları ve at başı petrol pompasının üstünde uçarken](simge/og.jpg)](https://numan-ak.github.io/iluh/)
+[![İluh, Batman'ın ışıkları ve at başı petrol pompasının üstünde uçarken](simge/og.jpg)](https://numanak.com/iluh/)
 
 > A 3D browser game about a small bat in Batman, Türkiye. Call out in the dark and your echo wakes old Hasankeyf, the town now under a reservoir. Text and narration are in Turkish.
 
