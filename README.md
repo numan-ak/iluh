@@ -83,6 +83,7 @@ Oyunda artık insanlar da var: sesin uyandırdığı, kordan ışığa dönüşe
 * Şarkı, anlatıcı, efekt ve ortam ayrı ses kanallarındadır. Söz ve şarkı gelince rüzgâr ve su geri çekilir.
 
 * Bugünkü Batman gerçek ölçüde kuruldu: OpenStreetMap'ten 25 binden fazla bina, bütün sokaklar, parklar ve ağaçlar (`arac/sehir.py`, `src/sehir.js`). Simge yapılar elle modellendi (`src/simge.js`).
+* Sokak hayatı `src/sokak.js` içindedir: dam eşyaları, kavisli ışıklı direkler, yaya geçitleri, dükkân önleri ve yürüyen kalabalık yalnız oyuncunun yakınında çizilir. Arabalar kesitlerden örülür (`src/arac.js`). Ayrıntılar Wikimedia Commons'taki Batman fotoğraflarına bakılarak modellendi, fotoğrafların kendisi kullanılmadı.
 * Mereto'nun yükseltisi gerçek veridir (`varlik/mereto.bin`, `src/mereto.js`). Bulut denizi 2.548 metrede durur, altında kar yağar, üstünde güneş vardır.
 * Gece şehirdeki yaklaşık 14.500 lamba tek bir ışık haritasında toplanır, gerçek ışık sayısı hiç değişmez.
 
