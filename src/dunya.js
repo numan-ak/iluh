@@ -5,7 +5,8 @@ import { MeshSurfaceSampler } from 'three/examples/jsm/math/MeshSurfaceSampler.j
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import * as Y from './yapi.js';
-import { UH, GLSL_HALKA } from './etki.js';
+import { UH, GLSL_HALKA, halka } from './etki.js';
+import { suru } from './yarasa.js';
 import { Atli, insanGeo } from './atli.js';
 import { U, yama, GLSL_GURULTU, GLSL_SONAR, smooth, lerp, rng, f2, n2, clamp, kaynak } from './ortak.js';
 
@@ -241,7 +242,9 @@ export class Dunya {
     const ag = new THREE.Mesh(new THREE.CircleGeometry(9, 28, 0, Math.PI), new THREE.ShaderMaterial({ uniforms: U, side: THREE.DoubleSide, vertexShader: 'varying vec2 u;void main(){u=position.xy/9.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform float uAni,uTime;varying vec2 u;void main(){float d=length(u-vec2(0.,.12));vec3 c=vec3(.006,.006,.009)+uAni*vec3(1.,.42,.10)*exp(-d*3.2)*(1.05+.12*sin(uTime*6.));gl_FragColor=vec4(c,1.);}' })); this.han = ag; ag.scale.y = 1.35; ag.position.set(YER.han.x, -31, YER.han.z); this.g.add(ag);
     const sicak = kaynak(0xff9a3c, 0, 60, 1.6); sicak.position.set(YER.han.x, -24, YER.han.z - 6); this.g.add(sicak); this.hanIsik = sicak;
     for (let z = 50; z < 95; z += .5) if (yukseklik(YER.han.x, z) > -26) { YER.han.z = z - .6; break; } ag.position.z = YER.han.z - .2; ag.rotation.y = Math.PI; sicak.position.z = YER.han.z - 7;
-    this.su = su(kalite.yansima); this.g.add(this.su);
+    this.su = su(kalite.yansima); this.g.add(this.su); this.izKur(kalite);
+    // Son gunun esyalari simdiden kurulur ve derlenir: su cekilirken oyun takilmasin
+    { const q = {}; ['nar', 'kapi', 'mezar', 'cocuk'].forEach((k, i) => { const [x, z] = AVLU[i]; q[k] = new THREE.Vector3(x, yukseklik(x, z), z); }); this.sonGun(q); this.sg.visible = false; }
   }
   canli(yer, kalite, r) {
     // Goldeki kayiklar: fenerli, agir agir suzulen
@@ -290,11 +293,17 @@ export class Dunya {
     { const p = yer.kapi, k = (w, h, d, x, y, z, c) => koy(Y.kutu(w, h, d, p.x + x, p.y + y, p.z + z), c), T = [.62, .53, .40], A2 = [.24, .13, .07]; k(1.5, 3.2, .6, -1.45, 1.5, -.45, T); k(1.5, 3.2, .6, 1.45, 1.5, -.45, T); k(4.4, .8, .62, 0, 3.3, -.45, T); k(1.5, .22, .9, 0, -.02, -.2, T); k(1.36, 2.8, .10, 0, 1.4, -.42, A2); for (const x of [-.45, 0, .45]) k(.05, 2.7, .04, x, 1.4, -.35, [.14, .08, .05]); for (const y of [.6, 1.4, 2.2]) k(1.3, .10, .05, 0, y, -.34, [.12, .10, .09]); k(.10, .16, .08, .48, 1.28, -.32, [.55, .42, .18]); }
     { const p = yer.mezar, k = (w, h, d, x, y, z, c, b = 0) => { const g = new THREE.BoxGeometry(w, h, d); g.rotateZ(b); g.translate(p.x + x, p.y + y, p.z + z); koy(g, c); }, T = [.70, .66, .58]; k(.62, 1.5, .16, 0, .6, -1.1, T, .04); k(.40, .8, .14, .02, .3, 1.0, T, -.05); k(1.0, .30, 2.0, 0, .06, 0, [.34, .26, .18]); k(.52, .10, .05, 0, 1.0, -1.0, [.45, .42, .36]); }
     const m = new THREE.Mesh(Y.birles(L, at), yama(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .85 }), { ad: 'songun', doku: 1, renk: 'float tas=step(.5,diffuseColor.r)*step(.45,diffuseColor.g);if(tas>.5){vec3 c1=vec3(0.),d1=vec3(0.);float q1;yanDoku(tDc,tDn,vW,gN,.34,1.2,c1,d1,q1);diffuseColor.rgb*=c1*1.9;dN=normalize(gN+d1);pur=q1;}else diffuseColor.rgb*=.75+.5*gn(vW*5.);ekIsik+=diffuseColor.rgb*.13;' })); m.castShadow = m.receiveShadow = true; G.add(m); this.g.add(G); }
+  // Koloninin izi: anlatici yolu soyleyince altin bir suru o yonde gecer, suya deydigi yerde halka birakir
+  izKur(kalite) { const r = rng(31), g = suru(kalite.ad === 'dusuk' ? 60 : 110, (i, a) => { for (let k = 0; k < 4; k++) a[i * 4 + k] = r(); }), m = new THREE.ShaderMaterial({ side: THREE.DoubleSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uTime: U.uTime, uT: { value: 0 }, uP: { value: Array.from({ length: 4 }, () => new THREE.Vector3()) } },
+    vertexShader: 'attribute vec4 aO;uniform float uTime,uT;uniform vec3 uP[4];varying float vA;vec3 yol(float t){float k=1.-t;return k*k*k*uP[0]+3.*k*k*t*uP[1]+3.*k*t*t*uP[2]+t*t*t*uP[3];}void main(){float t=clamp(uT*1.38-aO.x*.38,0.,1.);vec3 c=yol(t),d=normalize(yol(min(t+.02,1.02))-yol(t-.02));float a=aO.y*6.283+uTime*(.7+aO.z),R=1.+5.5*aO.w;c+=vec3(-d.z,0.,d.x)*cos(a)*R+vec3(0.,1.,0.)*(sin(a*1.3)*.5+.55)*R*.5;vec3 p=position*1.15;p.y+=sin(uTime*18.+aO.z*40.)*abs(p.x)*.75;vec3 s=normalize(vec3(-d.z,0.,d.x)+vec3(1e-4)),u=cross(s,d);p=s*p.x+u*p.y-d*p.z;vA=smoothstep(0.,.10,t)*smoothstep(1.,.86,t)*(.55+.45*sin(uTime*5.+aO.z*30.));gl_Position=projectionMatrix*viewMatrix*vec4(c+p,1.);}', fragmentShader: 'varying float vA;void main(){gl_FragColor=vec4(vec3(1.,.60,.22)*1.25*vA,1.);}' });
+    this.izS = new THREE.Mesh(g, m); this.izS.frustumCulled = false; this.izS.visible = false; this.g.add(this.izS); }
+  izUcur(yol, sn = 9) { const u = this.izS.material.uniforms; yol.forEach((p, i) => u.uP.value[i].copy(p)); u.uT.value = 0; this.izSn = sn; this.izH = 0; this.izS.visible = true; }
+  izGun(dt) { if (!this.izS.visible) return; const u = this.izS.material.uniforms, t = u.uT.value += dt / this.izSn; if (t >= 1) { this.izS.visible = false; return; } if ((this.izH -= dt) < 0) { this.izH = .16; const q = clamp(t * 1.38 - Math.random() * .38), k = 1 - q, P = u.uP.value, b = (e) => k * k * k * P[0][e] + 3 * k * k * q * P[1][e] + 3 * k * q * q * P[2][e] + q * q * q * P[3][e]; if (q > .05 && q < .95 && b('y') - this.suY < 6) halka(b('x') + (Math.random() - .5) * 7, b('z') + (Math.random() - .5) * 7, .7); } }
   cisim() { // su cekilince carpisilacak basit silindirler
     if (this._c) return this._c; return this._c = [[YER.minare.x, YER.minare.z, 3.6, -31, 5], [YER.turbe.x, YER.turbe.z, 6.4, -33, -12], [YER.yTurbe.x, YER.yTurbe.z, 6.4, 0, 30], [YER.yMinare.x, YER.yMinare.z, 3.6, 0, 45], [75, 12 - 24.5, 6.5, -46, -22], [75, 12 + 24.5, 6.5, -46, -22]];
   }
   yelAl(p, v, k) { this.yel.value.set(p.x, p.y, p.z, k); this.yelV.value.copy(v); }
   guncelle(dt, sisRenk, sisY) {
-    this.suY = lerp(this.suY, this.suHedef, 1 - Math.exp(-dt * .28)); this.su.position.y = this.suY; const u = this.su.material.uniforms; u.uSis.value.copy(sisRenk); u.uSisY.value = sisY; this.hanIsik.intensity = 420 * U.uAni.value; this.yeni.visible = U.uAni.value < .5; this.canliGun(dt);
+    this.suY = lerp(this.suY, this.suHedef, 1 - Math.exp(-dt * .28)); this.su.position.y = this.suY; const u = this.su.material.uniforms; u.uSis.value.copy(sisRenk); u.uSisY.value = sisY; this.hanIsik.intensity = 420 * U.uAni.value; this.yeni.visible = U.uAni.value < .5; this.canliGun(dt); this.izGun(dt);
   }
 }

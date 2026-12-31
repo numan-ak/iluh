@@ -104,7 +104,7 @@ body.sine #kunye,body.perdeli #kunye{opacity:0}body.sine #altyazi{left:73%;width
 kbd{display:inline-block;font:700 16px/1 "Alegreya Sans",sans-serif;border:1.5px solid currentColor;border-radius:4px;padding:5px 9px 3px;margin-right:6px}
 body.kilit #nisan{opacity:0!important}
 #bTut{width:74px;height:74px;right:calc(max(26px,env(safe-area-inset-right)) + 60px);bottom:150px;font-size:15px}
-#son .cizim{width:150px;color:var(--lamba)}
+#son .cizim{width:150px;color:var(--lamba)}#son:not([hidden]) .cizim path{animation:ciz 2.6s .25s cubic-bezier(.4,.1,.3,1) forwards}
 @media(max-aspect-ratio:21/20){#menu:before{background:linear-gradient(0deg,rgb(var(--zk)/.92),rgb(var(--zk)/.75) 38%,transparent 62%)}#durak{width:auto;right:24px;bottom:max(20px,env(safe-area-inset-bottom))}#dAd{font-size:clamp(42px,12vw,70px);margin-bottom:10px}#anilar{gap:7px;margin-top:14px}#anilar button{width:auto;flex:1;max-width:50px}#anilar i{height:52px}.eylem{margin-top:16px}
  #gez{top:max(86px,calc(env(safe-area-inset-top) + 70px));bottom:auto;right:6px;gap:0}#rota{width:112px}#rota span{font-size:14px;right:30px}
  #sunum{top:auto;width:100%;height:56vh;padding:5vh 24px 26px 58px}#sunum:before{background:linear-gradient(0deg,rgb(var(--zk)/.95),rgb(var(--zk)/.86) 72%,transparent)}.serit{left:18px;width:20px;background-size:20px auto;top:6vh}#sunum .ust .cizim{display:none}#sunum h2{font-size:34px;margin:0}.olgu{margin-top:18px;min-height:0;flex:1}.olgu b{font-size:42px}.olgu p{font-size:19px}#sunum ol{margin-top:12px}body.sine #altyazi{left:50%;width:88vw;bottom:auto;top:9vh}#kunye{width:min(330px,82vw);top:15vh}}
@@ -179,6 +179,17 @@ dialog header{display:flex;align-items:baseline;gap:18px;margin-bottom:20px}dial
 #nabiz.kalp u{display:flex;gap:9px;position:absolute;left:50%;top:calc(100% + 16px);transform:translateX(-50%)}#nabiz s{width:11px;height:11px;border-radius:50%;border:2px solid rgba(255,226,186,.9);background:rgba(20,16,24,.4)}#nabiz s.d{background:#ffc27a;border-color:#ffc27a}
 #nabiz.kalp::after{content:"\2665";position:absolute;inset:0;display:grid;place-content:center;font-size:34px;line-height:1;color:#ffb27a}#nabiz.kalp.simdi::after{color:#fff;transform:scale(1.18)}@media(max-height:480px){#nabiz.kalp{bottom:34vh}}
 #nabiz.yanlis{animation:yanlis .35s}@keyframes yanlis{25%{transform:translateX(-7px)}60%{transform:translateX(6px)}}
+#nabiz.yon i{border:3px solid #ff9a4a;box-shadow:0 0 6px rgba(20,16,24,.45)}#nabiz.yon::after{content:"\2665";position:absolute;inset:0;display:grid;place-content:center;font-size:22px;color:#ff9a4a;text-shadow:0 0 5px rgba(20,16,24,.6);opacity:0}#nabiz.yon.at::after{animation:yonk 1.9s ease-out}@keyframes yonk{0%,17%{opacity:1;transform:scale(1.25)}9%{transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+/* Dogru vurus halkasi, ilk iki vurusta "Simdi" yazisi */
+#nabiz.dogru i{animation:dogru .55s ease-out}@keyframes dogru{0%{transform:scale(1);opacity:1;border-width:5px}100%{transform:scale(2.1);opacity:0}}
+#nabiz.kalp.ogren.simdi u::before{content:"Şimdi";position:absolute;left:50%;bottom:calc(100% + 108px);transform:translateX(-50%);font:500 22px/1 Alegreya,serif;color:#fff;text-shadow:0 0 8px #000,0 0 3px #000}
+/* Cigda yavruyla bag, zirvede sessizlik: dolan ve bosalan halka */
+#nabiz.bag,#nabiz.sus{width:64px;height:64px;margin-left:-32px;border-radius:50%;background:radial-gradient(circle,rgba(20,16,24,.62) 58%,transparent 60%),conic-gradient(#ffc27a calc(var(--d)*360deg),rgba(20,16,24,.5) 0)}
+#nabiz.bag::after,#nabiz.sus::after{content:"\2665";position:absolute;inset:0;display:grid;place-content:center;font-size:24px;line-height:1;color:#ffc27a}#nabiz.sus::after{content:"\2026";font-size:30px;padding-bottom:12px;color:#fff4e0}
+#nabiz.bag.az{background:radial-gradient(circle,rgba(70,14,10,.75) 58%,transparent 60%),conic-gradient(#ff7a5c calc(var(--d)*360deg),rgba(20,16,24,.5) 0);animation:az .7s infinite}#nabiz.bag.az::after{color:#ff9a80}@keyframes az{50%{transform:scale(1.14)}}
+#nabiz.bag.az::before{content:"Seslen";position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);font:500 22px/1 Alegreya,serif;color:#fff;text-shadow:0 0 8px #000,0 0 3px #000}
+/* Baharda acilan yerlerin sayaci */
+#nabiz.sayac{height:12px;bottom:18vh}#nabiz.sayac u{display:flex;gap:9px;position:absolute;left:50%;top:0;transform:translateX(-50%)}#nabiz.sayac s:nth-child(7){display:none}
 
 /* Kart daha okunmadan dokunulursa ilerlemez, siradaki cizgi hafifce parlar */
 #sunum.bekle li.dolu:last-of-type,#sunum.bekle .olgu b{animation:bekle .6s ease-out}@keyframes bekle{30%{filter:brightness(1.7);transform:translateX(5px)}}
@@ -217,3 +228,13 @@ body{transition:color .8s}#menu:before,#yan button,.eylem button,#gez>button{tra
 #durak .eylem{width:max-content;max-width:min(62vw,720px)}@media(max-aspect-ratio:21/20){#durak .eylem{width:auto;max-width:none}}
 [data-tema="4"] #gez:before,[data-tema="5"] #gez:before{content:"";position:absolute;inset:-26px -40px -30px -70px;z-index:-1;background:radial-gradient(closest-side,rgb(var(--zk)/.86),rgb(var(--zk)/.62) 55%,transparent);pointer-events:none}
 [data-tema="4"] #dMetin,[data-tema="5"] #dMetin{color:var(--bas)}
+/* Batman finali: dort yerden gelen isiklarin adi, bes durakli kapanis */
+.gelen{position:fixed;left:0;top:0;opacity:0;pointer-events:none;white-space:nowrap;font:italic 500 clamp(20px,2vw,28px)/1 Alegreya,serif;color:#ffe2ae;text-shadow:0 0 14px #000,0 1px 4px #000;z-index:4}
+#son .bes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}#son .bes li{display:flex;align-items:center;gap:12px;text-shadow:0 1px 6px var(--golge)}#son .bes .cizim{width:46px;margin:0}#son .bes b{width:112px;font:500 20px/1.2 Alegreya,serif}#son .bes span{font-size:16px;opacity:.85}#son .bes li:last-child b{color:var(--lamba)}
+#son .imza{font:500 24px/1.2 Alegreya,serif;letter-spacing:.01em;margin-top:4px}
+@media (max-width:700px),(max-height:520px){#son .bes{gap:2px}#son .bes b{font-size:17px}#son .bes span{font-size:14px}#son .imza{font-size:19px;margin:0}}
+@media (max-height:520px){#son:has(.bes){gap:5px;padding-block:10px}#son:has(.bes) h2{font-size:34px}#son:has(.bes) .agit{font-size:18px}#son:has(.bes)>p:not([class]){display:none}#son:has(.bes) div{margin-top:4px}#son:has(.bes) .ana{padding-block:9px}}
+#son .bes .cizim{stroke-width:5}
+
+/* Hasankeyf vedasi: film atlanabilir */
+body.ucus.veda #gec{opacity:.85;visibility:visible}body.veda #gec span{display:none}body.ucus.veda #gecT{pointer-events:auto}
