@@ -1,5 +1,5 @@
 // Kayitli sesler varlik/ses/ klasorunden calar. Dosyalar yoksa ayni sesler tarayicida uretilir.
-import { ANLATICI11, ANLATICI10, ANLATICI, EFEKT, ANLATICI2, EFEKT2, ANLATICI3, ANLATICI4, ANLATICI5, ANLATICI6, ANLATICI7, ANLATICI8, ANLATICI9 } from './sesler.js';
+import { ANLATICI12, ANLATICI11, ANLATICI10, ANLATICI, EFEKT, ANLATICI2, EFEKT2, ANLATICI3, ANLATICI4, ANLATICI5, ANLATICI6, ANLATICI7, ANLATICI8, ANLATICI9 } from './sesler.js';
 import { al, alBirak } from './ortak.js';
 let c, cik, sozB, muzB, ort, ana, muz, efk, yan, ruz, ruzF, suG, acik = false; const N = (m) => 440 * Math.pow(2, (m - 69) / 12);
 export const ayar = { ses: .8, muzik: .9, anlatici: true };
@@ -65,7 +65,7 @@ async function kayitAc() { onYukle();
 // Ezgiler gerektikce yuklenir; dosyasi olmayan yerde ana ezgi surer
 const alinan = {}; function muzikAl(k) { return alinan[k] ||= new Promise((ok) => { const e = new Audio(); e.preload = 'auto'; e.loop = !(k in ES) && k !== 'son' && k !== 'eve'; e.onended = () => { if (k === calan) { sr++; dinlen = c.currentTime + 5; } }; e.onerror = () => ok(); e.oncanplay = () => { if (K.muzik?.[k]) return; const g = c.createGain(); g.gain.value = 0; c.createMediaElementSource(e).connect(g).connect(muzB); (K.muzik ||= {})[k] = { e, g }; ok(); }; const u = yol(`muzik_${k}.mp3`); al(u).then(b => { alBirak(u); e.src = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' })); e.load(); }).catch(() => ok()); }); }
 // Anlatici kayitlari bolume girilince yuklenir. 3 ve 5 bolum ana metni, 6..9 ara sahneler
-const TABLO = [[11, ANLATICI11], [10, ANLATICI10], [9, ANLATICI9], [8, ANLATICI8], [7, ANLATICI7], [6, ANLATICI6], [5, ANLATICI5], [4, ANLATICI4], [3, ANLATICI3], [2, ANLATICI2], ['', ANLATICI]], okA = {};
+const TABLO = [[12, ANLATICI12], [11, ANLATICI11], [10, ANLATICI10], [9, ANLATICI9], [8, ANLATICI8], [7, ANLATICI7], [6, ANLATICI6], [5, ANLATICI5], [4, ANLATICI4], [3, ANLATICI3], [2, ANLATICI2], ['', ANLATICI]], okA = {};
 export const anlaticiAl = (...l) => l.forEach(async (n) => { if (okA[n]) return; okA[n] = 1; try { const u = yol(`anlatici${n}.mp3`), b = await al(u); alBirak(u); K['anlatici' + n] = await new OfflineAudioContext(1, 1, 24000).decodeAudioData(b); } catch { okA[n] = 0; } });
 const bul = (k) => { const x = TABLO.find(([, T]) => T[k]); return x && K['anlatici' + x[0]] ? [x[1], K['anlatici' + x[0]], x[0]] : []; };
 export const sure = (k) => { for (const [, T] of TABLO) if (T[k]) return T[k][1]; return 0; };
