@@ -43,6 +43,8 @@ export const ANLATI = {
   l8: 'Sisin içinde bir kervan var. Yolu göremiyorlar. Fenerleri sesinle yak, seni izlesinler.', l9: 'İşte böyle. Işık nereye varırsa kervan oraya yürür.', l10: 'Şu odalara bak. Kışın yolcular orada ısınır, pencereden suyu seyrederdi.',
   l11: 'Bir gezgin, bu kemerin altına Ayasofya’nın kubbesi sığar diye yazmış. Hadi deneyelim. Kubbeyi sesinle it.', l12: 'Sığdı! Gezgin doğru söylemiş.',
   l13: 'Gece bitiyor küçüğüm. Koloni burada da yok. Ama köprü bana bir şey fısıldadı.', l14: 'Şehre dönmüşler. Ama içlerinden biri eksik. Bir yavru, Mereto’nun karında uyuyakalmış.', l15: 'İki kıyı, bir kemer. Kavuşmak isteyen, köprü kurar.',
+  v7: 'İki evden iki ses geliyor. Son günün sesleri. Yaklaş, sus ve dinle.', v8: 'İki evin sesi artık sende. Su onları alamaz.',
+  w17: 'Petrolspor’un sahası. Maç bitmek üzere, tribün susmuş. Üstlerinden geç, seslen, onları uyandır.', w18: 'Duydun mu? Bu tribün kendine ne diyor biliyor musun? Yarasalar.', w19: 'Şimdi sahanın ortasına uç. Bir kez daha seslen.', w20: 'Bak İluh. Bütün tribün seni çiziyor.', w21: 'Koloni bu şehirde saklanıyor sanırdım. Meğer şehir onu sırtında taşıyormuş.',
   v0: 'Dört evden dört ses geliyor. Son günün sesleri. Yaklaş, sus ve dinle.', v1: '“Narları topla kızım. Ağacı götüremeyiz.”', v2: 'Kapıyı kilitledi, anahtarı cebine koydu. Suyun açacağını bile bile.', v3: '“Seni de götürüyoruz baba. Burada yalnız bırakmayız.”', v4: '“Mağaraya seslenirdik, hep aynı şeyi söylerdi. Yine gel.”', v5: 'Ürktüler. Biraz bekle, sessizce yaklaş.', v6: 'Dört evin sesi artık sende. Su onları alamaz.',
   l3a: 'Şimdi köprünün hatırladığı ilk geceye gidelim.', l3b: 'Kemer henüz yok. Taşları sesinle yerine çağır.',
   a0: 'Köprüden önce. İki kıyı, iki kişi. Su, seslerini yutuyor.', a1: '“Buradayım!” Sesi rüzgârda dağılıyor. Yaklaş, onu al.', a2: 'Sesi sende. Sönmeden karşı kıyıya götür.', a3: '“Duydum! Su geçit vermiyor.” Cevabını geri götür.', a4: '“Öyleyse taş taşırım, bir ömür sürse de.” Son bir kez karşıya.', a5: '“Bir taş da ben koyarım.”', a6: 'Ses suya düştü. Geri dön, yeniden al.', a7: 'Su aynı su. Ama artık aralarında değil.',
@@ -78,6 +80,7 @@ export const HEDEF = {
   citirti: 'Suyun altından gelen sese uç', zaman: ['Seslen (Boşluk), zaman geriye aksın', 'Seslen, zaman geriye aksın'], yelle: 'Közün çevresinde alçaktan dön, kanadınla yelle', yelle2: 'Köz kızardı. Dönmeye devam et', yelle3: 'Az kaldı, bir tur daha', alcal: 'Rüzgâr esiyor, alçal!', kivilcim: 'Büyük ateşin yanında seslen, kıvılcım al', kivilcimVer: 'Alçaktan uç, kıvılcımı karanlık ocağa götür', golge: 'Ateşle kaya arasında dur, gölgeni parlayan çizgiye oturt', dortyon: 'Karanlığa dön ve seslen, dört yön ateşe gelsin',
   serbestL: ['T ile zamanı ilerlet, R ile geri al. Ateşin önünden geç, gölgen kayaya düşsün.', 'Günün saatini mola menüsünden seç. Ateşin önünden geç, gölgen kayaya düşsün.'],
   serbestK: ['T ile zamanı ilerlet, R ile geri al. Seslen, kar altından bahar çıksın.', 'Günün saatini mola menüsünden seç. Seslen, kar altından bahar çıksın.'],
+  statUyan: ['Tribünlerin üstünde seslen (Boşluk)', 'Tribünlerin üstünde seslen'], statOrta: ['Sahanın ortasında bir kez daha seslen (Boşluk)', 'Sahanın ortasında bir kez daha seslen'],
   stat: ['Tribünlerin üstünde seslen (Boşluk)', 'Tribünlerin üstünde seslen'],
   serbestB: ['T ile zamanı ilerlet, R ile geri al. Yükseldikçe daha hızlı uçarsın.', 'Günün saatini mola menüsünden seçebilirsin.'],
   serbestM: ['T ile zamanı ilerlet, R ile geri al. Hava ayarı mola menüsünde.', 'Günün saatini mola menüsünden seçebilirsin.'],
@@ -162,7 +165,7 @@ export const DURAK = [
 export const KANDIL = ['Mağara', 'Göl', 'Atlı', 'Köprü', 'Minare', 'Kubbe', 'Yürüyen taş', 'Eski şehir'];
 export const KANDILH = ['Göl', 'Köz', 'Ocaklar', 'Gölge', 'İlk ses'];
 export const KANDILK = ['Kalp', 'Kar tüneli', 'Çığ', 'Bahar', 'Zirve'];
-export const KANDILB = ['İluh', 'At başı', 'Gülistan', 'Diyarbakır Caddesi', 'Atatürk Parkı', 'World Mar', 'Batman Park', 'Nasıroğlu', 'Karabağ', 'Petrol City', 'İstiklal'];
+export const KANDILB = ['İluh', 'At başı', 'Gülistan', 'Diyarbakır Caddesi', 'Atatürk Parkı', 'World Mar', 'Batman Park', 'Nasıroğlu', 'Karabağ', 'Petrol City', 'Petrolspor', 'İstiklal'];
 export const KANDILM = ['Sığınak', 'Taş taş', 'Kervan', 'Kubbe', 'Güneş'];
 // Keşif defteri: koloninin izi, hikayenin sirasiyla
 export const IZLER = [
