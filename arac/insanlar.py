@@ -105,7 +105,7 @@ class Beden:
         if n[u][0]<0: t=t[:,::-1]
         v,t,n=azalt(v,t,hed); d,i=s.kd.query(v,24); e=np.exp(-((d-d[:,:1])/.03)**2); w=(s.ww[i]*e[...,None]).sum(1); w/=w.sum(1,keepdims=True); s.ek(v,t,n,wf(v,w) if wf else w,mat)
     def ek(s,v,t,n,w,mat,ton=0,es=0): b=lambda a:np.broadcast_to(np.asarray(a,float),(len(v),)).copy(); s.P.append(dict(v=v,t=t,n=n,w=w,m=b(mat),k=b(ton),e=b(es)))
-    def deri(s,sac=0,biyik=0,sakal=0,yuz=1500,el=620,ciplak=0):
+    def deri(s,sac=0,biyik=0,sakal=0,yuz=1500,el=620,ciplak=0,kol=0,bacak=0):
         X=s.X;J=s.JJ; H=J['head']; gl=X[np.unique(ucg(GR['helper-l-eye']))]; ez=gl.mean(0); er=np.ptp(gl[:,1])/2; s.goz=ez; bas=(X[:,1]>J['neck01'][1]-.045)&((np.abs(X[:,0])<.082)|(X[:,1]>H[1]-.02))
         b=X[bas&(np.abs(X[:,0])<.006)]; bu=b[np.argmax(b[:,2])]; ag=ez[1]-(ez[1]-bu[1])*1.72
         def par(sec,hed,agf=None,ton=None):
@@ -120,6 +120,10 @@ class Beden:
         if ciplak: # ilk koyluler: kollar ve bacaklar acik
             for S in 'LR': par((s.w[:,AD.index('on'+S)]+s.w[:,AD.index('kol'+S)]>.4)&(np.linalg.norm(X-J['wrist.'+S],axis=1)>.0)&~((X-J['wrist.'+S])@(J['wrist.'+S]-J['lowerarm01.'+S])>0),900); par((s.w[:,AD.index('uy'+S)]+s.w[:,AD.index('bl'+S)]>.6)&(X[:,1]<J['upperleg01.L'][1]-.10)&(X[:,1]>.02),900)
         if ciplak: par((X[:,1]>J['neck01'][1]-.17)&(X[:,1]<J['neck01'][1]+.03)&(np.abs(X[:,0])<.17),500)
+        if kol: # kisa kollu: dirsegin biraz ustunden bilege
+            for S in 'LR': u=J['lowerarm01.'+S]-J['upperarm01.'+S]; u=u/np.linalg.norm(u); par((s.w[:,AD.index('on'+S)]+s.w[:,AD.index('kol'+S)]>.5)&((X-J['lowerarm01.'+S])@u>-.13)&~((X-J['wrist.'+S])@(J['wrist.'+S]-J['lowerarm01.'+S])>0),900)
+        if bacak: # sort: dizin altindan bilege
+            for S in 'LR': par((s.w[:,AD.index('bl'+S)]+s.w[:,AD.index('uy'+S)]>.6)&(X[:,1]<J['lowerleg01.L'][1]+.12)&(X[:,1]>.02),800)
         for S in 'LR': o=J['wrist.'+S]; par((np.linalg.norm(X-o,axis=1)<.24)&(s.w[:,AD.index('on'+S)]>.5)&((X-o)@(o-J['lowerarm01.'+S])>-.012),el)
         for q in('helper-l-eye','helper-r-eye'):
             u,t=sik(X,ucg(GR[q])); v=X[u]; c=v.mean(0); w=np.zeros((len(v),12)); w[:,3]=1; s.ek(v,t,normal(v,t),w,10,((v[:,2]>c[2])&(np.linalg.norm((v-c)[:,:2],axis=1)<er*.62)).astype(float))
@@ -136,6 +140,8 @@ def giydir(ad):
     A=TIP[ad]; s=Beden(**A['b']); s.deri(**A.get('d',{})); JJ=s.JJ; tepe=s.bv[:,1].max(); k=tepe/1.72; bel=JJ['spine04'][1]-.005; kal=JJ['upperleg01.L'][1]; bil=JJ['foot.L'][1]; boy=JJ['neck01'][1]
     gx=np.abs(JJ['wrist.L'][0])+.12; I=s.izgara((-gx,-.01,-.37*k),(gx,boy+.09,.36*k),.0098); p,d,w=I[:3]; x,y,z=p[...,0],p[...,1],p[...,2]; ax=np.abs(x); kolw=w[...,4:8].sum(-1); bacw=w[...,8:].sum(-1); el=np.full(x.shape,-1.)
     for S,q in(('L',1),('R',-1)): c=JJ['wrist.'+S]; u=c-JJ['lowerarm01.'+S]; u/=np.linalg.norm(u); el=np.where((np.sign(x)==q)&(kolw>.4),(p-c)@u+.012,el)
+    if A.get('kisa'):
+        for S,q in(('L',1),('R',-1)): c=JJ['lowerarm01.'+S]; u=c-JJ['upperarm01.'+S]; u/=np.linalg.norm(u); el=np.where((np.sign(x)==q)&(kolw>.12)&(ax>.16),(p-c)@u+.075,el)
     bosl=lambda n,r:np.minimum(*[koni(p,JJ['upperarm01.'+S],JJ['wrist.'+S],r*.92,n) for S in 'LR']); s.dik(I,np.maximum(d-.0075-.004*sm(.05,0,y),y-bil-.012),760,4); gen=A.get('gen',.015)
     if A.get('ilk'): # deri gomlek: omuzdan dize, belde ip, altta duzensiz sacak
         a=np.arctan2(z,x); alt=JJ['lowerleg01.L'][1]+A.get('boyu',.05); t=np.clip((bel+.02-y)/(bel-alt),0,1); rx=.150+.075*t; rz=.118+.075*t; q_=np.sqrt((x/rx)**2+((z+.008)/rz)**2); f=(q_-1-(np.sin(a*9+gn(p*V(4,1.5,4))*2.2)*.6+np.sin(a*17)*.3)*(.02+.06*t))*np.minimum(rx,rz)*.85; f=np.maximum(f,np.maximum(y-bel-.05,alt-y+.022*np.sin(a*11)+.016*np.sin(a*27+2)))
@@ -158,8 +164,15 @@ def giydir(ad):
         if A.get('salvar'):
             for S in 'LR': a,b,c=JJ['upperleg01.'+S],JJ['lowerleg01.'+S],JJ['foot.'+S]; f=smin(f,np.minimum(koni(p,a+V(0,-.05,0),b,.118*k,.112*k),koni(p,b,c+V(0,.06,0),.112*k,.058*k))-bacak_kat(s,p,1.5),.04)
             f=smin(f,elips(p,(0,kal-.13,-.01),(.135,.13,.125))-.003*np.sin(ax*160+y*30),.07)
-        f=np.where((kolw>.25)&(y>kal-.35),.1,f); s.dik(I,np.maximum(f,np.maximum(y-bel-.02,bil-.012-y)),2600,1)
-        gv=np.where(bacw>.75,d-gen-.012,d-gen-.007*sm(bel+.05,kal-.05,y)-govde_kat(p,1.2)); kl=np.maximum(smin(d-gen-.003,bosl(A.get('manset',.036)*k,.056*k),.02)-kol_kat(s,p)*1.15,el); f=smin(np.where(kolw>.12,np.minimum(kl,.1),.1),np.where(kolw>.75,.1,gv),.018); s.dik(I,np.maximum(np.maximum(f,kal-.055-y-.006*np.sin(x*25)),y-boy-.010),2500,0)
+        f=np.where((kolw>.25)&(y>kal-.35),.1,f); s.dik(I,np.maximum(f,np.maximum(y-bel-.02,(JJ['lowerleg01.L'][1]-.02 if A.get('sort') else bil-.012)-y)),2600,1)
+        gv=np.where(bacw>.75,d-gen-.012,d-gen-.007*sm(bel+.05,kal-.05,y)-govde_kat(p,1.2)); kl=np.maximum(smin(d-gen-.003,bosl(A.get('manset',.036)*k,.056*k),.02)-kol_kat(s,p)*1.15,el); f=smin(np.where(kolw>.12,np.minimum(kl,.1),.1),np.where(kolw>.75,.1,gv),.018); 
+        if A.get('tunik'): # kalcadan asagi dokulen uzun ust
+            alt=kal-A['tunik']; t=np.clip((bel+.04-y)/(bel-alt),0,1); rx=.138+.062*t; rz=.108+.062*t; a_=np.arctan2(z,x); q_=np.sqrt((x/rx)**2+((z+.012)/rz)**2); tn=(q_-1-(np.sin(a_*8+gn(p*V(4,1.5,4))*2)*.5+np.sin(a_*15+1)*.25)*.05*t)*np.minimum(rx,rz)*.85; tn=np.maximum(tn,np.maximum(y-bel-.06,alt-y+.006*np.sin(a_*9))); f=np.maximum(np.maximum(f,bel-.02-y),y-boy-.010); f=smin(f,tn,.03)
+            def wf(v,w0):
+                t=sm(bel+.01,kal-.06,v[:,1]); l=.5+.5*np.tanh(v[:,0]/.09); ky=.45; q=np.zeros_like(w0); q[:,0]=ky; q[:,8]=(1-ky)*l; q[:,10]=(1-ky)*(1-l); t=np.where((w0[:,4:8].sum(1)>.5),0,t)[:,None]; return w0*(1-t)+q*t
+            s.dik(I,f,3000,0,wf)
+        else: s.dik(I,np.maximum(np.maximum(f,kal-.055-y-.006*np.sin(x*25)),y-boy-.010),2500,0)
+        if A.get('kapuson'): h=smin(elips(p,(0,boy-.005,-.085),(.115,.050,.062)),np.maximum(np.abs(d-.040)-.016,np.abs(y-boy+.012+.10*z)-.032),.03)-.004*gn(p*22); s.dik(I,np.where(kolw>.4,.1,np.maximum(h,.02-ax*0-(boy+.05-y)*1.)),900,0)
         f=np.maximum(np.abs(d-.015-.010*sm(boy-.02,boy+.03,y))-.0055,np.abs(y-boy-.010)-.021); f=np.maximum(f,-np.maximum(ax-.018,-z)); s.dik(I,np.where(kolw>.2,.1,f),420,0,yum=.4)
         if A.get('yelek'): u=np.where(kolw>.42,.1,d-gen-.0155-.004*sm(bel+.05,kal,y)-govde_kat(p,.8)); u=np.maximum(u,np.maximum(bel-.105-y,y-boy+.004)); s.dik(I,np.maximum(u,-np.maximum(ax-(.012+.30*np.clip(y-bel-.13,0,1)),-z)),1500,5)
         if A.get('kusak'): f=np.maximum(np.abs(d-.036)-.013-.0045*np.sin((y+.22*x+.1*z)*150+gn(p*8)*1.5),np.abs(y-bel+.030)-.062); s.dik(I,np.where(kolw>.4,.1,f),900,11)
@@ -195,6 +208,13 @@ def esyalar(s,ad):
         if k==3: v=v+V(0,s.JJ['spine02'][1]-1.26,-.02)
         w=np.zeros((len(v),12));w[:,ak]=1; s.ek(v,t,n,w,m,0,k)
 TIP={
+ 'bey':dict(yeni=1,b=dict(cins='male',yas='young',boy=1.76),d=dict(biyik=1,sakal=1),bas='sac',gen=.015),
+ 'tisort':dict(yeni=1,kisa=1,b=dict(cins='male',yas='young',boy=1.75),d=dict(kol=1),bas='sac',gen=.018),
+ 'amca':dict(yeni=1,b=dict(cins='male',yas='old',ek=[('macrodetails/caucasian-male-young',.35),('macrodetails/caucasian-male-old',-.35)],boy=1.70),d=dict(biyik=1),bas='kasket',gen=.020),
+ 'abla':dict(yeni=1,tunik=.30,b=dict(cins='female',yas='young',boy=1.68),bas='ortu',gen=.016),
+ 'kiz':dict(yeni=1,kisa=1,b=dict(cins='female',yas='young',boy=1.68),d=dict(kol=1),bas='uzun',gen=.012),
+ 'okul':dict(yeni=1,kisa=1,sort=1,b=dict(cins='male',yas='child',boy=1.72),d=dict(kol=1,bacak=1),bas='sac',gen=.022,manset=.046),
+ 'dede':dict(yeni=1,b=dict(cins='male',yas='old',ek=[('macrodetails/caucasian-male-young',.35),('macrodetails/caucasian-male-old',-.35)],boy=1.70),d=dict(biyik=1,sakal=1),salvar=1,yelek=1,kusak=1,bas='sarik',gen=.017),
  'yasli':dict(b=dict(cins='male',yas='old',ek=[('macrodetails/caucasian-male-young',.35),('macrodetails/caucasian-male-old',-.35)],boy=1.70),d=dict(biyik=1,sakal=1),salvar=1,yelek=1,kusak=1,bas='sarik',gen=.017),
  'genc':dict(b=dict(cins='male',yas='young',boy=1.75),d=dict(biyik=1),yelek=1,bas='kasket'),
  'kadin':dict(b=dict(cins='female',yas='young',boy=1.70),etek=1,bas='ortu'),
@@ -211,18 +231,19 @@ if __name__=='__main__':
         while len(ham)%4: ham+=b'\0'
         b=len(ham); ham+=a.tobytes(); return b
     for ad in (sys.argv[2].split(',') if len(sys.argv)>2 else ['yasli','genc','kadin','cocuk','isci']):
-        s=giydir(ad); esyalar(s,ad); KJ[ad]=s.J.round(4).tolist(); AK=cKDTree(np.concatenate([q['v'] for q in s.P if q['e'][0]==0]))
-        for es in('','_u'): # yakin ve uzak hali
+        s=giydir(ad); yeni=TIP[ad].get('yeni'); 0 if yeni else esyalar(s,ad); KJ[ad]=s.J.round(4).tolist(); AK=cKDTree(np.concatenate([q['v'] for q in s.P if q['e'][0]==0]))
+        for es in(('_u','_c') if yeni else ('','_u')): # yakin ve uzak hali
             L=[]
             for q in s.P:
                 q=dict(q)
                 if es:
-                    if q['m'][0]==10: continue
-                    a,t,n=azalt(q['v'],q['t'],max(60,int(len(q['t'])*(.22 if q['e'][0]==0 else .35)))); i=cKDTree(q['v']).query(a)[1]; q=dict(v=a,t=t,n=n,**{c:q[c][i] for c in 'wmke'})
+                    if q['m'][0]==10 and not(yeni and es=='_u'): continue
+                    a,t,n=azalt(q['v'],q['t'],max(24 if es=='_c' else 60,int(len(q['t'])*(.045 if es=='_c' else .24 if yeni else .22 if q['e'][0]==0 else .35)))); i=cKDTree(q['v']).query(a)[1]; q=dict(v=a,t=t,n=n,**{c:q[c][i] for c in 'wmke'})
                 q['o']=ao(q['v'],q['n'],AK) if q['e'][0]==0 else np.ones(len(q['v'])); L.append(q)
             b=0; T=[]
             for q in L: T.append(q['t']+b); b+=len(q['v'])
             v,n,m,k,e,o,w=[np.concatenate([q[c] for q in L]) for c in 'vnmkeow']; t=np.concatenate(T); i=np.argsort(-w,1)[:,:4]; w=np.take_along_axis(w,i,1); w/=w.sum(1,keepdims=True); w8=np.round(w*255).astype(int); w8[:,0]+=255-w8.sum(1)
             assert len(v)<65536; bil[ad+es]=dict(n=len(v),t=int(t.size),p=yaz((v*8000).round().astype(np.int16)),nr=yaz((n*127).round().astype(np.int8)),m=yaz(np.stack([m*18,np.clip(o,0,1)*255,e*50,k*100+100],1).round().astype(np.uint8)),i=yaz(i.astype(np.uint8)),w=yaz(w8.astype(np.uint8)),ix=yaz(t.astype(np.uint16))); print(ad+es,len(v),len(t),flush=True)
+    if yeni: open(KOK+'/varlik/bugun.bin','wb').write(ham); open(KOK+'/src/bugun_bil.js','w').write('// arac/insanlar.py uretir: bugunun sehirlileri\nexport const BEK = '+json.dumps(KJ)+';\nexport const BFIG = '+json.dumps(bil)+';\n'); print(len(ham)//1024,'KB'); sys.exit()
     if len(sys.argv)>3: open(KOK+'/varlik/ilk.bin','wb').write(ham); open(KOK+'/src/ilk_bil.js','w').write('// arac/insanlar.py uretir\nexport const EKLEM = '+json.dumps(KJ)+';\nexport const FIG = '+json.dumps(bil)+';\n'); print(len(ham)//1024,'KB'); sys.exit()
     open(KOK+'/varlik/yanki.bin','wb').write(ham); open(KOK+'/src/yanki_bil.js','w').write('// arac/insanlar.py uretir\nexport const ANA = '+json.dumps(ANA)+';\nexport const EKLEM = '+json.dumps(KJ)+';\nexport const FIG = '+json.dumps(bil)+';\n'); print(len(ham)//1024,'KB')

@@ -79,7 +79,7 @@ Oyunda artık insanlar da var: sesin uyandırdığı, kordan ışığa dönüşe
 
 ## Öne çıkanlar
 
-* İnsan figürleri `arac/insanlar.py` ile üretilir: beden oranları [MakeHuman](https://github.com/makehumancommunity/makehuman) taban modelinden (CC0) gelir, yöresel kıyafetler ve deri giysiler kodla dikilir. Yakında ayrıntılı, uzakta hafif model çizilir, yürüyüş, halay ve kucaklaşma dahil bütün hareketler `src/insanlar.js` içinde kodla canlandırılır.
+* İnsan figürleri `arac/insanlar.py` ile üretilir: beden oranları [MakeHuman](https://github.com/makehumancommunity/makehuman) taban modelinden (CC0) gelir, yöresel kıyafetler, deri giysiler ve bugünün kıyafetleri kodla dikilir. Caddelerdeki kalabalık `varlik/bugun.bin` dosyasından gelir ve ekran kartında yürür (`src/sokak.js`). Yakında ayrıntılı, uzakta hafif model çizilir, yürüyüş, halay ve kucaklaşma dahil bütün hareketler `src/insanlar.js` içinde kodla canlandırılır.
 * Şarkı, anlatıcı, efekt ve ortam ayrı ses kanallarındadır. Söz ve şarkı gelince rüzgâr ve su geri çekilir.
 
 * Bugünkü Batman gerçek ölçüde kuruldu: OpenStreetMap'ten 25 binden fazla bina, bütün sokaklar, parklar ve ağaçlar (`arac/sehir.py`, `src/sehir.js`). Simge yapılar elle modellendi (`src/simge.js`).
