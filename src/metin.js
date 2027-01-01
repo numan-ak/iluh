@@ -78,6 +78,7 @@ export const HEDEF = {
   citirti: 'Suyun altından gelen sese uç', zaman: ['Seslen (Boşluk), zaman geriye aksın', 'Seslen, zaman geriye aksın'], yelle: 'Közün çevresinde alçaktan dön, kanadınla yelle', yelle2: 'Köz kızardı. Dönmeye devam et', yelle3: 'Az kaldı, bir tur daha', alcal: 'Rüzgâr esiyor, alçal!', kivilcim: 'Büyük ateşin yanında seslen, kıvılcım al', kivilcimVer: 'Alçaktan uç, kıvılcımı karanlık ocağa götür', golge: 'Ateşle kaya arasında dur, gölgeni parlayan çizgiye oturt', dortyon: 'Karanlığa dön ve seslen, dört yön ateşe gelsin',
   serbestL: ['T ile zamanı ilerlet, R ile geri al. Ateşin önünden geç, gölgen kayaya düşsün.', 'Günün saatini mola menüsünden seç. Ateşin önünden geç, gölgen kayaya düşsün.'],
   serbestK: ['T ile zamanı ilerlet, R ile geri al. Seslen, kar altından bahar çıksın.', 'Günün saatini mola menüsünden seç. Seslen, kar altından bahar çıksın.'],
+  stat: ['Tribünlerin üstünde seslen (Boşluk)', 'Tribünlerin üstünde seslen'],
   serbestB: ['T ile zamanı ilerlet, R ile geri al. Yükseldikçe daha hızlı uçarsın.', 'Günün saatini mola menüsünden seçebilirsin.'],
   serbestM: ['T ile zamanı ilerlet, R ile geri al. Hava ayarı mola menüsünde.', 'Günün saatini mola menüsünden seçebilirsin.'],
 };
@@ -86,6 +87,7 @@ export const KART = {
   gulistan: { ad: 'Gülistan Caddesi', zaman: 'Birinci Cadde', yer: h('Gülistan Caddesi Batman'), metin: 'Araç girmeyen, boydan boya dükkân olan cadde. Batmanlılar Birinci Cadde der. Ortasında su kanalları, ağaçlar, kırmızı eller heykeli ve üstünde gerili ışık telleri var.' },
   worldmar: { ad: 'World Mar', zaman: 'Tuğla kırmızısı', yer: h('World Mar AVM Batman'), metin: 'Diyarbakır Caddesi’nin üstünde, tuğla kırmızısı cephesi ve köşedeki yuvarlak cam kulesiyle tanınan alışveriş merkezi. Önündeki meydanda iki dev balon ve Müzik Anıtı durur.' },
   karabag: { ad: 'Karabağ Parkı', zaman: 'Kelebekli kapı', yer: h('Karabağ Parkı Batman'), metin: 'Kuzey mahallelerinin yeşil nefesi. İç içe geçen kemerli kapısının tepesinde kırmızı mavi bir kelebek, içeride salkım söğütlü bir gölet var.' },
+  stat: { ad: 'Batman Şehir Stadyumu', zaman: 'Petrolspor’un evi', yer: h('Batman Şehir Stadyumu'), metin: 'Batman Petrolspor maçlarını bu 15 bin kişilik statta oynuyor. 2018’de açıldı, çatısını dıştaki beyaz direkler ve gergiler taşıyor. Tribünde “Yarasalar” pankartı asılı. Yani burada herkes biraz senin akraban.' },
   istiklal: { ad: 'İstiklal Kent Parkı', zaman: 'Çayın kıyısı', yer: h('İstiklal Kent Parkı Batman'), metin: 'Batman Çayı boyunca uzanan büyük park. Kırmızı ve mavi bisiklet yolu, kamelyalar, havuzlar ve kırmızı kuleden kayan zipline hattı var. Yanından geçen su, yukarıda Malabadi’nin altından gelir.' },
   magara: { ad: 'Mağaralar şehri', zaman: 'Hasankeyf', yer: h('Hasankeyf Kalesi'), metin: 'Hasankeyf çevresindeki mağaraların sayısı için tahminler 4 bin ile 6 bin arasında. Kaledeki mağara evlerde oturanlar için 1967’de aşağı şehirde konutlar yapıldı.' },
   yarasa: { ad: 'İluh’un türü', zaman: 'Myotis blythii', metin: 'İluh, fare kulaklı bir yarasa. Bu tür Hasankeyf’te 2005 yılında bilim insanlarınca kaydedildi. Yarasalar çıkardıkları sesin yankısını dinleyerek karanlıkta yön bulur.' },
@@ -168,7 +170,7 @@ export const IZLER = [
   { ad: 'Malabadi', l: ['malabadi', 'kemer', 'kervan', 'kubbe', 'bad'] },
   { ad: 'Mereto', l: ['uyku', 'kartunel', 'terslale', 'mereto'] },
   { ad: 'Hallan Çemi', l: ['hallan', 'badem', 'taskap', 'obsidyen', 'koyluler', 'okuzbasi', 'golge'] },
-  { ad: 'Batman', l: ['iluh', 'petrol', 'gulistan', 'cadde', 'ataturkpark', 'worldmar', 'batmanpark', 'kulliye', 'karabag', 'petrolcity', 'istiklal', 'simge'] },
+  { ad: 'Batman', l: ['iluh', 'petrol', 'gulistan', 'cadde', 'ataturkpark', 'worldmar', 'batmanpark', 'kulliye', 'karabag', 'petrolcity', 'istiklal', 'stat', 'simge'] },
 ];
 export const IZ = {
   hallan: 'Yolun en başı. Ateş burada yandı.', okuzbasi: 'Köy geceleri burada toplanırdı.', badem: 'Ateşin çevresindeki ilk sofra.', taskap: 'Elden ele dolaşan ilk kaplar.', obsidyen: 'Uzaklar o gün de merak ediliyordu.', koyluler: 'Çocuklar ateşin çevresinde döndü, sen de.', golge: 'Şehrin simgesi belki böyle doğdu.',

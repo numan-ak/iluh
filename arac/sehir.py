@@ -11,7 +11,9 @@ for f in sorted(glob.glob(HAM+'/b*.osm')):
         if e.tag=='node': N[e.get('id')]=((float(e.get('lon'))-41.125)*87870,(37.887-float(e.get('lat')))*111000,t)
         elif e.tag=='way': W[e.get('id')]=([c.get('ref') for c in e if c.tag=='nd'],t)
 P=lambda w:[N[i][:2] for i in w if i in N]
-X0,X1,Z0,Z1,HC=-3450,2400,-4800,2300,50
+X0,X1,Z0,Z1,HC=-3450,2400,-4800,4100,50;ZE=2300 # ZE: ilk haritanin guney siniri; gerisi arac/guney.json (OSM haritasindan olculdu)
+import os;GNY=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'guney.json')));R2=random.Random(77)
+def es(p): return X0<p[0]<X1 and Z0<p[1]<ZE
 def ic(p): return X0<p[0]<X1 and Z0<p[1]<Z1
 def dp(p,e):
     if len(p)<3: return p
@@ -34,6 +36,11 @@ for j in range(nz):
         l=[gv(37.887-(Z0+j*HC+b)/111000,41.125+(X0+i*HC+a)/87870) for a in(-25,0,25) for b in(-25,0,25)];l=[v for v in l if v is not None];H[j,i]=np.mean(l) if l else np.nan
 print('yukseklik',np.nanmin(H),np.nanmax(H),'bos',np.isnan(H).sum());H=np.where(np.isnan(H),np.nanmean(H),H)
 for _ in range(3): q=np.pad(H,1,mode='edge');H=(q[1:-1,1:-1]*4+q[:-2,1:-1]*2+q[2:,1:-1]*2+q[1:-1,:-2]*2+q[1:-1,2:]*2+q[:-2,:-2]+q[2:,2:]+q[:-2,2:]+q[2:,:-2])/16
+# stadyum yerleskesi iki duz sahanlik: arazi platformun altinda kalsin (src/simge/stat.js)
+for j in range(nz):
+    for i in range(nx):
+        x,z=X0+i*HC,Z0+j*HC
+        if 530<x<830 and 3210<z<3640: k=min(1,max(0,(z-3414)/44));H[j,i]=min(H[j,i],539.55+59.8*(1-k)+(64 if z<3608 else 66)*k-.9)
 # --- Batman Cayi: eksen boyunca yatak, iki yanda kiyi
 RI=[]
 for w,t in W.values():
@@ -62,6 +69,9 @@ for k,(w,t) in W.items():
     elif h=='cycleway': s=8
     if h in('secondary','tertiary') and t.get('oneway')!='yes': g+=3
     Y.append(dict(p=p,g=g,s=0 if cad else s,ow=t.get('oneway')=='yes',a=w[0],b=w[-1],ad=t.get('name','')))
+ESY=len(Y)
+for y in GNY['yol']: Y.append(dict(p=[tuple(q) for q in y['p']],g=y['g'],s=y['s'],ow=False,a=str(y['p'][0]),b=str(y['p'][-1]),ad=''))
+for k,L in enumerate(GNY['bulvar']): L=L[::-1] if k==0 else L;Y.append(dict(p=[tuple(q) for q in L],g=9.5,s=1,ow=True,a=f'gb{k}a',b=f'gb{k}b',ad='Güney Bulvarı'))
 # buyuk yola yakinlik
 G=collections.defaultdict(list)
 for y in Y:
@@ -93,11 +103,16 @@ for k,(w,t) in W.items():
     try: l=float(l)
     except: l=0
     cami=t['building']=='mosque' or t.get('amenity')=='place_of_worship';okul=t['building'] in('school','public','hospital','university','kindergarten') or t.get('amenity') in('school','hospital','clinic');san=t['building'] in('industrial','warehouse','hangar','garages','cowshed','stable')
-    B.append(dict(p=p[:250],A=A,c=c,l=l,tip=4 if tank else 1 if cami else 2 if okul else 3 if san else 0,ap=t['building']=='apartments'))
-bil=np.array([(b['c'][0],b['c'][1],b['l']) for b in B if b['l'] and not b['tip']])
+    B.append(dict(p=p[:250],A=A,c=c,l=l,tip=4 if tank else 1 if cami else 2 if okul else 3 if san else 0,ap=t['building']=='apartments',y=not all(map(es,p))))
+ESB=[b['c'] for b in B]
+for b in GNY['bina']:
+    p=[tuple(q) for q in b['p']];p=p if sa(p)>0 else p[::-1];A=abs(sa(p));c=(sum(q[0] for q in p)/len(p),sum(q[1] for q in p)/len(p))
+    if any(math.dist(c,e)<7 for e in ESB) or A<20: continue
+    B.append(dict(p=p,A=A,c=c,l=0,tip=1 if b['t'] else 2 if A>620 else 0,ap=False,y=True))
+bil=np.array([(b['c'][0],b['c'][1],b['l']) for b in B if b['l'] and not b['tip'] and not b['y']])
 for b in B:
     if b['l']: continue
-    top+=1;d=np.hypot(bil[:,0]-b['c'][0],bil[:,1]-b['c'][1]);y=d<260;r=random.random()
+    top+=1;d=np.hypot(bil[:,0]-b['c'][0],bil[:,1]-b['c'][1]);y=d<260;r=(R2 if b['y'] else random).random()
     m=float((bil[y,2]/(d[y]+25)).sum()/(1/(d[y]+25)).sum()) if y.sum()>2 else 2.6
     if b['tip']==1: b['l']=2.2
     elif b['tip']==2: b['l']=min(4,2+int(r*3))
@@ -108,7 +123,7 @@ for b in B:
     elif b['A']<130: b['l']=max(1,min(4,round(m*.5+r*1.6-.5)))
     else: b['l']=max(1,round(m*.8+r*1.8-.9))
 print('bina',len(B),'kati tahmin edilen',top)
-B.sort(key=lambda b:(int((b['c'][0]-X0)//500),int((b['c'][1]-Z0)//500)))
+B.sort(key=lambda b:(b['y'],int((b['c'][0]-X0)//500),int((b['c'][1]-Z0)//500)))
 bn=[];bh=[];bk=[];bp=[]
 for b in B:
     d=not b['tip'] and yakinyol(b['p'],13+(b['l']>4)*5);bn.append(len(b['p']));bh.append(round((b['l']*3.05+(1.1 if d else .5))*10));bk.append(b['tip']|(8 if d else 0));bp+=b['p']
@@ -120,6 +135,7 @@ def icinde(p,x,z):
         if (az>z)!=(bz>z) and x<(bx-ax)*(z-az)/(bz-az)+ax: c=not c
     return c
 def serp(p,ad,tur):
+    random=globals()['random'] if all(map(es,p)) else R2
     xs=[q[0] for q in p];zs=[q[1] for q in p]
     for _ in range(ad*4):
         if ad<=0: break
@@ -135,11 +151,12 @@ for k,(w,t) in W.items():
     if not s or w[0]!=w[-1]: continue
     p=dp(P(w),1.2)[:-1]
     if len(p)<3 or not all(map(ic,p)): continue
+    es_=all(map(es,p))
     A=abs(sa(p));gn.append(min(250,len(p)));gc.append(s);gp+=p[:250]
     if t.get('name')=='Atatürk Parkı': serp(p,620,1)
     elif s==1 and p[0][0]<-2480 and p[0][1]<-2800 or s==1 and 300<p[0][0]<490 and -3090<p[0][1]<-2910: serp(p,int(min(26,A/95)),4)
-    elif s==2: serp(p,int(min(260,A/95)),1 if random.random()<.6 else 0)
-    elif s==1: serp(p,int(min(90,A/210)),0 if random.random()<.7 else 1)
+    elif s==2: serp(p,int(min(260,A/95)),1 if (random if es_ else R2).random()<.6 else 0)
+    elif s==1: serp(p,int(min(90,A/210)),0 if (random if es_ else R2).random()<.7 else 1)
 for k,(w,t) in W.items():
     if t.get('natural')=='tree_row':
         p=P(w)
@@ -160,9 +177,9 @@ LB=[]
 for i,(x,z,_) in enumerate(eks):
     if i%3==1: LB.append((x,z,0))
     elif 1: AG.append((x,z,3))
-for y in Y:
+for yi,y in enumerate(Y):
     if y['s'] in(0,6,7,8): continue
-    ar={1:38,2:34,3:36,4:48,5:80}[y['s']];u=ar*random.random();k=0;p=y['p']
+    ar={1:38,2:34,3:36,4:48,5:80}[y['s']];u=ar*(random if yi<ESY else R2).random();k=0;p=y['p']
     for a,b in zip(p,p[1:]):
         L=math.dist(a,b)
         while u<L:
@@ -205,7 +222,7 @@ for i in range(1,14):
 print('gulistan',GU,'cay',len(RC),RC[:2],RC[-2:])
 # --- yaz
 def dl(p): a=np.round(np.array(p)*4).astype(np.int32);d=np.diff(a,axis=0,prepend=np.zeros((1,2),np.int32));return d.T.astype(np.int16)
-AG=[a for a in AG if ic(a)];AG.sort();LB.sort(key=lambda l:(l[2],l[0]))
+AG=[a for a in AG if ic(a)];AG.sort(key=lambda a:(not es(a),a));LB.sort(key=lambda l:(l[2],not es(l),l[0]))
 D={'H':np.round((H-taban)*20).astype(np.uint16),'bn':np.uint8(bn),'bh':np.uint16(bh),'bk':np.uint8(bk),'bp':dl(bp),'yn':np.uint8(yn),'ys':np.uint8(ys),'yg':np.uint8(yg),'yp':dl(yp),'gn':np.uint8(gn),'gc':np.uint8(gc),'gp':dl(gp),'ap':dl([a[:2] for a in AG]),'at':np.uint8([a[2] for a in AG]),'lp':dl([a[:2] for a in LB]),'lt':np.uint8([a[2] for a in LB]),'cn':np.uint8([len(y[0]) for y in YOL]),'ci':np.uint8([y[1] for y in YOL]),'cp':dl([q for y in YOL for q in y[0]]),'ex':dl([e[:2] for e in eks]),'gu':dl(GU),'ri':dl(RC)}
 kafa={};g=b''
 for k,a in D.items():
