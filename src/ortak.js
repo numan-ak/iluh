@@ -74,6 +74,11 @@ const hh = (x, y) => { let n = Math.imul(x, 374761393) + Math.imul(y, 668265263)
 export function n2(x, y) { const i = Math.floor(x), j = Math.floor(y); let f = x - i, g = y - j; f = f * f * (3 - 2 * f); g = g * g * (3 - 2 * g); return lerp(lerp(hh(i, j), hh(i + 1, j), f), lerp(hh(i, j + 1), hh(i + 1, j + 1), f), g); }
 export const f2 = (x, y) => n2(x, y) * .55 + n2(x * 2.1, y * 2.1) * .28 + n2(x * 4.3, y * 4.3) * .17;
 
+// Ortak indirme: her dosya bir kez iner, gzip ise acilir. Arkada indirilen, sirasi gelince hazir bekler
+const AL = new Map();
+export const al = (u) => { let p = AL.get(u); if (!p) { p = (async () => { const r = await fetch(u); if (!r.ok) throw new Error(u); const b = await r.arrayBuffer(), h = new Uint8Array(b, 0, 2); return h[0] === 0x1f && h[1] === 0x8b ? new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : b; })(); p.catch(() => AL.delete(u)); AL.set(u, p); } return p; };
+export const alBirak = (u) => AL.delete(u);
+
 // Uc yonlu dokular: kaya, duvar, toprak
 export const TX = { tKc: { value: null }, tKn: { value: null }, tDc: { value: null }, tDn: { value: null }, tTc: { value: null }, tTn: { value: null } };
 export async function dokular(yol, aniso) {

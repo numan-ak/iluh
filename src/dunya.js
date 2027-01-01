@@ -8,7 +8,7 @@ import * as Y from './yapi.js';
 import { UH, GLSL_HALKA, halka } from './etki.js';
 import { suru } from './yarasa.js';
 import { Atli, insanGeo } from './atli.js';
-import { U, yama, GLSL_GURULTU, GLSL_SONAR, smooth, lerp, rng, f2, n2, clamp, kaynak } from './ortak.js';
+import { U, yama, GLSL_GURULTU, GLSL_SONAR, smooth, lerp, rng, f2, n2, clamp, kaynak, al } from './ortak.js';
 
 export const YER = {
   kopru: new THREE.Vector3(75, -46, 12), minare: new THREE.Vector3(15, -31, 88),
@@ -187,7 +187,7 @@ export function su(yansima) {
 }
 
 export async function modeller(yol) { // glb icindeki her agin yerini geometriye isle
-  const g = await new GLTFLoader().loadAsync(yol('modeller.glb')), o = {}; g.scene.updateMatrixWorld(true); g.scene.traverse(m => { if (m.isMesh) { const k = m.geometry; k.applyMatrix4(m.matrixWorld); if (k.attributes.color?.itemSize === 4) { const c = k.attributes.color, y = new Float32Array(c.count * 3); for (let i = 0; i < c.count; i++) { y[i * 3] = c.getX(i); y[i * 3 + 1] = c.getY(i); y[i * 3 + 2] = c.getZ(i); } k.setAttribute('color', new THREE.BufferAttribute(y, 3)); } o[m.name || m.parent.name] = k; } }); return o;
+  const g = await new GLTFLoader().parseAsync(await al(yol('modeller.glb') + '?v=3'), ''), o = {}; g.scene.updateMatrixWorld(true); g.scene.traverse(m => { if (m.isMesh) { const k = m.geometry; k.applyMatrix4(m.matrixWorld); if (k.attributes.color?.itemSize === 4) { const c = k.attributes.color, y = new Float32Array(c.count * 3); for (let i = 0; i < c.count; i++) { y[i * 3] = c.getX(i); y[i * 3 + 1] = c.getY(i); y[i * 3 + 2] = c.getZ(i); } k.setAttribute('color', new THREE.BufferAttribute(y, 3)); } o[m.name || m.parent.name] = k; } }); return o;
 }
 export const bitkiMat = (eski) => yama(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .9, side: THREE.DoubleSide }), { ad: 'bitki' + eski, sonarGuc: '.7', vBas: 'attribute float aS;uniform vec4 uYel;uniform vec3 uYelV;varying vec2 vT;uniform float uTime,uAni;', fBas: 'varying vec2 vT;uniform sampler2D tY;',
       vKod: `vT=uv;vec3 _k=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;float _t=uTime*1.4+_k.x*.09+_k.z*.07;vec3 _s=vec3(sin(_t)+.4*sin(_t*2.7+position.y),0.,cos(_t*.8)+.3*sin(_t*3.1))*.10*aS;vec3 _u=_k-uYel.xyz;float _e=uYel.w*exp(-dot(_u,_u)*.10);_s+=(normalize(_u+vec3(.001))*vec3(1.,.25,1.)+uYelV*.05)*_e*aS*1.5;transformed+=(transpose(mat3(instanceMatrix))*_s)/max(.05,dot(instanceMatrix[0].xyz,instanceMatrix[0].xyz));${eski ? 'transformed*=smoothstep(.35,.8,uAni);' : ''}`,

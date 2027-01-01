@@ -4,7 +4,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
-import { AYAR, U, havuzKur, havuzGun, yama, ping, dokular, lerp, clamp, smooth, rng } from './ortak.js';
+import { AYAR, U, havuzKur, havuzGun, yama, ping, dokular, lerp, clamp, smooth, rng, al } from './ortak.js';
 import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
@@ -19,7 +19,7 @@ import { ANLATI, HEDEF, KART, HARITA, KANDIL, KANDILM, KANDILB, KANDILK, KANDILH
 import * as S from './ses.js';
 import { Batman, sehirYukle, yukB, norB, cadNok, cadU, SU } from './sehir.js';
 import { boyali, kutu, birles } from './yapi.js';
-import { DUR } from './duraklar.js';
+import { DUR } from './dur.js';
 import { kalabalikYukle, kalabalikKur } from './sokak.js';
 import { Insanlar, yankiYukle, ilkYukle, VURUS, halayYol } from './insanlar.js';
 import { Hallan, yukL, norL, OCAK, EVLER, YER4, BUYUK, TABAN, GOL, KAYAZ } from './hallan.js';
@@ -72,7 +72,7 @@ async function kur() {
   $('sahne').addEventListener('webglcontextlost', (e) => { e.preventDefault(); hataGoster('Ekran kartı bağlantısı koptu. Sayfayı yenile, kaldığın yerden devam edersin.'); });
   sahne = new THREE.Scene(); sahne.fog = new THREE.FogExp2(0x101a2e, .0021); sahne.fog.color.setRGB(.050, .076, .125); kam = new THREE.PerspectiveCamera(62, 1, .08, 2600);
   const yz = (t) => $('durum').textContent = t; yz('Taşlar diziliyor'); await bekle();
-  [mod] = await Promise.all([modeller(yol), atliYukle(yol), yankiYukle(yol), dokular(yol, Q.ad === 'yuksek' ? 8 : 4)]); yz('Vadi oyuluyor'); await bekle();
+  [mod] = await Promise.all([modeller(yol), atliYukle(yol), yankiYukle(yol), dokular(yol, Q.ad === 'yuksek' ? 8 : 4)]); S.onYukle(); yz('Vadi oyuluyor'); await bekle();
   gok = gokyuzu(sahne); dunya = new Dunya(sahne, Q, mod); yz('Mağara kazılıyor'); await bekle(); mag = new Magara(sahne, araziMat, mod, Q);
   gun = new THREE.DirectionalLight(0xc6d8ff, 2.6); gun.position.copy(AY).multiplyScalar(200); sahne.add(gun, gun.target); if (Q.golge) { gun.castShadow = true; gun.shadow.mapSize.set(Q.golge, Q.golge); const c = gun.shadow.camera; c.left = c.bottom = -130; c.right = c.top = 130; c.near = 1; c.far = 620; gun.shadow.bias = -.0006; gun.shadow.normalBias = .35; }
   gokI = new THREE.HemisphereLight(0x5f82bd, 0x2a2a30, .62); isikY = new THREE.PointLight(0x9bdcff, 0, 16, 1.6); sahne.isS = new THREE.PointLight(0xffd6a0, 0, 160, 1.1); sahne.add(gokI, isikY, sahne.isS); havuzKur(sahne);
@@ -576,7 +576,7 @@ const isin = new THREE.Raycaster(), tmp2 = V(), TM = new THREE.Matrix4(), TM2 = 
 // Tasa tutunma: Iluh en yakin gercek yuzeyi bulur, bas asagi asilir
 function yuzeyBul() {
   if (O.icerde) { for (const d of [V(0, 1, 0), V(-Math.sin(O.yaw), .5, -Math.cos(O.yaw)).normalize()]) { isin.set(O.p, d); isin.far = 15; const k = isin.intersectObject(mag.g.children[0], false)[0]; if (k) { const n = k.face.normal.clone(); if (n.dot(d) > 0) n.negate(); return { p: k.point, n }; } } return null; }
-  isin.far = 5.5; kati ||= (() => { const l = []; dunya.g.traverse(o => { if (o.isMesh && !o.isInstancedMesh && (o.geometry.index?.count > 60000 || o.kati)) l.push(o); }); return l; })(); const l = [...kati, ...Object.values(dunya.diri).filter(g => g.visible).flatMap(g => g.children)]; let b = null;
+  isin.far = 5.5; kati ||= (() => { const l = []; dunya.g.traverse(o => { if (o.isMesh && !o.isInstancedMesh && (o.geometry.index?.count > 60000 || o.kati) && o.geometry.attributes.position.array) l.push(o); }); return l; })(); const l = [...kati, ...Object.values(dunya.diri).filter(g => g.visible).flatMap(g => g.children)]; let b = null;
   for (const a of [0, .8, -.8]) { const d = V(-Math.sin(O.yaw + a), .12, -Math.cos(O.yaw + a)).normalize(); isin.set(O.p, d); const k = isin.intersectObjects(l, false)[0]; if (k && (!b || k.distance < b.d)) { const n = k.face.normal.clone().transformDirection(k.object.matrixWorld); if (n.dot(d) > 0) n.negate(); b = { p: k.point, n, d: k.distance }; } if (b && b.d < 3) break; } return b; }
 function tutun() { if (O.durum !== 'oyun' || !O.kontrol || O.sine || O.tunek || O.efs) return; if (O.tut) return birak(); if (O.hiz > 9) return; const y = yuzeyBul(); if (!y || y.n.y > .6) return; O.tut = { ...y, t: 0, b: O.p.clone(), q: yar.g.quaternion.clone() }; O.v.set(0, 0, 0); O.hiz = 0; $('ipucu').classList.remove('ac'); }
 function birak() { const t = O.tut; if (!t) return; O.tut = null; O.v.copy(t.n).multiplyScalar(4.5); O.v.y += .5; O.birT = O.t; S.kanat(1); yar.sar = 0; }
@@ -674,7 +674,16 @@ const kol = {}; function oyunKolu() { const g = [...(navigator.getGamepads?.() |
 function hataGoster(m) { const h = $('hata'); h.hidden = false; h.textContent = m; document.exitPointerLock?.(); }
 let hataN = 0; const dongu = (t) => { requestAnimationFrame(dongu); try { cevrim(t); hataN = Math.max(0, hataN - .02); } catch (e) { if (hataN < 1) console.error(e); if (++hataN > 40) hataGoster('Beklenmedik bir sorun çıktı. Sayfayı yenile, kaldığın yerden devam edersin.'); } };
 // Batman'in verisi arka planda iner: menude beklerken ya da baska bolum oynanirken. Bolume gecince bekletmez
-let arkaT = 0, arkaB = 0; function arkaYukle(dt) { if (arkaB || bolum === 2 || O.sine || O.mf || document.hidden) return; arkaT += dt; if (arkaT < (O.durum === 'menu' ? 7 : 18)) return; arkaB = 1; const bos = window.requestIdleCallback || ((f) => setTimeout(f, 200)); bos(() => { sehirYukle(yol, Q.ad).then(() => { S.anlaticiAl(5, 7, 10); S.hazirla('elih'); }).catch(() => { arkaB = 0; arkaT = -40; }); }); }
+// Arka plan: oyuncu bir bolumdeyken siradaki bolumler sirayla, birer birer iner. Once gelen hep once oynanacak olandir
+const ARKA = {
+  malabadi: [() => S.onAl('anlatici3', 'muzik_malabadi', 'anlatici6', 'muzik_gecis', 'muzik_kopru', 'muzik_turbe', 'anlatici11')],
+  sason: [() => al(yol('mereto.bin')), () => S.onAl('anlatici8', 'muzik_sason', 'muzik_gerilim', 'muzik_gecis')],
+  hallan: [() => al(yol('ilk.bin') + '?v=3'), () => S.onAl('anlatici9', 'muzik_hallan', 'muzik_sason', 'muzik_eve', 'anlatici11')],
+  batman: [() => sehirYukle(yol, Q.ad), () => al(yol('bugun.bin') + '?v=3'), () => S.onAl('anlatici5', 'anlatici7', 'anlatici10', 'muzik_elih', 'muzik_batman', 'muzik_cadde', 'muzik_halay')]
+}, ARKB = new Set(); let arkaT = 0, arkaM = 0;
+function arkaYukle(dt) { if (arkaM || O.sine || O.mf || document.hidden || navigator.connection?.saveData || ARKB.size === 4) return; arkaT += dt; if (arkaT < (O.durum === 'menu' ? 4 : 10)) return; arkaT = 0;
+  const b = O.durum === 'menu' ? SIRA.indexOf(DURAK[durak].k) : Math.max(0, [0, 1, 3, 4, 2].indexOf(bolum)), l = [...SIRA.slice(O.durum === 'menu' ? b : b + 1), ...SIRA.slice(0, b)], k = l.find(k => ARKA[k] && !ARKB.has(k)); if (!k) return; arkaM = 1;
+  const bos = window.requestIdleCallback || ((f) => setTimeout(f, 200)); bos(async () => { try { for (const f of ARKA[k]) await f(); ARKB.add(k); } catch { arkaT = -40; } arkaM = 0; }, { timeout: 2500 }); }
 let onceki = 0, kare = 0, topla = 0; function cevrim(t) { S.muzik.menu = O.durum === 'menu' || O.durum === 'yukle'; if (O.durum === 'yukle' || window.ILUH_TEST) return; const g = (t - onceki) / 1000; onceki = t; const dt = Math.min(.05, Math.max(.001, g)); oyunKolu(); if (O.durum === 'mola') return; arkaYukle(dt);
   if (O.durum === 'menu') { U.uTime.value += dt; menuGun(dt); } else if (O.durum === 'gecis') { U.uTime.value += dt; menu.gecisGun(dt, kam, gecisOlay); S.ortam(9, 0, false); } else { if (O.durum === 'son') { U.uTime.value += dt; if (O.mf) (O.mf.f || malKam)(dt); yar.guncelle(dt, { hiz: 0, asi: 1 }); S.ortam(4, .6, false); } else { adimAt(dt); kamera(dt); } isaret(); notGun(dt); } ortakGun(dt); bes.render(); if (O.foto && O.durum === 'oyun' && O.t > O.foto.t) fotoCek();
   if (g < .5 && document.hasFocus()) { topla += g; if (++kare === 90) { const o = topla / 90; kare = topla = 0; const e = boyut.o || 1; boyut.o = o > .024 ? Math.max(.5, e * .85) : o < .0145 ? Math.min(1, e * 1.08) : e; if (boyut.o !== e) boyut(); if (secim.kal === 'oto' && Q.ad !== 'dusuk' && boyut.o <= .5 && o > .030 && (boyut.n = (boyut.n || 0) + 1) === 3) yaz('otoIn', oku('otoIn', 0) + 1); } } }

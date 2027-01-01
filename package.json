@@ -4,11 +4,15 @@
   "private": true,
   "license": "MIT",
   "author": "Numan AK (https://numanak.com)",
-  "description": "Hasankeyf'te geçen üç boyutlu yarasa oyunu",
+  "description": "Batman'ı anlatan üç boyutlu yarasa oyunu",
   "scripts": {
-    "build": "esbuild src/main.js --bundle --minify --format=esm --outfile=js/oyun.js",
-    "start": "esbuild src/main.js --bundle --format=esm --outfile=js/oyun.js --servedir=."
+    "build": "node arac/derle.mjs",
+    "start": "node arac/derle.mjs && npx http-server -p 8080 -c-1"
   },
-  "dependencies": { "three": "0.188.0" },
-  "devDependencies": { "esbuild": "0.28.2" }
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
 }

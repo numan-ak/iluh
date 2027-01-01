@@ -2,11 +2,11 @@
 import * as THREE from 'three';
 import { ANA, EKLEM, FIG } from './yanki_bil.js';
 import { EKLEM as EKLEM2, FIG as FIG2 } from './ilk_bil.js';
-import { U, GLSL_GURULTU, clamp, smooth, lerp } from './ortak.js';
+import { U, GLSL_GURULTU, clamp, smooth, lerp, al } from './ortak.js';
 import { AY } from './dunya.js';
 const NK = ANA.length, sin = Math.sin, cos = Math.cos, PI = Math.PI; let ham, ham2;
-export async function yankiYukle(yol) { if (ham) return; ham = await (await fetch(yol('yanki.bin') + '?v=2')).arrayBuffer(); }
-export async function ilkYukle(yol) { if (ham2) return; const r = await fetch(yol('ilk.bin') + '?v=2'); if (!r.ok) throw new Error('ilk.bin yok'); ham2 = await r.arrayBuffer(); }
+export async function yankiYukle(yol) { if (ham) return; ham = await al(yol('yanki.bin') + '?v=3'); }
+export async function ilkYukle(yol) { if (ham2) return; ham2 = await al(yol('ilk.bin') + '?v=3'); }
 // ---------- Duruslar: her kemik icin x, y, z donusu. Eklemler: 0 kok 1 bel 2 gogus 3 bas 4 kolL 5 onL 6 kolR 7 onR 8 uylukL 9 baldirL 10 uylukR 11 baldirR ----------
 const A = (o, k, x = 0, y = 0, z = 0) => { o[k * 3] = x; o[k * 3 + 1] = y; o[k * 3 + 2] = z; };
 const asagi = (o, l = 0, r = 0) => { A(o, 4, l, 0, -.33); A(o, 6, r, 0, .33); A(o, 5, -.18, 0, -.06); A(o, 7, -.18, 0, .06); };

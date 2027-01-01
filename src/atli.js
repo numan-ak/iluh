@@ -1,10 +1,10 @@
 // Hasan ve ati: kemikli model, dort nala kosu, sahlanma, atlayis ve kumas pelerin
 import * as THREE from 'three';
-import { U, yama, lerp, clamp, smooth } from './ortak.js';
+import { U, yama, lerp, clamp, smooth, al } from './ortak.js';
 import { INSAN } from './insan_bil.js';
 import { KEMIK, AG } from './atli_kemik.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
-let ham, hamI; export async function atliYukle(yol) { [ham, hamI] = await Promise.all(['atli.bin', 'insan.bin'].map(async a => (await fetch(yol(a))).arrayBuffer())); }
+let ham, hamI; export async function atliYukle(yol) { [ham, hamI] = await Promise.all(['atli.bin', 'insan.bin'].map(a => al(yol(a)))); }
 // Kalabalik figuru: aM.x parca (0 ust, 1 alt, 2 ten, 3 bas ortusu, 4 ayakkabi), aM.y ortam karartmasi
 export function insanGeo(ad) { const q = INSAN[ad], g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(new Int16Array(hamI, q.p, q.n * 3)).map(x => x / 8000), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(new Int8Array(hamI, q.nr, q.n * 3)).map(x => x / 127), 3)); g.setAttribute('aM', new THREE.BufferAttribute(new Float32Array(new Uint8Array(hamI, q.m, q.n * 2)).map((x, i) => i % 2 ? x / 255 : x / 40), 2)); g.setIndex(new THREE.BufferAttribute(new Uint16Array(hamI, q.ix, q.t), 1)); return g; }
 const egri = (l) => { const n = l.length; return (p) => { p = ((p % 1) + 1) % 1; let i = n - 1; while (i > 0 && l[i][0] > p) i--; const a = l[i], b = i + 1 < n ? l[i + 1] : [1 + l[0][0], l[0][1]], o = i ? l[i - 1] : [l[n - 1][0] - 1, l[n - 1][1]], c = i + 2 < n ? l[i + 2] : [1 + l[(i + 2) % n][0], l[(i + 2) % n][1]]; const t = (p - a[0]) / (b[0] - a[0]), d = b[0] - a[0], m0 = (b[1] - o[1]) / (b[0] - o[0]) * d, m1 = (c[1] - a[1]) / (c[0] - a[0]) * d, t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * a[1] + (t3 - 2 * t2 + t) * m0 + (-2 * t3 + 3 * t2) * b[1] + (t3 - t2) * m1; }; };

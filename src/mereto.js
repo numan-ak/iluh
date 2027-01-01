@@ -5,12 +5,12 @@ import * as Y from './yapi.js';
 import { K, G, gok } from './malabadi.js';
 import { AY } from './dunya.js';
 import { Yarasa } from './yarasa.js';
-import { U, yama, GLSL_GURULTU, smooth, lerp, kaynak, rng, f2, n2, clamp } from './ortak.js';
+import { U, yama, GLSL_GURULTU, smooth, lerp, kaynak, rng, f2, n2, clamp, al as indir } from './ortak.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), YU = V(0, 1, 0), bo = Y.boyali, AT = ['position', 'normal', 'color', 'aI'];
 export const BAZ = 2300, BULUT = 248, YARI = 3200, HU = 8, NN = 801, ZIR = { x: -30, z: -26 }, CAYIR = { x: 690, z: 700 };
 let H, B, tH, tN;
 export async function meretoYukle(yol) {
-  if (H) return; const r = await fetch(yol('mereto.bin')); if (!r.ok) throw new Error('mereto.bin yok'); let b = await r.arrayBuffer(); if (new Uint8Array(b)[0] === 0x1f) b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  if (H) return; const b = await indir(yol('mereto.bin'));
   const u = new Uint8Array(b), n = u.length / 2, coz = (bas, m) => { const o = new Float32Array(m * m); for (let j = 0; j < m; j++) { let p = 0; for (let i = 0; i < m; i++) { const k = bas + j * m + i; p += (u[k] | u[n + k] << 8) << 16 >> 16; o[j * m + i] = p / 2 - BAZ; } } return o; }, A = coz(0, 201); B = coz(201 * 201, 101);
   const c = (p, q, r, s, t) => q + .5 * t * (r - p + t * (2 * p - 5 * q + 4 * r - s + t * (3 * (q - r) + s - p))), al = (i, j) => A[clamp(j, 0, 200) * 201 + clamp(i, 0, 200)]; H = new Float32Array(NN * NN);
   for (let j = 0; j < NN; j++) { const b = j / 4, jj = Math.min(199, b | 0), v = b - jj, z = j * HU - YARI; for (let i = 0; i < NN; i++) { const a = i / 4, ii = Math.min(199, a | 0), t = a - ii, x = i * HU - YARI, s = [0, 1, 2, 3].map(q => c(al(ii - 1, jj - 1 + q), al(ii, jj - 1 + q), al(ii + 1, jj - 1 + q), al(ii + 2, jj - 1 + q), t)); let h = c(s[0], s[1], s[2], s[3], v);

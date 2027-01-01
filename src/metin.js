@@ -84,7 +84,7 @@ export const HEDEF = {
 const h = (q) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 export const KART = {
   gulistan: { ad: 'Gülistan Caddesi', zaman: 'Birinci Cadde', yer: h('Gülistan Caddesi Batman'), metin: 'Araç girmeyen, boydan boya dükkân olan cadde. Batmanlılar Birinci Cadde der. Ortasında su kanalları, ağaçlar, kırmızı eller heykeli ve üstünde gerili ışık telleri var.' },
-  worldmar: { ad: 'World Mar', zaman: 'Tuğla kırmızısı', yer: h('World Mar AVM Batman'), metin: 'Diyarbakır Caddesi’nin üstünde, tuğla kırmızısı cephesi ve köşedeki yuvarlak cam kulesiyle tanınan alışveriş merkezi. Önündeki meydanda iki dev balon ve figürlü bir anıt durur.' },
+  worldmar: { ad: 'World Mar', zaman: 'Tuğla kırmızısı', yer: h('World Mar AVM Batman'), metin: 'Diyarbakır Caddesi’nin üstünde, tuğla kırmızısı cephesi ve köşedeki yuvarlak cam kulesiyle tanınan alışveriş merkezi. Önündeki meydanda iki dev balon ve Müzik Anıtı durur.' },
   karabag: { ad: 'Karabağ Parkı', zaman: 'Kelebekli kapı', yer: h('Karabağ Parkı Batman'), metin: 'Kuzey mahallelerinin yeşil nefesi. İç içe geçen kemerli kapısının tepesinde kırmızı mavi bir kelebek, içeride salkım söğütlü bir gölet var.' },
   istiklal: { ad: 'İstiklal Kent Parkı', zaman: 'Çayın kıyısı', yer: h('İstiklal Kent Parkı Batman'), metin: 'Batman Çayı boyunca uzanan büyük park. Kırmızı ve mavi bisiklet yolu, kamelyalar, havuzlar ve kırmızı kuleden kayan zipline hattı var. Yanından geçen su, yukarıda Malabadi’nin altından gelir.' },
   magara: { ad: 'Mağaralar şehri', zaman: 'Hasankeyf', yer: h('Hasankeyf Kalesi'), metin: 'Hasankeyf çevresindeki mağaraların sayısı için tahminler 4 bin ile 6 bin arasında. Kaledeki mağara evlerde oturanlar için 1967’de aşağı şehirde konutlar yapıldı.' },

@@ -2,7 +2,7 @@
 // Ayrintilar sehrin acik lisansli fotograflarina bakilarak kuruldu. Yalniz oyuncunun yakininda cizilir.
 import * as THREE from 'three';
 import { boyali as bo, birles, kutu } from './yapi.js';
-import { U, rng, lerp, clamp } from './ortak.js';
+import { U, rng, lerp, clamp, al } from './ortak.js';
 import { BFIG, BEK } from './bugun_bil.js';
 const AT = ['position', 'normal', 'color', 'aI', 'aT'], PI = Math.PI;
 const sil = (a, b, h, n = 7, x = 0, y = 0, z = 0) => { const g = new THREE.CylinderGeometry(b, a, h, n, 1, true); g.translate(x, y + h / 2, z); return g; };
@@ -95,7 +95,7 @@ export function sokakKur(b, kal, { D, orn, Yakin, yukB, cadNok, yapiMat, kur }) 
 }
 
 // ---------- Kalabalik: iskelet golgelendiricide yurur, islemciye yuk binmez
-let ham; export async function kalabalikYukle(yol) { if (ham) return; const r = await fetch(yol('bugun.bin')); if (!r.ok) throw new Error('bugun.bin yok'); ham = await r.arrayBuffer(); }
+let ham; export async function kalabalikYukle(yol) { if (ham) return; ham = await al(yol('bugun.bin') + '?v=3'); }
 export function kalabalikKur(b, ins, kal, yukB) {
   if (!ham) return; const TP = Object.keys(BEK), KAP = { dusuk: 10, orta: 24, yuksek: 44 }[kal.ad], R = { dusuk: 60, orta: 120, yuksek: 170 }[kal.ad], KY = { dusuk: 1, orta: 4, yuksek: 7 }[kal.ad], YR = { dusuk: 9, orta: 17, yuksek: 26 }[kal.ad], MS = [];
   const KEM = `uniform vec3 uJ[12];uniform float uTime2;attribute vec4 iB,iC;

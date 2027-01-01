@@ -1,5 +1,6 @@
 // Kayitli sesler varlik/ses/ klasorunden calar. Dosyalar yoksa ayni sesler tarayicida uretilir.
 import { ANLATICI11, ANLATICI10, ANLATICI, EFEKT, ANLATICI2, EFEKT2, ANLATICI3, ANLATICI4, ANLATICI5, ANLATICI6, ANLATICI7, ANLATICI8, ANLATICI9 } from './sesler.js';
+import { al, alBirak } from './ortak.js';
 let c, cik, sozB, muzB, ort, ana, muz, efk, yan, ruz, ruzF, suG, acik = false; const N = (m) => 440 * Math.pow(2, (m - 69) / 12);
 export const ayar = { ses: .8, muzik: .9, anlatici: true };
 let gurultu;
@@ -52,17 +53,20 @@ function muzikDon() {
     olcu++; zaman += w; }, 300);
 }
 // ---------- Kayitli sesler ----------
-export let yol = (a) => 'varlik/ses/' + a; export const yolAyar = (f) => { yol = f; onYukle(); };
+export let yol = (a) => 'varlik/ses/' + a; export const yolAyar = (f) => { yol = f; };
 const K = { efekt: null, anlatici: null, efekt2: null, anlatici2: null, muzik: null }, ham = {}, dng = {}; const clamp01 = (x) => Math.min(1, Math.max(0, x)); let duck = 1;
-function onYukle() { for (const a of ['efekt', 'anlatici', 'efekt2', 'anlatici2', 'anlatici4']) ham[a] = fetch(yol(a + '.mp3')).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null); }
-async function kayitAc() {
-  for (const a of ['efekt', 'anlatici', 'efekt2', 'anlatici2', 'anlatici4']) (async () => { try { const b = await ham[a]; if (!b) return; const o = a.startsWith('anlatici') ? new OfflineAudioContext(1, 1, 24000) : c; K[a] = await o.decodeAudioData(b.slice(0)); } catch { } })();
+// Once sahne iner, sesler onun ardindan: Hasankeyf'in anlatimi ve efektler basta gelir
+export function onYukle() { for (const a of ['anlatici', 'efekt', 'efekt2', 'anlatici2', 'anlatici4']) ham[a] ||= al(yol(a + '.mp3')).catch(() => { ham[a] = null; return null; }); }
+// Sonraki bolumlerin sesleri arkada, sirayla iner
+export const onAl = async (...l) => { for (const a of l) await al(yol(a + '.mp3')).catch(() => { }); };
+async function kayitAc() { onYukle();
+  for (const a of ['efekt', 'anlatici', 'efekt2', 'anlatici2', 'anlatici4']) (async () => { try { const b = await ham[a]; if (!b) return; const o = a.startsWith('anlatici') ? new OfflineAudioContext(1, 1, 24000) : c; K[a] = await o.decodeAudioData(b.slice(0)); ham[a] = Promise.resolve(null); alBirak(yol(a + '.mp3')); } catch { } })();
   await muzikAl(MENU); await Promise.all(['menu', 'ana'].map(muzikAl)); }
 // Ezgiler gerektikce yuklenir; dosyasi olmayan yerde ana ezgi surer
-const alinan = {}; function muzikAl(k) { return alinan[k] ||= new Promise((ok) => { const e = new Audio(); e.preload = 'auto'; e.loop = !(k in ES) && k !== 'son' && k !== 'eve'; e.onended = () => { if (k === calan) { sr++; dinlen = c.currentTime + 5; } }; e.onerror = () => ok(); e.oncanplay = () => { if (K.muzik?.[k]) return; const g = c.createGain(); g.gain.value = 0; c.createMediaElementSource(e).connect(g).connect(muzB); (K.muzik ||= {})[k] = { e, g }; ok(); }; const u = yol(`muzik_${k}.mp3`); fetch(u).then(r => r.ok ? r.blob() : Promise.reject()).then(b => { e.src = URL.createObjectURL(b.type.startsWith('audio') ? b : new Blob([b], { type: 'audio/mpeg' })); e.load(); }).catch(() => ok()); }); }
+const alinan = {}; function muzikAl(k) { return alinan[k] ||= new Promise((ok) => { const e = new Audio(); e.preload = 'auto'; e.loop = !(k in ES) && k !== 'son' && k !== 'eve'; e.onended = () => { if (k === calan) { sr++; dinlen = c.currentTime + 5; } }; e.onerror = () => ok(); e.oncanplay = () => { if (K.muzik?.[k]) return; const g = c.createGain(); g.gain.value = 0; c.createMediaElementSource(e).connect(g).connect(muzB); (K.muzik ||= {})[k] = { e, g }; ok(); }; const u = yol(`muzik_${k}.mp3`); al(u).then(b => { alBirak(u); e.src = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' })); e.load(); }).catch(() => ok()); }); }
 // Anlatici kayitlari bolume girilince yuklenir. 3 ve 5 bolum ana metni, 6..9 ara sahneler
 const TABLO = [[11, ANLATICI11], [10, ANLATICI10], [9, ANLATICI9], [8, ANLATICI8], [7, ANLATICI7], [6, ANLATICI6], [5, ANLATICI5], [4, ANLATICI4], [3, ANLATICI3], [2, ANLATICI2], ['', ANLATICI]], okA = {};
-export const anlaticiAl = (...l) => l.forEach(async (n) => { if (okA[n]) return; okA[n] = 1; try { const r = await fetch(yol(`anlatici${n}.mp3`)); if (r.ok) K['anlatici' + n] = await new OfflineAudioContext(1, 1, 24000).decodeAudioData(await r.arrayBuffer()); else okA[n] = 0; } catch { okA[n] = 0; } });
+export const anlaticiAl = (...l) => l.forEach(async (n) => { if (okA[n]) return; okA[n] = 1; try { const u = yol(`anlatici${n}.mp3`), b = await al(u); alBirak(u); K['anlatici' + n] = await new OfflineAudioContext(1, 1, 24000).decodeAudioData(b); } catch { okA[n] = 0; } });
 const bul = (k) => { const x = TABLO.find(([, T]) => T[k]); return x && K['anlatici' + x[0]] ? [x[1], K['anlatici' + x[0]], x[0]] : []; };
 export const sure = (k) => { for (const [, T] of TABLO) if (T[k]) return T[k][1]; return 0; };
 export function parca(k, sn, v = .8, pan = 0) { if (!acik || !K.anlatici && !K.anlatici2) return; const [T, B] = ANLATICI2?.[k] ? [ANLATICI2, K.anlatici2] : [ANLATICI, K.anlatici]; if (!B || !T[k]) return; const n = c.createBufferSource(), g = c.createGain(), p = c.createStereoPanner(), t = c.currentTime; n.buffer = B; g.gain.setValueAtTime(v, t); g.gain.setValueAtTime(v, t + sn - .12); g.gain.linearRampToValueAtTime(0, t + sn); p.pan.value = pan; n.connect(g).connect(p).connect(efk); n.start(t, T[k][0], sn); }
